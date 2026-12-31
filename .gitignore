@@ -1,5 +1,41 @@
+# macOS
 .DS_Store
-.build/
+._*
+
+# Xcode
+build/
 DerivedData/
 xcuserdata/
+*.xcuserstate
 *.xcresult
+*.xcarchive
+*.ipa
+*.dSYM/
+*.dSYM.zip
+
+# Swift Package Manager (Package.resolved is committed on purpose)
+.build/
+.swiftpm/
+
+# Signing and App Store Connect credentials
+*.p8
+*.p12
+*.cer
+*.certSigningRequest
+*.mobileprovision
+*.provisionprofile
+
+# Environment and local secrets
+.env
+.env.*
+!.env.example
+Secrets.xcconfig
+*.local.xcconfig
+
+# Editors and tools
+.vscode/
+.idea/
+*.swp
+*~
+.claude/settings.local.json
+.claude/worktrees/
