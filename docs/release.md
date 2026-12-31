@@ -1,6 +1,20 @@
 # 配布手順
 
-> **現在の方針（2027-01-01）:** Apple Developer Programには登録しない。そのためTestFlightとApp Storeでは配布しない。以下は、方針を変えるときのために残す。
+> **現在の方針（2027-01-01）:** Apple Developer Programには登録しない。そのためTestFlightとApp Storeでは配布しない。自分のiPhoneには、次節の方法で入れる。2節以降の登録と申請の内容は、方針を変えるときのために残す。
+
+## 0. 自分のiPhoneに入れる（無料のApple ID）
+
+CIの`archive`ジョブ（手動実行のみ）が、署名なしのIPAを作る。WindowsのSideloadlyで署名して入れる。まだ実機では試していない。
+
+1. GitHub Actionsの実行結果から`DEBU-unsigned-ipa`をダウンロードして展開し、`DEBU.ipa`を取り出す（保存期間14日、GitHubへのログインが必要）。
+2. Windowsに[Sideloadly](https://sideloadly.io)を公式サイトから入れる。iTunesが必要な場合は、Microsoft Store版ではなくAppleのサイト版を使う。
+3. iPhoneをUSBでつなぎ、iPhone側で「信頼」を選ぶ。iOS 18以上が必要。
+4. Sideloadlyに`DEBU.ipa`を読み込み、Apple IDを入力して開始する。Apple製ではないツールなので、普段とは別のApple IDを勧める。
+5. iPhoneの「設定」>「プライバシーとセキュリティ」>「デベロッパモード」を有効にして再起動する。
+6. 「設定」>「一般」>「VPNとデバイス管理」で、使ったApple IDを信頼する。
+
+無料のApple IDでは7日で起動できなくなる。同じApple IDで同じIPAを入れ直す（[Sideloadlyの説明](https://sideloadly.io/faq)）。
+
 
 TestFlightで実機に配り、App Storeに申請するまでの手順。要件は2027-01-01にAppleの公式ページで確認した。申請前に[最新の要件](https://developer.apple.com/news/upcoming-requirements/)を見直す。
 
@@ -48,8 +62,6 @@ TestFlightで実機に配り、App Storeに申請するまでの手順。要件�
 3. App Store ConnectのAPIキーを発行し、GitHubのSecretsに登録する。鍵はリポジトリやチャットに書かない。
 4. 署名とアップロードを行うCIを追加する。Macが手元にないため、CIから行う。
 5. TestFlightで自分のiPhoneに入れ、次節を確認する。
-
-署名なしの配布用ビルドは、CIの`archive`ジョブ（手動実行のみ）で確認できる。
 
 ## 4. 実機で確認すること
 

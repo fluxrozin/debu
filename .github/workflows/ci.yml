@@ -70,7 +70,7 @@ jobs:
           path: screenshots
           retention-days: 14
 
-  # Builds the shipping configuration without signing, which needs an Apple Developer account.
+  # Builds the shipping configuration as an unsigned IPA. See docs/release.md for installing it.
   archive:
     if: github.event_name == 'workflow_dispatch'
     runs-on: macos-26
@@ -88,6 +88,17 @@ jobs:
           test "$(plutil -extract ITSAppUsesNonExemptEncryption raw "$app/Info.plist")" = false
           test "$(plutil -extract CFBundleIcons.CFBundlePrimaryIcon.CFBundleIconName raw "$app/Info.plist")" = AppIcon
           test -f "$app/PrivacyInfo.xcprivacy"
+      - name: Package the IPA
+        run: |
+          mkdir -p build/Payload
+          cp -R build/DEBU.xcarchive/Products/Applications/DEBU.app build/Payload/
+          (cd build && zip -qry DEBU.ipa Payload)
+      - uses: actions/upload-artifact@v7
+        with:
+          name: DEBU-unsigned-ipa
+          path: build/DEBU.ipa
+          if-no-files-found: error
+          retention-days: 14
 
   # Slow, so only on demand: gh workflow run ci.yml --ref <branch>
   layout:
