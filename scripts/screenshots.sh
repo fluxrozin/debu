@@ -18,6 +18,9 @@ capture() {
 mkdir -p "$out"
 xcrun simctl bootstatus "$udid" -b
 xcrun simctl install "$udid" "$app"
+# The first launch after install is slow enough to be captured as a blank screen.
+xcrun simctl launch "$udid" "$bundle_id"
+sleep 15
 capture empty ja ja_JP light
 capture jasso-normal ja ja_JP light -sampleStandard jasso -sampleHeight 170 -sampleWeight 65
 capture jasso-near-boundary ja ja_JP dark -sampleStandard jasso -sampleHeight 200 -sampleWeight 99.84
