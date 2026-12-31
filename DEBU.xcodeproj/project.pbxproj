@@ -1,0 +1,384 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		DEB000000000000000000003 /* BodyMetrics in App */ = {
+			isa = PBXBuildFile;
+			productRef = DEB000000000000000000001 /* BodyMetrics product app */;
+		};
+		DEB000000000000000000004 /* BodyMetrics in Tests */ = {
+			isa = PBXBuildFile;
+			productRef = DEB000000000000000000002 /* BodyMetrics product tests */;
+		};
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		DEB000000000000000000007 /* test proxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DEB000000000000000000005 /* Project */;
+			proxyType = 1;
+			remoteGlobalIDString = DEB000000000000000000006;
+			remoteInfo = DEBU;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		DEB000000000000000000008 /* DEBU.app */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = DEBU.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		DEB000000000000000000009 /* DEBUTests.xctest */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = DEBUTests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		DEB00000000000000000000A /* App */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = App;
+			sourceTree = "<group>";
+		};
+		DEB00000000000000000000B /* AppTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = AppTests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		DEB00000000000000000000C /* App Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DEB000000000000000000003 /* BodyMetrics in App */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DEB00000000000000000000D /* Tests Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DEB000000000000000000004 /* BodyMetrics in Tests */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		DEB00000000000000000000F /* Main */ = {
+			isa = PBXGroup;
+			children = (
+				DEB00000000000000000000A /* App */,
+				DEB00000000000000000000B /* AppTests */,
+				DEB00000000000000000000E /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		DEB00000000000000000000E /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				DEB000000000000000000008 /* DEBU.app */,
+				DEB000000000000000000009 /* DEBUTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		DEB000000000000000000006 /* DEBU */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DEB000000000000000000010 /* DEBU configs */;
+			buildPhases = (
+				DEB000000000000000000011 /* App Sources */,
+				DEB00000000000000000000C /* App Frameworks */,
+				DEB000000000000000000012 /* App Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				DEB00000000000000000000A /* App */,
+			);
+			name = DEBU;
+			packageProductDependencies = (
+				DEB000000000000000000001 /* BodyMetrics product app */,
+			);
+			productName = DEBU;
+			productReference = DEB000000000000000000008 /* DEBU.app */;
+			productType = "com.apple.product-type.application";
+		};
+		DEB000000000000000000017 /* DEBUTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DEB000000000000000000013 /* DEBUTests configs */;
+			buildPhases = (
+				DEB000000000000000000014 /* Tests Sources */,
+				DEB00000000000000000000D /* Tests Frameworks */,
+				DEB000000000000000000015 /* Tests Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DEB000000000000000000016 /* test dependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				DEB00000000000000000000B /* AppTests */,
+			);
+			name = DEBUTests;
+			packageProductDependencies = (
+				DEB000000000000000000002 /* BodyMetrics product tests */,
+			);
+			productName = DEBUTests;
+			productReference = DEB000000000000000000009 /* DEBUTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		DEB000000000000000000005 /* Project */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2660;
+				LastUpgradeCheck = 2660;
+				TargetAttributes = {
+					DEB000000000000000000017 = {
+						TestTargetID = DEB000000000000000000006;
+					};
+				};
+			};
+			buildConfigurationList = DEB000000000000000000018 /* Project configs */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				ja,
+				Base,
+			);
+			mainGroup = DEB00000000000000000000F /* Main */;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				DEB000000000000000000019 /* BodyMetrics package */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = DEB00000000000000000000E /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				DEB000000000000000000006 /* DEBU */,
+				DEB000000000000000000017 /* DEBUTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		DEB000000000000000000012 /* App Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DEB000000000000000000015 /* Tests Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		DEB000000000000000000011 /* App Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DEB000000000000000000014 /* Tests Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		DEB000000000000000000016 /* test dependency */ = {
+			isa = PBXTargetDependency;
+			target = DEB000000000000000000006 /* DEBU */;
+			targetProxy = DEB000000000000000000007 /* test proxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		DEB00000000000000000001A /* Project Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 0.1.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		DEB00000000000000000001B /* Project Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 0.1.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		DEB00000000000000000001C /* DEBU Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = DEBU;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.fluxrozin.debu;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		DEB00000000000000000001D /* DEBU Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = DEBU;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.fluxrozin.debu;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+		DEB00000000000000000001E /* DEBUTests Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.fluxrozin.debu.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DEBU.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/DEBU";
+			};
+			name = Debug;
+		};
+		DEB00000000000000000001F /* DEBUTests Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.fluxrozin.debu.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DEBU.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/DEBU";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		DEB000000000000000000018 /* Project configs */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DEB00000000000000000001A /* Project Debug */,
+				DEB00000000000000000001B /* Project Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DEB000000000000000000010 /* DEBU configs */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DEB00000000000000000001C /* DEBU Debug */,
+				DEB00000000000000000001D /* DEBU Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DEB000000000000000000013 /* DEBUTests configs */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DEB00000000000000000001E /* DEBUTests Debug */,
+				DEB00000000000000000001F /* DEBUTests Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		DEB000000000000000000019 /* BodyMetrics package */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/BodyMetrics;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		DEB000000000000000000001 /* BodyMetrics product app */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DEB000000000000000000019 /* BodyMetrics package */;
+			productName = BodyMetrics;
+		};
+		DEB000000000000000000002 /* BodyMetrics product tests */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DEB000000000000000000019 /* BodyMetrics package */;
+			productName = BodyMetrics;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = DEB000000000000000000005 /* Project */;
+}

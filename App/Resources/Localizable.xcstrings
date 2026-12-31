@@ -1,0 +1,23 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "disclaimer.bmiOnly" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BMI alone cannot assess your health or diagnose disease."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BMIだけで健康状態や疾患を判断することはできません。"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

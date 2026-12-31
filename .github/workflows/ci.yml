@@ -28,3 +28,28 @@ jobs:
         run: swift test
       - name: Build for iOS
         run: xcodebuild build -scheme BodyMetrics -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO
+
+  app:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Start simulator
+        run: |
+          udid=$(xcrun simctl list devices available --json |
+            jq -r '[.devices | to_entries[] | select(.key | contains("iOS-26-5")) | .value[] | select(.name == "iPhone 17")][0].udid // empty')
+          test -n "$udid"
+          echo "SIMULATOR_UDID=$udid" >> "$GITHUB_ENV"
+          xcrun simctl boot "$udid"
+      - name: Build and test
+        run: >
+          xcodebuild test -project DEBU.xcodeproj -scheme DEBU
+          -destination "id=$SIMULATOR_UDID" -derivedDataPath build
+          -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO
+      - name: Take screenshots
+        run: scripts/screenshots.sh "$SIMULATOR_UDID" build/Build/Products/Debug-iphonesimulator/DEBU.app screenshots
+      - uses: actions/upload-artifact@v7
+        with:
+          name: screenshots
+          path: screenshots
+          retention-days: 14
