@@ -31,6 +31,10 @@ struct GaugeView: View {
                     Text("gauge.outside")
                         .font(.subheadline.weight(.semibold))
                 }
+            } else {
+                Text("gauge.empty")
+                    .font(.title2.bold())
+                    .foregroundStyle(Theme.secondary)
             }
             Text(standard.name)
                 .font(.footnote)
@@ -48,9 +52,10 @@ struct GaugeView: View {
             .opacity(reading == nil ? 0.3 : 1)
             .overlay {
                 let needle = GaugeNeedle(degrees: reading?.degrees ?? 0)
+                // The outline sits behind the fill so it never eats into the tip.
                 needle
-                    .fill(Theme.primary)
-                    .stroke(Theme.background, lineWidth: 2)
+                    .stroke(Theme.background, style: StrokeStyle(lineWidth: 5, lineJoin: .round))
+                    .overlay { needle.fill(Theme.primary) }
                     .opacity(reading == nil ? 0 : 1)
             }
             .aspectRatio(GaugeGeometry.aspectRatio, contentMode: .fit)

@@ -34,19 +34,18 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
+      - name: Build
+        run: >
+          xcodebuild build-for-testing -project DEBU.xcodeproj -scheme DEBU
+          -destination 'generic/platform=iOS Simulator' -derivedDataPath build
+          ARCHS=arm64 CODE_SIGNING_ALLOWED=NO
       - name: Start simulator
         run: |
           udid=$(xcrun simctl list devices available --json |
             jq -r '[.devices | to_entries[] | select(.key | contains("iOS-26-5")) | .value[] | select(.name == "iPhone 17")][0].udid // empty')
           test -n "$udid"
           echo "SIMULATOR_UDID=$udid" >> "$GITHUB_ENV"
-          xcrun simctl boot "$udid"
-      # Builds while the simulator is still booting.
-      - name: Build
-        run: >
-          xcodebuild build-for-testing -project DEBU.xcodeproj -scheme DEBU
-          -destination 'generic/platform=iOS Simulator' -derivedDataPath build
-          ARCHS=arm64 CODE_SIGNING_ALLOWED=NO
+          xcrun simctl bootstatus "$udid" -b
       - name: Test
         run: >
           xcodebuild test-without-building -project DEBU.xcodeproj -scheme DEBU
