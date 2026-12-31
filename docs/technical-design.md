@@ -18,6 +18,17 @@ Packages/BodyMetrics/   計算パッケージ（Foundationのみ）
 
 依存は App → BodyMetrics の一方向とする。
 
+| 用途 | 技術 |
+|---|---|
+| ゲージ | SwiftUIのShape、Path、Canvas |
+| アイコン | SF Symbols |
+| 多言語化 | String Catalog |
+| 設定の保存 | UserDefaults |
+| CI | GitHub Actions（macOS、Xcode） |
+| 履歴・グラフ（M2） | SwiftData、Swift Charts |
+| ヘルスケア連携（M2） | HealthKit |
+| 課金（M3候補） | StoreKit 2 |
+
 ## 2. 構成要素
 
 | 型 | 責務 |
@@ -122,6 +133,7 @@ JASSOではB0〜B2を1区分として一覧とゲージに表示する。
 
 ## 7. M2以降への備え
 
+- 履歴の読み書きは`HistoryRepository`、HealthKitの権限と入出力は`HealthKitService`にまとめる。
 - 履歴はSwiftDataに保存し、前回入力とは別に管理する。試算を自動で履歴に加えない。
 - HealthKit由来のデータをiCloudに保存しない前提とし、着手時にAppleの最新規定を確認する。
 - M1には履歴やHealthKitの空実装を置かない。
