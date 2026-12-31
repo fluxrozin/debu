@@ -4,6 +4,7 @@ set -euo pipefail
 
 udid=$1 app=$2 out=$3
 bundle_id=io.github.fluxrozin.debu
+minimum_bytes=150000
 
 capture() {
     local name=$1 language=$2 locale=$3 appearance=$4
@@ -11,8 +12,14 @@ capture() {
     xcrun simctl ui "$udid" appearance "$appearance"
     xcrun simctl launch --terminate-running-process "$udid" "$bundle_id" \
         -AppleLanguages "($language)" -AppleLocale "$locale" -hasSeenNotice YES "$@"
-    sleep 4
-    xcrun simctl io "$udid" screenshot "$out/$name.png"
+    # A blank screen compresses to a far smaller file than any real one, so wait for content.
+    for _ in 1 2 3 4 5 6; do
+        sleep 4
+        xcrun simctl io "$udid" screenshot "$out/$name.png"
+        [ "$(stat -f %z "$out/$name.png")" -gt "$minimum_bytes" ] && return
+    done
+    echo "$name is still blank" >&2
+    return 1
 }
 
 mkdir -p "$out"
@@ -24,7 +31,7 @@ sleep 15
 capture empty ja ja_JP light -standard jasso
 capture jasso-normal ja ja_JP light -standard jasso -heightCm 170 -weightKg 65
 capture jasso-near-boundary ja ja_JP dark -standard jasso -heightCm 200 -weightKg 99.84
-capture who-imperial en en_US dark -standard who -heightCm 170 -weightKg 65
+capture who-imperial en en_US dark -standard who -heightCm 170 -weightKg 65 -heightUnit feetInches -weightUnit pounds
 capture who-moderate ja ja_JP light -standard who -heightCm 200 -weightKg 66
 capture who-outside en en_US light -standard who -heightCm 200 -weightKg 200
 xcrun simctl ui "$udid" content_size accessibility-extra-extra-extra-large

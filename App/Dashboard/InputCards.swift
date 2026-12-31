@@ -12,6 +12,7 @@ struct InputCards: View {
     @FocusState.Binding var focus: Field?
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @ScaledMetric(relativeTo: .title) private var feetWidth = 46
 
     var body: some View {
         let layout = dynamicTypeSize >= .xxLarge
@@ -38,8 +39,8 @@ struct InputCards: View {
             case .feetInches:
                 HStack(spacing: 8) {
                     field(.feet, "input.height.feet", unit: "ft", text: model.feetText, edit: model.editFeet)
+                        .frame(width: feetWidth)
                     field(.inches, "input.height.inches", unit: "in", text: model.inchesText, edit: model.editInches)
-                        .layoutPriority(1)
                 }
             }
             error(

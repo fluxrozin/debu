@@ -43,8 +43,31 @@ final class InputFlowTests: XCTestCase {
         XCTAssertFalse(app.alerts.firstMatch.exists)
     }
 
-    func testSettingsAndGuide() {
+    func testImperialFieldsAreVisible() {
+        launchWithSample(["-heightUnit", "feetInches", "-weightUnit", "pounds"])
+        for (identifier, value) in [("input.feet", "5"), ("input.inches", "6.9"), ("input.weight", "143.3")] {
+            let field = app.textFields[identifier]
+            XCTAssertEqual(field.value as? String, value)
+            XCTAssertGreaterThan(field.frame.width, CGFloat(value.count) * 10, identifier)
+        }
+        capture("10-imperial")
+    }
+
+    func testSettingsAndGuideThenReset() {
+        // Repeated because resetting after closing Settings once failed on a slow CI machine.
+        for _ in 1...2 {
+            launchWithSample()
+            visitSettingsAndGuide()
+            reset()
+        }
+    }
+
+    func testReset() {
         launchWithSample()
+        reset()
+    }
+
+    private func visitSettingsAndGuide() {
         app.buttons["設定"].tap()
         XCTAssertTrue(app.navigationBars["設定"].waitForExistence(timeout: 10))
         capture("06-settings")
@@ -57,8 +80,7 @@ final class InputFlowTests: XCTestCase {
         XCTAssertTrue(app.navigationBars["設定"].waitForNonExistence(timeout: 10))
     }
 
-    func testReset() {
-        launchWithSample()
+    private func reset() {
         app.buttons["入力値をリセット"].tap()
         let clear = app.alerts.buttons["消去"]
         XCTAssertTrue(clear.waitForExistence(timeout: 10))
@@ -69,10 +91,10 @@ final class InputFlowTests: XCTestCase {
         waitForGauge(containing: ["BMI未計算"])
     }
 
-    private func launchWithSample() {
+    private func launchWithSample(_ extra: [String] = []) {
         app.launchArguments = japanese + [
             "-hasSeenNotice", "YES", "-standard", "jasso", "-heightCm", "170", "-weightKg", "65",
-        ]
+        ] + extra
         app.launch()
         waitForGauge(containing: ["22.5"])
     }
