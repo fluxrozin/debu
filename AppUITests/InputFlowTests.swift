@@ -19,7 +19,7 @@ final class InputFlowTests: XCTestCase {
         capture("01-notice")
         accept.tap()
 
-        XCTAssertEqual(element("input.centimeters").label, "身長, cm")
+        XCTAssertEqual(element("input.centimeters").label, "身長、cm")
         type("170", into: "input.centimeters")
         type("65", into: "input.weight")
         capture("02-typing")
