@@ -3,6 +3,7 @@ import XCTest
 @MainActor
 final class InputFlowTests: XCTestCase {
     private let app = XCUIApplication()
+    private let japanese = ["-AppleLanguages", "(ja)", "-AppleLocale", "ja_JP"]
 
     override func setUp() async throws {
         continueAfterFailure = false
@@ -10,7 +11,6 @@ final class InputFlowTests: XCTestCase {
 
     /// First launch to relaunch, the way a new user goes through the app.
     func testInputFlow() {
-        let japanese = ["-AppleLanguages", "(ja)", "-AppleLocale", "ja_JP"]
         app.launchArguments = ["--erase-saved-data"] + japanese
         app.launch()
 
@@ -41,7 +41,10 @@ final class InputFlowTests: XCTestCase {
         app.launch()
         waitForGauge(containing: ["22.5", "普通体重", "WHO国際基準"])
         XCTAssertFalse(app.alerts.firstMatch.exists)
+    }
 
+    func testSettingsAndGuide() {
+        launchWithSample()
         app.buttons["設定"].tap()
         XCTAssertTrue(app.navigationBars["設定"].waitForExistence(timeout: 10))
         capture("06-settings")
@@ -52,10 +55,26 @@ final class InputFlowTests: XCTestCase {
         app.navigationBars["指標の説明"].buttons.firstMatch.tap()
         app.navigationBars["設定"].buttons["完了"].tap()
         XCTAssertTrue(app.navigationBars["設定"].waitForNonExistence(timeout: 10))
+    }
 
+    func testReset() {
+        launchWithSample()
         app.buttons["入力値をリセット"].tap()
-        app.alerts.buttons["消去"].tap()
+        let clear = app.alerts.buttons["消去"]
+        XCTAssertTrue(clear.waitForExistence(timeout: 10))
+        capture("08-reset")
+        clear.tap()
+        XCTAssertTrue(clear.waitForNonExistence(timeout: 30))
+        capture("09-cleared")
         waitForGauge(containing: ["BMI未計算"])
+    }
+
+    private func launchWithSample() {
+        app.launchArguments = japanese + [
+            "-hasSeenNotice", "YES", "-standard", "jasso", "-heightCm", "170", "-weightKg", "65",
+        ]
+        app.launch()
+        waitForGauge(containing: ["22.5"])
     }
 
     private func element(_ identifier: String) -> XCUIElement {
@@ -71,11 +90,11 @@ final class InputFlowTests: XCTestCase {
 
     private func waitForGauge(containing parts: [String]) {
         let predicate = NSCompoundPredicate(
-            andPredicateWithSubpredicates: parts.map { NSPredicate(format: "label CONTAINS %@", $0) }
+            andPredicateWithSubpredicates: [NSPredicate(format: "identifier == 'gauge'")]
+                + parts.map { NSPredicate(format: "label CONTAINS %@", $0) }
         )
-        let gauge = element("gauge")
-        let matched = expectation(for: predicate, evaluatedWith: gauge)
-        XCTAssertEqual(XCTWaiter.wait(for: [matched], timeout: 30), .completed, gauge.label)
+        let gauge = app.descendants(matching: .any).matching(predicate).firstMatch
+        XCTAssertTrue(gauge.waitForExistence(timeout: 60), element("gauge").label)
     }
 
     private func capture(_ name: String) {

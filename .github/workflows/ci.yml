@@ -47,11 +47,17 @@ jobs:
           echo "SIMULATOR_UDID=$udid" >> "$GITHUB_ENV"
           xcrun simctl bootstatus "$udid" -b
       - name: Test
-        run: >
-          xcodebuild test-without-building -project DEBU.xcodeproj -scheme DEBU
-          -destination "platform=iOS Simulator,id=$SIMULATOR_UDID,arch=arm64" -derivedDataPath build
-          -parallel-testing-enabled NO -resultBundlePath build/Tests.xcresult
+        run: |
+          (while sleep 10; do date +%T; uptime; ps -Aro %cpu,comm | head -6; done) > build/load.txt 2>&1 &
+          trap 'kill %1' EXIT
+          xcodebuild test-without-building -project DEBU.xcodeproj -scheme DEBU \
+            -destination "platform=iOS Simulator,id=$SIMULATOR_UDID,arch=arm64" -derivedDataPath build \
+            -parallel-testing-enabled NO -resultBundlePath build/Tests.xcresult
+      - name: Show system load
+        if: ${{ failure() }}
+        run: cat build/load.txt
       - name: Take screenshots
+        if: ${{ !cancelled() }}
         run: scripts/screenshots.sh "$SIMULATOR_UDID" build/Build/Products/Debug-iphonesimulator/DEBU.app screenshots
       - name: Export UI test screenshots
         if: ${{ !cancelled() }}
