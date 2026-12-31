@@ -3,23 +3,33 @@ import SwiftUI
 struct GuideView: View {
     var body: some View {
         List {
-            Section("guide.bmi.title") {
+            Section {
                 Text("guide.bmi.body")
                 Text("guide.bmi.limits")
+            } header: {
+                SectionHeader("guide.bmi.title")
             }
-            Section("guide.standards.title") {
+            Section {
                 Text("guide.standards.body")
+            } header: {
+                SectionHeader("guide.standards.title")
             }
-            Section("guide.references.title") {
+            Section {
                 Text("guide.references.body")
                 Text("guide.references.nonMedical")
+            } header: {
+                SectionHeader("guide.references.title")
             }
-            Section("guide.spec.title") {
+            Section {
                 Text("guide.spec.body")
+            } header: {
+                SectionHeader("guide.spec.title")
             }
-            Section("guide.sources.title") {
+            Section {
                 source("guide.sources.jasso", "https://www.jasso.or.jp/data/magazine/pdf/chart_A.pdf")
                 source("guide.sources.who", "https://www.who.int/data/nutrition/nlis/info/malnutrition-in-women")
+            } header: {
+                SectionHeader("guide.sources.title")
             }
         }
         .navigationTitle("guide.title")

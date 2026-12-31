@@ -12,36 +12,49 @@ struct SettingsView: View {
         @Bindable var settings = model.settings
         NavigationStack {
             Form {
-                Section("settings.calculation") {
+                Section {
                     Picker("standard.title", selection: $settings.standard) {
                         ForEach(ClassificationStandard.allCases, id: \.self) { Text($0.shortName) }
                     }
+                    .tint(Theme.secondary)
                     Picker("input.height.unit", selection: Binding(
                         get: { settings.heightUnit }, set: { model.setHeightUnit($0) }
                     )) {
                         ForEach(HeightUnit.allCases, id: \.self) { Text(verbatim: $0.symbol) }
                     }
+                    .tint(Theme.secondary)
                     Picker("input.weight.unit", selection: Binding(
                         get: { settings.weightUnit }, set: { model.setWeightUnit($0) }
                     )) {
                         ForEach(WeightUnit.allCases, id: \.self) { Text(verbatim: $0.symbol) }
                     }
+                    .tint(Theme.secondary)
+                } header: {
+                    SectionHeader("settings.calculation")
                 }
-                Section("settings.display") {
+                Section {
                     Picker("appearance.title", selection: $settings.appearance) {
                         ForEach(Appearance.allCases, id: \.self) { Text($0.name) }
                     }
+                    .tint(Theme.secondary)
                     Toggle("settings.nonMedical", isOn: $settings.showsNonMedicalReferences)
                     Button("settings.language") {
                         if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
                     }
+                } header: {
+                    SectionHeader("settings.display")
                 }
-                Section("settings.data") {
+                Section {
                     Button("reset.title", role: .destructive) { confirmsReset = true }
+                        .foregroundStyle(Theme.destructive)
+                } header: {
+                    SectionHeader("settings.data")
                 }
-                Section("settings.information") {
+                Section {
                     NavigationLink("guide.title") { GuideView() }
                     NavigationLink("privacy.title") { PrivacyView() }
+                } header: {
+                    SectionHeader("settings.information")
                 }
             }
             .navigationTitle("settings.title")

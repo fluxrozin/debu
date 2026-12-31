@@ -34,6 +34,10 @@ capture jasso-near-boundary ja ja_JP dark -standard jasso -heightCm 200 -weightK
 capture who-imperial en en_US dark -standard who -heightCm 170 -weightKg 65 -heightUnit feetInches -weightUnit pounds
 capture who-moderate ja ja_JP light -standard who -heightCm 200 -weightKg 66
 capture who-outside en en_US light -standard who -heightCm 200 -weightKg 200
+xcrun simctl ui "$udid" increase_contrast enabled
+capture high-contrast-light ja ja_JP light -standard who -heightCm 170 -weightKg 65
+capture high-contrast-dark en en_US dark -standard jasso -heightCm 170 -weightKg 80
+xcrun simctl ui "$udid" increase_contrast disabled
 xcrun simctl ui "$udid" content_size accessibility-extra-extra-extra-large
 capture largest-text ja ja_JP light -standard jasso -heightCm 170 -weightKg 65
 xcrun simctl ui "$udid" content_size large

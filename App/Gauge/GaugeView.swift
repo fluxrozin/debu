@@ -8,6 +8,7 @@ struct GaugeView: View {
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @ScaledMetric(relativeTo: .largeTitle) private var numberSize = 76
+    @ScaledMetric(relativeTo: .title2) private var dotSize = 16
 
     var body: some View {
         VStack(spacing: 4) {
@@ -24,7 +25,7 @@ struct GaugeView: View {
                 } icon: {
                     Circle()
                         .fill(Theme.color(for: reading.category))
-                        .frame(width: 16, height: 16)
+                        .frame(width: dotSize, height: dotSize)
                 }
                 .font(.title2.bold())
                 if reading.isOutsideGauge {

@@ -22,3 +22,17 @@ struct CardTitle: View {
             .accessibilityAddTraits(.isHeader)
     }
 }
+
+/// The system header gray is too faint in light mode (3.3:1).
+struct SectionHeader: View {
+    let title: LocalizedStringKey
+
+    init(_ title: LocalizedStringKey) {
+        self.title = title
+    }
+
+    var body: some View {
+        Text(title)
+            .foregroundStyle(Theme.secondary)
+    }
+}

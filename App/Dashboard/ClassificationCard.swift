@@ -7,6 +7,7 @@ struct ClassificationCard: View {
 
     @Environment(\.locale) private var locale
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @ScaledMetric(relativeTo: .subheadline) private var dotSize = 12
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -30,7 +31,7 @@ struct ClassificationCard: View {
                 .accessibilityHidden(true)
             Circle()
                 .fill(Theme.color(for: segment.category))
-                .frame(width: 12, height: 12)
+                .frame(width: dotSize, height: dotSize)
             let layout = dynamicTypeSize.isAccessibilitySize
                 ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2))
                 : AnyLayout(HStackLayout(spacing: 8))
@@ -39,6 +40,8 @@ struct ClassificationCard: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                 range(segment)
                     .monospacedDigit()
+                    .multilineTextAlignment(dynamicTypeSize.isAccessibilitySize ? .leading : .trailing)
+                    .layoutPriority(1)
             }
         }
         .font(.subheadline.weight(isCurrent ? .heavy : .regular))
