@@ -45,6 +45,7 @@ struct GaugeView: View {
         .animation(reduceMotion ? nil : .easeInOut(duration: 0.4), value: reading)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(accessibilityText)
+        .accessibilityIdentifier("gauge")
     }
 
     private var dial: some View {

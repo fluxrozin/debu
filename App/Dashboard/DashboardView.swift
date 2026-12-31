@@ -2,35 +2,80 @@ import BodyMetrics
 import SwiftUI
 
 struct DashboardView: View {
-    var measurement: BodyMeasurement?
-    var standard: ClassificationStandard
+    let model: DashboardModel
 
     @Environment(\.locale) private var locale
+    @FocusState private var focus: InputCards.Field?
+    @State private var showsSettings = false
+    @State private var confirmsReset = false
+    @State private var showsNotice = false
 
     var body: some View {
+        let settings = model.settings
+        let measurement = model.measurement
+        let reading = measurement.map {
+            GaugeReading(measurement: $0, standard: settings.standard, locale: locale)
+        }
         NavigationStack {
             ScrollView {
-                VStack(spacing: 24) {
-                    GaugeView(
-                        reading: measurement.map {
-                            GaugeReading(measurement: $0, standard: standard, locale: locale)
-                        },
-                        standard: standard
+                VStack(spacing: 12) {
+                    InputCards(model: model, focus: $focus)
+                    GaugeView(reading: reading, standard: settings.standard)
+                    SummaryCards(measurement: measurement, settings: settings)
+                    ComparisonCard(
+                        measurement: measurement, unit: settings.weightUnit,
+                        showsNonMedical: settings.showsNonMedicalReferences
                     )
+                    ClassificationCard(standard: settings.standard, current: reading?.category)
+                    NavigationLink {
+                        GuideView()
+                    } label: {
+                        Label("guide.title", systemImage: "info.circle")
+                            .font(.subheadline.weight(.semibold))
+                            .frame(maxWidth: .infinity, minHeight: 44)
+                    }
                     Text("disclaimer.bmiOnly")
                         .font(.footnote)
                         .foregroundStyle(Theme.secondary)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                .padding()
+                .padding(.horizontal)
+                .padding(.bottom)
             }
+            .scrollDismissesKeyboard(.interactively)
             .background(Theme.background)
             .navigationTitle(Text(verbatim: "DEBU"))
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button("settings.title", systemImage: "gearshape") { showsSettings = true }
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("reset.title", systemImage: "arrow.counterclockwise") { confirmsReset = true }
+                }
+                ToolbarItemGroup(placement: .keyboard) {
+                    Spacer()
+                    Button("keyboard.done") { focus = nil }
+                }
+            }
         }
+        .alert("reset.confirm", isPresented: $confirmsReset) {
+            Button("reset.action", role: .destructive) {
+                focus = nil
+                model.reset()
+            }
+            Button("cancel", role: .cancel) {}
+        }
+        .alert("notice.title", isPresented: $showsNotice) {
+            Button("notice.accept") { settings.hasSeenNotice = true }
+        } message: {
+            Text("notice.message")
+        }
+        .sheet(isPresented: $showsSettings) {
+            SettingsView(model: model)
+                .preferredColorScheme(settings.appearance.colorScheme)
+        }
+        .preferredColorScheme(settings.appearance.colorScheme)
+        .onAppear { showsNotice = !settings.hasSeenNotice }
     }
-}
-
-#Preview {
-    DashboardView(measurement: BodyMeasurement(heightCm: 170, weightKg: 65), standard: .jasso)
 }

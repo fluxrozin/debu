@@ -10,7 +10,10 @@
    <TestAction buildConfiguration="Debug" selectedDebuggerIdentifier="Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier="Xcode.DebuggerFoundation.Launcher.LLDB" shouldUseLaunchSchemeArgsEnv="YES">
       <Testables>
          <TestableReference skipped="NO">
-            <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="DEB000000000000000000017" BuildableName="DEBUTests.xctest" BlueprintName="DEBUTests" ReferencedContainer="container:DEBU.xcodeproj"/>
+            <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="DEB00000000000000000001F" BuildableName="DEBUTests.xctest" BlueprintName="DEBUTests" ReferencedContainer="container:DEBU.xcodeproj"/>
+         </TestableReference>
+         <TestableReference skipped="NO">
+            <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="DEB000000000000000000020" BuildableName="DEBUUITests.xctest" BlueprintName="DEBUUITests" ReferencedContainer="container:DEBU.xcodeproj"/>
          </TestableReference>
       </Testables>
    </TestAction>

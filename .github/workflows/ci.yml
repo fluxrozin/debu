@@ -50,10 +50,18 @@ jobs:
         run: >
           xcodebuild test-without-building -project DEBU.xcodeproj -scheme DEBU
           -destination "platform=iOS Simulator,id=$SIMULATOR_UDID,arch=arm64" -derivedDataPath build
-          -parallel-testing-enabled NO
+          -parallel-testing-enabled NO -resultBundlePath build/Tests.xcresult
       - name: Take screenshots
         run: scripts/screenshots.sh "$SIMULATOR_UDID" build/Build/Products/Debug-iphonesimulator/DEBU.app screenshots
+      - name: Export UI test screenshots
+        if: ${{ !cancelled() }}
+        run: |
+          xcrun xcresulttool export attachments --path build/Tests.xcresult --output-path build/attachments
+          mkdir -p screenshots/flow
+          jq -r '.[].attachments[] | [.exportedFileName, .suggestedHumanReadableName] | @tsv' build/attachments/manifest.json |
+            while IFS=$'\t' read -r file name; do cp "build/attachments/$file" "screenshots/flow/$name"; done
       - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
         with:
           name: screenshots
           path: screenshots

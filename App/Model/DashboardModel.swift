@@ -1,0 +1,125 @@
+import BodyMetrics
+import Foundation
+import Observation
+
+/// Holds the input. Canonical values change only when the user edits a field,
+/// so switching units back and forth never accumulates rounding errors.
+@MainActor @Observable
+final class DashboardModel {
+    let settings: SettingsStore
+
+    private(set) var heightState = InputState.empty
+    private(set) var weightState = InputState.empty
+    private(set) var centimetersText = ""
+    private(set) var feetText = ""
+    private(set) var inchesText = ""
+    private(set) var weightText = ""
+
+    @ObservationIgnored private let validator: InputValidator
+    @ObservationIgnored private let formatter: DisplayFormatter
+
+    init(settings: SettingsStore, locale: Locale = .current) {
+        self.settings = settings
+        validator = InputValidator(locale: locale)
+        formatter = DisplayFormatter(locale: locale)
+        if let height = settings.savedHeightCm, BodyMeasurement.heightRangeCm.contains(height) {
+            heightState = .valid(height)
+        }
+        if let weight = settings.savedWeightKg, BodyMeasurement.weightRangeKg.contains(weight) {
+            weightState = .valid(weight)
+        }
+        refreshHeightText()
+        refreshWeightText()
+    }
+
+    var measurement: BodyMeasurement? {
+        guard case .valid(let height) = heightState, case .valid(let weight) = weightState else {
+            return nil
+        }
+        return BodyMeasurement(heightCm: height, weightKg: weight)
+    }
+
+    // Text fields can write back an unchanged value when focus moves; that is not an edit.
+
+    func editCentimeters(_ text: String) {
+        guard text != centimetersText else { return }
+        centimetersText = text
+        updateHeight(validator.heightCentimeters(text))
+    }
+
+    func editFeet(_ text: String) {
+        guard text != feetText else { return }
+        feetText = text
+        updateHeight(validator.height(feet: feetText, inches: inchesText))
+    }
+
+    func editInches(_ text: String) {
+        guard text != inchesText else { return }
+        inchesText = text
+        updateHeight(validator.height(feet: feetText, inches: inchesText))
+    }
+
+    func editWeight(_ text: String) {
+        guard text != weightText else { return }
+        weightText = text
+        switch settings.weightUnit {
+        case .kilograms: weightState = validator.weightKilograms(text)
+        case .pounds: weightState = validator.weightPounds(text)
+        }
+        if case .valid(let weight) = weightState { settings.savedWeightKg = weight }
+    }
+
+    func setHeightUnit(_ unit: HeightUnit) {
+        guard unit != settings.heightUnit else { return }
+        settings.heightUnit = unit
+        refreshHeightText()
+    }
+
+    func setWeightUnit(_ unit: WeightUnit) {
+        guard unit != settings.weightUnit else { return }
+        settings.weightUnit = unit
+        refreshWeightText()
+    }
+
+    func reset() {
+        heightState = .empty
+        weightState = .empty
+        settings.savedHeightCm = nil
+        settings.savedWeightKg = nil
+        refreshHeightText()
+        refreshWeightText()
+    }
+
+    private func updateHeight(_ state: InputState) {
+        heightState = state
+        if case .valid(let height) = state { settings.savedHeightCm = height }
+    }
+
+    /// Text that is not a valid value has no meaning in another unit, so it is cleared.
+    private func refreshHeightText() {
+        centimetersText = ""
+        feetText = ""
+        inchesText = ""
+        guard case .valid(let height) = heightState else {
+            heightState = .empty
+            return
+        }
+        switch settings.heightUnit {
+        case .centimeters:
+            centimetersText = formatter.oneDecimal(height)
+        case .feetInches:
+            let value = UnitConverter.displayFeetInches(fromCentimeters: height)
+            feetText = String(value.feet)
+            inchesText = formatter.oneDecimal(value.inches)
+        }
+    }
+
+    private func refreshWeightText() {
+        guard case .valid(let weight) = weightState else {
+            weightText = ""
+            weightState = .empty
+            return
+        }
+        weightText = formatter.weight(weight, in: settings.weightUnit)
+    }
+}

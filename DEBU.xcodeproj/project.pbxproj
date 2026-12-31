@@ -25,40 +25,59 @@
 			remoteGlobalIDString = DEB000000000000000000006;
 			remoteInfo = DEBU;
 		};
+		DEB000000000000000000008 /* uitest proxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DEB000000000000000000005 /* Project */;
+			proxyType = 1;
+			remoteGlobalIDString = DEB000000000000000000006;
+			remoteInfo = DEBU;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		DEB000000000000000000008 /* DEBU.app */ = {
+		DEB000000000000000000009 /* DEBU.app */ = {
 			isa = PBXFileReference;
 			explicitFileType = wrapper.application;
 			includeInIndex = 0;
 			path = DEBU.app;
 			sourceTree = BUILT_PRODUCTS_DIR;
 		};
-		DEB000000000000000000009 /* DEBUTests.xctest */ = {
+		DEB00000000000000000000A /* DEBUTests.xctest */ = {
 			isa = PBXFileReference;
 			explicitFileType = wrapper.cfbundle;
 			includeInIndex = 0;
 			path = DEBUTests.xctest;
 			sourceTree = BUILT_PRODUCTS_DIR;
 		};
+		DEB00000000000000000000B /* DEBUUITests.xctest */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = DEBUUITests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		DEB00000000000000000000A /* App */ = {
+		DEB00000000000000000000C /* App */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = App;
 			sourceTree = "<group>";
 		};
-		DEB00000000000000000000B /* AppTests */ = {
+		DEB00000000000000000000D /* AppTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = AppTests;
+			sourceTree = "<group>";
+		};
+		DEB00000000000000000000E /* AppUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = AppUITests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		DEB00000000000000000000C /* App Frameworks */ = {
+		DEB00000000000000000000F /* App Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -66,7 +85,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		DEB00000000000000000000D /* Tests Frameworks */ = {
+		DEB000000000000000000010 /* Tests Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -74,23 +93,32 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		DEB000000000000000000011 /* UITests Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		DEB00000000000000000000F /* Main */ = {
+		DEB000000000000000000013 /* Main */ = {
 			isa = PBXGroup;
 			children = (
-				DEB00000000000000000000A /* App */,
-				DEB00000000000000000000B /* AppTests */,
-				DEB00000000000000000000E /* Products */,
+				DEB00000000000000000000C /* App */,
+				DEB00000000000000000000D /* AppTests */,
+				DEB00000000000000000000E /* AppUITests */,
+				DEB000000000000000000012 /* Products */,
 			);
 			sourceTree = "<group>";
 		};
-		DEB00000000000000000000E /* Products */ = {
+		DEB000000000000000000012 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				DEB000000000000000000008 /* DEBU.app */,
-				DEB000000000000000000009 /* DEBUTests.xctest */,
+				DEB000000000000000000009 /* DEBU.app */,
+				DEB00000000000000000000A /* DEBUTests.xctest */,
+				DEB00000000000000000000B /* DEBUUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -100,50 +128,73 @@
 /* Begin PBXNativeTarget section */
 		DEB000000000000000000006 /* DEBU */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = DEB000000000000000000010 /* DEBU configs */;
+			buildConfigurationList = DEB000000000000000000014 /* DEBU configs */;
 			buildPhases = (
-				DEB000000000000000000011 /* App Sources */,
-				DEB00000000000000000000C /* App Frameworks */,
-				DEB000000000000000000012 /* App Resources */,
+				DEB000000000000000000015 /* App Sources */,
+				DEB00000000000000000000F /* App Frameworks */,
+				DEB000000000000000000016 /* App Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				DEB00000000000000000000A /* App */,
+				DEB00000000000000000000C /* App */,
 			);
 			name = DEBU;
 			packageProductDependencies = (
 				DEB000000000000000000001 /* BodyMetrics product app */,
 			);
 			productName = DEBU;
-			productReference = DEB000000000000000000008 /* DEBU.app */;
+			productReference = DEB000000000000000000009 /* DEBU.app */;
 			productType = "com.apple.product-type.application";
 		};
-		DEB000000000000000000017 /* DEBUTests */ = {
+		DEB00000000000000000001F /* DEBUTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = DEB000000000000000000013 /* DEBUTests configs */;
+			buildConfigurationList = DEB000000000000000000017 /* DEBUTests configs */;
 			buildPhases = (
-				DEB000000000000000000014 /* Tests Sources */,
-				DEB00000000000000000000D /* Tests Frameworks */,
-				DEB000000000000000000015 /* Tests Resources */,
+				DEB000000000000000000018 /* Tests Sources */,
+				DEB000000000000000000010 /* Tests Frameworks */,
+				DEB000000000000000000019 /* Tests Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				DEB000000000000000000016 /* test dependency */,
+				DEB00000000000000000001A /* test dependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				DEB00000000000000000000B /* AppTests */,
+				DEB00000000000000000000D /* AppTests */,
 			);
 			name = DEBUTests;
 			packageProductDependencies = (
 				DEB000000000000000000002 /* BodyMetrics product tests */,
 			);
 			productName = DEBUTests;
-			productReference = DEB000000000000000000009 /* DEBUTests.xctest */;
+			productReference = DEB00000000000000000000A /* DEBUTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		DEB000000000000000000020 /* DEBUUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DEB00000000000000000001B /* DEBUUITests configs */;
+			buildPhases = (
+				DEB00000000000000000001C /* UITests Sources */,
+				DEB000000000000000000011 /* UITests Frameworks */,
+				DEB00000000000000000001D /* UITests Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DEB00000000000000000001E /* uitest dependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				DEB00000000000000000000E /* AppUITests */,
+			);
+			name = DEBUUITests;
+			packageProductDependencies = (
+			);
+			productName = DEBUUITests;
+			productReference = DEB00000000000000000000B /* DEBUUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 /* End PBXNativeTarget section */
 
@@ -155,12 +206,15 @@
 				LastSwiftUpdateCheck = 2660;
 				LastUpgradeCheck = 2660;
 				TargetAttributes = {
-					DEB000000000000000000017 = {
+					DEB00000000000000000001F = {
+						TestTargetID = DEB000000000000000000006;
+					};
+					DEB000000000000000000020 = {
 						TestTargetID = DEB000000000000000000006;
 					};
 				};
 			};
-			buildConfigurationList = DEB000000000000000000018 /* Project configs */;
+			buildConfigurationList = DEB000000000000000000021 /* Project configs */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -168,31 +222,39 @@
 				ja,
 				Base,
 			);
-			mainGroup = DEB00000000000000000000F /* Main */;
+			mainGroup = DEB000000000000000000013 /* Main */;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				DEB000000000000000000019 /* BodyMetrics package */,
+				DEB000000000000000000022 /* BodyMetrics package */,
 			);
 			preferredProjectObjectVersion = 77;
-			productRefGroup = DEB00000000000000000000E /* Products */;
+			productRefGroup = DEB000000000000000000012 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				DEB000000000000000000006 /* DEBU */,
-				DEB000000000000000000017 /* DEBUTests */,
+				DEB00000000000000000001F /* DEBUTests */,
+				DEB000000000000000000020 /* DEBUUITests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		DEB000000000000000000012 /* App Resources */ = {
+		DEB000000000000000000016 /* App Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		DEB000000000000000000015 /* Tests Resources */ = {
+		DEB000000000000000000019 /* Tests Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DEB00000000000000000001D /* UITests Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -202,14 +264,21 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		DEB000000000000000000011 /* App Sources */ = {
+		DEB000000000000000000015 /* App Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		DEB000000000000000000014 /* Tests Sources */ = {
+		DEB000000000000000000018 /* Tests Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DEB00000000000000000001C /* UITests Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -219,15 +288,20 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		DEB000000000000000000016 /* test dependency */ = {
+		DEB00000000000000000001A /* test dependency */ = {
 			isa = PBXTargetDependency;
 			target = DEB000000000000000000006 /* DEBU */;
 			targetProxy = DEB000000000000000000007 /* test proxy */;
 		};
+		DEB00000000000000000001E /* uitest dependency */ = {
+			isa = PBXTargetDependency;
+			target = DEB000000000000000000006 /* DEBU */;
+			targetProxy = DEB000000000000000000008 /* uitest proxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
-		DEB00000000000000000001A /* Project Debug */ = {
+		DEB000000000000000000023 /* Project Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -251,7 +325,7 @@
 			};
 			name = Debug;
 		};
-		DEB00000000000000000001B /* Project Release */ = {
+		DEB000000000000000000024 /* Project Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -272,7 +346,7 @@
 			};
 			name = Release;
 		};
-		DEB00000000000000000001C /* DEBU Debug */ = {
+		DEB000000000000000000025 /* DEBU Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -289,7 +363,7 @@
 			};
 			name = Debug;
 		};
-		DEB00000000000000000001D /* DEBU Release */ = {
+		DEB000000000000000000026 /* DEBU Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -306,7 +380,7 @@
 			};
 			name = Release;
 		};
-		DEB00000000000000000001E /* DEBUTests Debug */ = {
+		DEB000000000000000000027 /* DEBUTests Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -317,7 +391,7 @@
 			};
 			name = Debug;
 		};
-		DEB00000000000000000001F /* DEBUTests Release */ = {
+		DEB000000000000000000028 /* DEBUTests Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -325,35 +399,64 @@
 				PRODUCT_BUNDLE_IDENTIFIER = io.github.fluxrozin.debu.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DEBU.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/DEBU";
+			};
+			name = Release;
+		};
+		DEB000000000000000000029 /* DEBUUITests Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.fluxrozin.debu.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = DEBU;
+			};
+			name = Debug;
+		};
+		DEB00000000000000000002A /* DEBUUITests Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.fluxrozin.debu.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = DEBU;
 			};
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		DEB000000000000000000018 /* Project configs */ = {
+		DEB000000000000000000021 /* Project configs */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				DEB00000000000000000001A /* Project Debug */,
-				DEB00000000000000000001B /* Project Release */,
+				DEB000000000000000000023 /* Project Debug */,
+				DEB000000000000000000024 /* Project Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		DEB000000000000000000010 /* DEBU configs */ = {
+		DEB000000000000000000014 /* DEBU configs */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				DEB00000000000000000001C /* DEBU Debug */,
-				DEB00000000000000000001D /* DEBU Release */,
+				DEB000000000000000000025 /* DEBU Debug */,
+				DEB000000000000000000026 /* DEBU Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		DEB000000000000000000013 /* DEBUTests configs */ = {
+		DEB000000000000000000017 /* DEBUTests configs */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				DEB00000000000000000001E /* DEBUTests Debug */,
-				DEB00000000000000000001F /* DEBUTests Release */,
+				DEB000000000000000000027 /* DEBUTests Debug */,
+				DEB000000000000000000028 /* DEBUTests Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DEB00000000000000000001B /* DEBUUITests configs */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DEB000000000000000000029 /* DEBUUITests Debug */,
+				DEB00000000000000000002A /* DEBUUITests Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -361,7 +464,7 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		DEB000000000000000000019 /* BodyMetrics package */ = {
+		DEB000000000000000000022 /* BodyMetrics package */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Packages/BodyMetrics;
 		};
@@ -370,12 +473,12 @@
 /* Begin XCSwiftPackageProductDependency section */
 		DEB000000000000000000001 /* BodyMetrics product app */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = DEB000000000000000000019 /* BodyMetrics package */;
+			package = DEB000000000000000000022 /* BodyMetrics package */;
 			productName = BodyMetrics;
 		};
 		DEB000000000000000000002 /* BodyMetrics product tests */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = DEB000000000000000000019 /* BodyMetrics package */;
+			package = DEB000000000000000000022 /* BodyMetrics package */;
 			productName = BodyMetrics;
 		};
 /* End XCSwiftPackageProductDependency section */

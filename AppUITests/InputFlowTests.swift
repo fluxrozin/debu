@@ -1,0 +1,83 @@
+import XCTest
+
+@MainActor
+final class InputFlowTests: XCTestCase {
+    private let app = XCUIApplication()
+
+    override func setUp() async throws {
+        continueAfterFailure = false
+    }
+
+    /// First launch to relaunch, the way a new user goes through the app.
+    func testInputFlow() {
+        app.launchArguments = ["-AppleLanguages", "(ja)", "-AppleLocale", "ja_JP"]
+        app.launch()
+
+        let accept = app.alerts.buttons["確認しました"]
+        XCTAssertTrue(accept.waitForExistence(timeout: 30))
+        capture("01-notice")
+        accept.tap()
+
+        type("170", into: "input.centimeters")
+        type("65", into: "input.weight")
+        capture("02-typing")
+        app.toolbars.buttons["完了"].firstMatch.tap()
+        waitForGauge(containing: ["22.5", "普通体重", "日本肥満学会基準"])
+        XCTAssertTrue(element("spec").label.contains("105"))
+
+        app.segmentedControls.buttons["WHO"].tap()
+        waitForGauge(containing: ["22.5", "普通体重", "WHO国際基準"])
+        capture("03-result")
+
+        app.swipeUp()
+        capture("04-comparison")
+        XCTAssertTrue(element("reference.normalUpperBoundary").label.contains("約72.3 kg"))
+        app.swipeUp()
+        capture("05-classification")
+
+        app.terminate()
+        app.launch()
+        waitForGauge(containing: ["22.5", "普通体重", "WHO国際基準"])
+        XCTAssertFalse(app.alerts.firstMatch.exists)
+
+        app.buttons["設定"].tap()
+        XCTAssertTrue(app.navigationBars["設定"].waitForExistence(timeout: 10))
+        capture("06-settings")
+        app.buttons["指標の説明"].tap()
+        XCTAssertTrue(app.navigationBars["指標の説明"].waitForExistence(timeout: 10))
+        capture("07-guide")
+        app.navigationBars.buttons.firstMatch.tap()
+        app.navigationBars.buttons["完了"].tap()
+
+        app.buttons["入力値をリセット"].tap()
+        app.alerts.buttons["消去"].tap()
+        waitForGauge(containing: ["BMI未計算"])
+    }
+
+    private func element(_ identifier: String) -> XCUIElement {
+        app.descendants(matching: .any).matching(identifier: identifier).firstMatch
+    }
+
+    private func type(_ text: String, into identifier: String) {
+        let field = app.textFields[identifier]
+        XCTAssertTrue(field.waitForExistence(timeout: 10))
+        field.tap()
+        field.typeText(text)
+    }
+
+    private func waitForGauge(containing parts: [String]) {
+        let predicate = NSCompoundPredicate(
+            andPredicateWithSubpredicates: parts.map { NSPredicate(format: "label CONTAINS %@", $0) }
+        )
+        let gauge = element("gauge")
+        let matched = expectation(for: predicate, evaluatedWith: gauge)
+        XCTAssertEqual(XCTWaiter.wait(for: [matched], timeout: 30), .completed, gauge.label)
+    }
+
+    private func capture(_ name: String) {
+        let attachment = XCTAttachment(screenshot: app.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+}
