@@ -58,7 +58,7 @@ jobs:
         run: |
           xcrun xcresulttool export attachments --path build/Tests.xcresult --output-path build/attachments
           mkdir -p screenshots/flow
-          jq -r '.[].attachments[] | [.exportedFileName, .suggestedHumanReadableName] | @tsv' build/attachments/manifest.json |
+          jq -r '.[].attachments[] | select(.suggestedHumanReadableName | test("^[0-9]{2}-[a-z]+_")) | [.exportedFileName, .suggestedHumanReadableName] | @tsv' build/attachments/manifest.json |
             while IFS=$'\t' read -r file name; do cp "build/attachments/$file" "screenshots/flow/$name"; done
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}

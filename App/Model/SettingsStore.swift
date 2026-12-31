@@ -43,7 +43,7 @@ final class SettingsStore {
 
     init(defaults: UserDefaults = .standard, locale: Locale = .current) {
         func stored<Value: RawRepresentable<String>>(_ key: String) -> Value? {
-            defaults.string(forKey: key).flatMap(Value.init(rawValue:))
+            defaults.string(forKey: key).flatMap { Value(rawValue: $0) }
         }
         let isUS = locale.measurementSystem == .us
         let storedStandard: ClassificationStandard? = stored(Key.standard)

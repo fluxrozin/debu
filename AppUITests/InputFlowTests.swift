@@ -10,7 +10,8 @@ final class InputFlowTests: XCTestCase {
 
     /// First launch to relaunch, the way a new user goes through the app.
     func testInputFlow() {
-        app.launchArguments = ["-AppleLanguages", "(ja)", "-AppleLocale", "ja_JP"]
+        let japanese = ["-AppleLanguages", "(ja)", "-AppleLocale", "ja_JP"]
+        app.launchArguments = ["--erase-saved-data"] + japanese
         app.launch()
 
         let accept = app.alerts.buttons["確認しました"]
@@ -36,6 +37,7 @@ final class InputFlowTests: XCTestCase {
         capture("05-classification")
 
         app.terminate()
+        app.launchArguments = japanese
         app.launch()
         waitForGauge(containing: ["22.5", "普通体重", "WHO国際基準"])
         XCTAssertFalse(app.alerts.firstMatch.exists)
