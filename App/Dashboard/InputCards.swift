@@ -34,7 +34,7 @@ struct InputCards: View {
             }
             switch model.settings.heightUnit {
             case .centimeters:
-                field(.centimeters, "input.height", unit: "cm", text: model.centimetersText, edit: model.editCentimeters)
+                field(.centimeters, "input.height", text: model.centimetersText, edit: model.editCentimeters)
             case .feetInches:
                 HStack(spacing: 8) {
                     field(.feet, "input.height.feet", unit: "ft", text: model.feetText, edit: model.editFeet)
@@ -59,8 +59,7 @@ struct InputCards: View {
                 )
             }
             field(
-                .weight, "input.weight", unit: model.settings.weightUnit.symbol,
-                text: model.weightText, edit: model.editWeight
+                .weight, "input.weight", text: model.weightText, edit: model.editWeight
             )
             error(
                 for: model.weightState, isEditing: focus == .weight,
@@ -103,8 +102,9 @@ struct InputCards: View {
         .accessibilityValue(Text(verbatim: selection[keyPath: symbol]))
     }
 
+    /// `unit` is needed only where one card has two fields; otherwise the unit menu already shows it.
     private func field(
-        _ field: Field, _ label: LocalizedStringKey, unit: String, text: String,
+        _ field: Field, _ label: LocalizedStringKey, unit: String? = nil, text: String,
         edit: @escaping @MainActor (String) -> Void
     ) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 4) {
@@ -115,11 +115,13 @@ struct InputCards: View {
                 .keyboardType(field == .feet ? .numberPad : .decimalPad)
                 .focused($focus, equals: field)
                 .accessibilityIdentifier("input.\(field)")
-            Text(verbatim: unit)
-                .font(.subheadline)
-                .foregroundStyle(Theme.secondary)
-                .fixedSize()
-                .accessibilityHidden(true)
+            if let unit {
+                Text(verbatim: unit)
+                    .font(.subheadline)
+                    .foregroundStyle(Theme.secondary)
+                    .fixedSize()
+                    .accessibilityHidden(true)
+            }
         }
         .frame(minHeight: 44)
         .contentShape(.rect)

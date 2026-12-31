@@ -45,11 +45,13 @@ final class InputFlowTests: XCTestCase {
         app.buttons["設定"].tap()
         XCTAssertTrue(app.navigationBars["設定"].waitForExistence(timeout: 10))
         capture("06-settings")
-        app.buttons["指標の説明"].tap()
+        // The dashboard behind the sheet has a button with the same name.
+        app.collectionViews.buttons["指標の説明"].tap()
         XCTAssertTrue(app.navigationBars["指標の説明"].waitForExistence(timeout: 10))
         capture("07-guide")
-        app.navigationBars.buttons.firstMatch.tap()
-        app.navigationBars.buttons["完了"].tap()
+        app.navigationBars["指標の説明"].buttons.firstMatch.tap()
+        app.navigationBars["設定"].buttons["完了"].tap()
+        XCTAssertTrue(app.navigationBars["設定"].waitForNonExistence(timeout: 10))
 
         app.buttons["入力値をリセット"].tap()
         app.alerts.buttons["消去"].tap()
