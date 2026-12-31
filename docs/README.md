@@ -10,6 +10,8 @@ iPhoneアプリ「DEBU」の設計文書。元の要件書v1.0の内容は、す
 | [画面設計](ui-design.md) | 画面構成、ゲージ、配色案、状態、アクセシビリティ |
 | [開発計画](development-plan.md) | 工程、完了条件、リスク |
 | [テスト計画](test-plan.md) | テストデータと受入条件 |
+| [配布手順](release.md) | 審査要件の確認結果、申請内容、TestFlightまでの手順 |
+| [プライバシーポリシー](privacy-policy.md) | 公開用。アプリとApp Storeから参照する |
 
 ## 読み方
 

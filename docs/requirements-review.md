@@ -88,10 +88,9 @@
 | JASSOの全区分、標準体重のBMI 22 | [日本肥満学会の肥満度分類表](https://www.jasso.or.jp/data/magazine/pdf/chart_A.pdf) | 一致 |
 | WHOの18.5、25、30、35、40 | 同表のWHO基準欄 | 一致 |
 | WHOの17.0 | [WHO Malnutrition in women](https://www.who.int/data/nutrition/nlis/info/malnutrition-in-women) | 一致。17.0未満を「やせ」とする |
-| WHOの16.0 | WHOの一次資料では未確認 | 二次資料（Wikipedia）とは一致。要件書記載のWHO報告書PDFは自動取得できず、配布前に目視で確認する |
+| WHOの全区分（16.0を含む） | [WHO SuRF Report 2](https://iris.who.int/server/api/core/bitstreams/6c8852f7-9e0c-4252-bb0c-c9724411f878/content)の表3.1（PDFの24枚目） | 一致。16.00未満を重度、16.00〜16.99を中等度、17.00〜18.49を軽度の「やせ」とする（2027-01-01確認） |
 
 ## 6. 未確認の事項
 
 - 残り3枚の参考画像。
-- 上記のWHO 16.0の一次資料と、要件書15章のその他の資料。
-- App Store審査とSDKの最新要件。配布準備時に確認する。
+- 要件書15章のその他の資料。

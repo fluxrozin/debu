@@ -70,6 +70,25 @@ jobs:
           path: screenshots
           retention-days: 14
 
+  # Builds the shipping configuration without signing, which needs an Apple Developer account.
+  archive:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Archive
+        run: >
+          xcodebuild archive -project DEBU.xcodeproj -scheme DEBU -configuration Release
+          -destination 'generic/platform=iOS' -archivePath build/DEBU.xcarchive CODE_SIGNING_ALLOWED=NO
+      - name: Check the bundle
+        run: |
+          app=build/DEBU.xcarchive/Products/Applications/DEBU.app
+          plutil -p "$app/Info.plist"
+          test "$(plutil -extract ITSAppUsesNonExemptEncryption raw "$app/Info.plist")" = false
+          test "$(plutil -extract CFBundleIcons.CFBundlePrimaryIcon.CFBundleIconName raw "$app/Info.plist")" = AppIcon
+          test -f "$app/PrivacyInfo.xcprivacy"
+
   # Slow, so only on demand: gh workflow run ci.yml --ref <branch>
   layout:
     if: github.event_name == 'workflow_dispatch'

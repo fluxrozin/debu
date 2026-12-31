@@ -585,13 +585,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "BMI alone cannot assess your health or diagnose disease. Body composition, age, pregnancy and muscle mass can all affect what it means."
+            "value" : "BMI alone cannot assess your health or diagnose disease. Body composition, age, pregnancy and muscle mass can all affect what it means. Talk to a doctor before making any health decision."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "BMIだけで健康状態や疾患を判断することはできません。体組成、年齢、妊娠、筋肉量などによって意味が変わります。"
+            "value" : "BMIだけで健康状態や疾患を判断することはできません。体組成、年齢、妊娠、筋肉量などによって意味が変わります。健康に関する判断は、医師に相談してください。"
           }
         }
       }
@@ -711,6 +711,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "WHO BMIの指標（英語）"
+          }
+        }
+      }
+    },
+    "guide.sources.whoTable" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WHO BMI classification table (PDF, table 3.1)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WHO BMI分類表（英語PDF、表3.1）"
           }
         }
       }
@@ -942,13 +959,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DEBU is for adults aged 20 or over. It helps you understand body measurements and does not diagnose disease."
+            "value" : "DEBU is for adults aged 20 or over. It helps you understand body measurements and does not diagnose disease. Talk to a doctor before making any health decision."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DEBUは20歳以上の成人を対象としています。身体指標を理解するためのアプリで、病気を診断するものではありません。"
+            "value" : "DEBUは20歳以上の成人を対象としています。身体指標を理解するためのアプリで、病気を診断するものではありません。健康に関する判断は、医師に相談してください。"
           }
         }
       }
@@ -983,6 +1000,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "端末のバックアップに、これらのデータが含まれる場合があります。"
+          }
+        }
+      }
+    },
+    "privacy.policy" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy policy (web)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プライバシーポリシー（Web）"
           }
         }
       }
