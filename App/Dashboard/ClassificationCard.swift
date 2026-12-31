@@ -6,6 +6,7 @@ struct ClassificationCard: View {
     let current: BMICategory?
 
     @Environment(\.locale) private var locale
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -30,11 +31,15 @@ struct ClassificationCard: View {
             Circle()
                 .fill(Theme.color(for: segment.category))
                 .frame(width: 12, height: 12)
-            Text(segment.category.name)
-                .frame(maxWidth: .infinity, alignment: .leading)
-            range(segment)
-                .monospacedDigit()
-                .multilineTextAlignment(.trailing)
+            let layout = dynamicTypeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2))
+                : AnyLayout(HStackLayout(spacing: 8))
+            layout {
+                Text(segment.category.name)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                range(segment)
+                    .monospacedDigit()
+            }
         }
         .font(.subheadline.weight(isCurrent ? .heavy : .regular))
         .padding(.vertical, 8)

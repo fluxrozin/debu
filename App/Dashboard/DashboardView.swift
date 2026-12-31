@@ -38,6 +38,7 @@ struct DashboardView: View {
                         .font(.footnote)
                         .foregroundStyle(Theme.secondary)
                         .frame(maxWidth: .infinity, alignment: .leading)
+                        .accessibilityIdentifier("dashboard.end")
                 }
                 .padding(.horizontal)
                 .padding(.bottom)

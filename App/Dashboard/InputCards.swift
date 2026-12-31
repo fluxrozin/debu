@@ -35,12 +35,12 @@ struct InputCards: View {
             }
             switch model.settings.heightUnit {
             case .centimeters:
-                field(.centimeters, "input.height", text: model.centimetersText, edit: model.editCentimeters)
+                field(.centimeters, "input.height", spokenUnit: "cm", text: model.centimetersText, edit: model.editCentimeters)
             case .feetInches:
                 HStack(spacing: 8) {
-                    field(.feet, "input.height.feet", unit: "ft", text: model.feetText, edit: model.editFeet)
+                    field(.feet, "input.height.feet", unit: "ft", spokenUnit: "ft", text: model.feetText, edit: model.editFeet)
                         .frame(width: feetWidth)
-                    field(.inches, "input.height.inches", unit: "in", text: model.inchesText, edit: model.editInches)
+                    field(.inches, "input.height.inches", unit: "in", spokenUnit: "in", text: model.inchesText, edit: model.editInches)
                 }
             }
             error(
@@ -60,7 +60,8 @@ struct InputCards: View {
                 )
             }
             field(
-                .weight, "input.weight", text: model.weightText, edit: model.editWeight
+                .weight, "input.weight", spokenUnit: model.settings.weightUnit.symbol,
+                text: model.weightText, edit: model.editWeight
             )
             error(
                 for: model.weightState, isEditing: focus == .weight,
@@ -105,7 +106,8 @@ struct InputCards: View {
 
     /// `unit` is needed only where one card has two fields; otherwise the unit menu already shows it.
     private func field(
-        _ field: Field, _ label: LocalizedStringKey, unit: String? = nil, text: String,
+        _ field: Field, _ label: LocalizedStringKey, unit: String? = nil, spokenUnit: String,
+        text: String,
         edit: @escaping @MainActor (String) -> Void
     ) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 4) {
@@ -115,6 +117,7 @@ struct InputCards: View {
                 .minimumScaleFactor(0.6)
                 .keyboardType(field == .feet ? .numberPad : .decimalPad)
                 .focused($focus, equals: field)
+                .accessibilityLabel(Text("\(Text(label)), \(Text(verbatim: spokenUnit))"))
                 .accessibilityIdentifier("input.\(field)")
             if let unit {
                 Text(verbatim: unit)

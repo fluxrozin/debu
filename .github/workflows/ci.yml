@@ -52,7 +52,8 @@ jobs:
           trap 'kill %1' EXIT
           xcodebuild test-without-building -project DEBU.xcodeproj -scheme DEBU \
             -destination "platform=iOS Simulator,id=$SIMULATOR_UDID,arch=arm64" -derivedDataPath build \
-            -parallel-testing-enabled NO -resultBundlePath build/Tests.xcresult
+            -parallel-testing-enabled NO -resultBundlePath build/Tests.xcresult \
+            -skip-testing:DEBUUITests/LayoutTests
       - name: Show system load
         if: ${{ failure() }}
         run: cat build/load.txt
@@ -61,14 +62,51 @@ jobs:
         run: scripts/screenshots.sh "$SIMULATOR_UDID" build/Build/Products/Debug-iphonesimulator/DEBU.app screenshots
       - name: Export UI test screenshots
         if: ${{ !cancelled() }}
-        run: |
-          xcrun xcresulttool export attachments --path build/Tests.xcresult --output-path build/attachments
-          mkdir -p screenshots/flow
-          jq -r '.[].attachments[] | select(.suggestedHumanReadableName | test("^[0-9]{2}-[a-z]+_")) | [.exportedFileName, .suggestedHumanReadableName] | @tsv' build/attachments/manifest.json |
-            while IFS=$'\t' read -r file name; do cp "build/attachments/$file" "screenshots/flow/$name"; done
+        run: scripts/export-attachments.sh build/Tests.xcresult screenshots/flow
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
           name: screenshots
+          path: screenshots
+          retention-days: 14
+
+  # Slow, so only on demand: gh workflow run ci.yml --ref <branch>
+  layout:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: macos-26
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: small, device: iPhone SE (3rd generation) }
+          - { name: large, device: iPhone 17 Pro Max }
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build
+        run: >
+          xcodebuild build-for-testing -project DEBU.xcodeproj -scheme DEBU
+          -destination 'generic/platform=iOS Simulator' -derivedDataPath build
+          ARCHS=arm64 CODE_SIGNING_ALLOWED=NO
+      - name: Start simulator
+        env:
+          DEVICE: ${{ matrix.device }}
+        run: |
+          udid=$(xcrun simctl create Layout "$DEVICE" com.apple.CoreSimulator.SimRuntime.iOS-26-5)
+          echo "SIMULATOR_UDID=$udid" >> "$GITHUB_ENV"
+          xcrun simctl bootstatus "$udid" -b
+      - name: Capture every page
+        run: >
+          xcodebuild test-without-building -project DEBU.xcodeproj -scheme DEBU
+          -destination "platform=iOS Simulator,id=$SIMULATOR_UDID,arch=arm64" -derivedDataPath build
+          -parallel-testing-enabled NO -resultBundlePath build/Tests.xcresult
+          -only-testing:DEBUUITests/LayoutTests
+      - name: Export screenshots
+        if: ${{ !cancelled() }}
+        run: scripts/export-attachments.sh build/Tests.xcresult screenshots
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: layout-${{ matrix.name }}
           path: screenshots
           retention-days: 14
