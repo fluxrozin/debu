@@ -24,24 +24,30 @@ struct ClassificationCard: View {
     }
 
     private func row(_ segment: BMISegment, isCurrent: Bool) -> some View {
-        HStack(spacing: 8) {
-            Image(systemName: "arrowtriangle.right.fill")
-                .font(.caption2)
-                .opacity(isCurrent ? 1 : 0)
-                .accessibilityHidden(true)
-            Circle()
-                .fill(Theme.color(for: segment.category))
-                .frame(width: dotSize, height: dotSize)
-            let layout = dynamicTypeSize.isAccessibilitySize
-                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2))
-                : AnyLayout(HStackLayout(spacing: 8))
-            layout {
-                Text(segment.category.name)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                range(segment)
-                    .monospacedDigit()
-                    .multilineTextAlignment(dynamicTypeSize.isAccessibilitySize ? .leading : .trailing)
-                    .layoutPriority(1)
+        Group {
+            if dynamicTypeSize.isAccessibilitySize {
+                VStack(alignment: .leading, spacing: 2) {
+                    HStack(spacing: 8) {
+                        if isCurrent { arrow }
+                        dot(segment)
+                        Text(segment.category.name)
+                    }
+                    range(segment)
+                        .monospacedDigit()
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            } else {
+                HStack(spacing: 8) {
+                    arrow
+                        .opacity(isCurrent ? 1 : 0)
+                    dot(segment)
+                    Text(segment.category.name)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    range(segment)
+                        .monospacedDigit()
+                        .multilineTextAlignment(.trailing)
+                        .layoutPriority(1)
+                }
             }
         }
         .font(.subheadline.weight(isCurrent ? .heavy : .regular))
@@ -56,6 +62,18 @@ struct ClassificationCard: View {
         }
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(isCurrent ? .isSelected : [])
+    }
+
+    private var arrow: some View {
+        Image(systemName: "arrowtriangle.right.fill")
+            .font(.caption2)
+            .accessibilityHidden(true)
+    }
+
+    private func dot(_ segment: BMISegment) -> some View {
+        Circle()
+            .fill(Theme.color(for: segment.category))
+            .frame(width: dotSize, height: dotSize)
     }
 
     private func range(_ segment: BMISegment) -> Text {

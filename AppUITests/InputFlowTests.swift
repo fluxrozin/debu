@@ -19,6 +19,7 @@ final class InputFlowTests: XCTestCase {
         capture("01-notice")
         accept.tap()
 
+        XCTAssertEqual(element("input.centimeters").label, "身長, cm")
         type("170", into: "input.centimeters")
         type("65", into: "input.weight")
         capture("02-typing")
@@ -32,7 +33,9 @@ final class InputFlowTests: XCTestCase {
 
         app.swipeUp()
         capture("04-comparison")
-        XCTAssertTrue(element("reference.normalUpperBoundary").label.contains("約72.3 kg"))
+        // VoiceOver reads the row in this order.
+        let row = element("reference.normalUpperBoundary").label
+        XCTAssertNotNil(row.range(of: "普通体重の上限境界.*医学的境界.*約72\\.3 kg.*BMI 25\\.0", options: .regularExpression), row)
         app.swipeUp()
         capture("05-classification")
 
