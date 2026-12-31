@@ -11,6 +11,9 @@ App/                    SwiftUIアプリ（要macOS・Xcode）
   Dashboard/            メイン画面、ゲージ、比較、分類一覧
   Settings/             設定、説明
   Resources/            String Catalog、色、PrivacyInfo.xcprivacy
+AppTests/               アプリの単体テスト
+DEBU.xcodeproj/         App/とAppTests/のファイルは自動で取り込まれる
+scripts/                CI用スクリプト
 Packages/BodyMetrics/   計算パッケージ（Foundationのみ）
   Sources/BodyMetrics/
   Tests/BodyMetricsTests/
