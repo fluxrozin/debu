@@ -1,5 +1,7 @@
 # 配布手順
 
+> **現在の方針（2027-01-01）:** Apple Developer Programには登録しない。そのためTestFlightとApp Storeでは配布しない。以下は、方針を変えるときのために残す。
+
 TestFlightで実機に配り、App Storeに申請するまでの手順。要件は2027-01-01にAppleの公式ページで確認した。申請前に[最新の要件](https://developer.apple.com/news/upcoming-requirements/)を見直す。
 
 ## 1. 審査要件の確認結果
