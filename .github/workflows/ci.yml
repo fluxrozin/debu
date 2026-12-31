@@ -41,11 +41,17 @@ jobs:
           test -n "$udid"
           echo "SIMULATOR_UDID=$udid" >> "$GITHUB_ENV"
           xcrun simctl boot "$udid"
-      - name: Build and test
+      # Builds while the simulator is still booting.
+      - name: Build
         run: >
-          xcodebuild test -project DEBU.xcodeproj -scheme DEBU
-          -destination "id=$SIMULATOR_UDID" -derivedDataPath build
-          -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO
+          xcodebuild build-for-testing -project DEBU.xcodeproj -scheme DEBU
+          -destination 'generic/platform=iOS Simulator' -derivedDataPath build
+          ARCHS=arm64 CODE_SIGNING_ALLOWED=NO
+      - name: Test
+        run: >
+          xcodebuild test-without-building -project DEBU.xcodeproj -scheme DEBU
+          -destination "platform=iOS Simulator,id=$SIMULATOR_UDID,arch=arm64" -derivedDataPath build
+          -parallel-testing-enabled NO
       - name: Take screenshots
         run: scripts/screenshots.sh "$SIMULATOR_UDID" build/Build/Products/Debug-iphonesimulator/DEBU.app screenshots
       - uses: actions/upload-artifact@v7
