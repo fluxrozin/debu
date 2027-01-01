@@ -64,7 +64,8 @@ final class LayoutTests: XCTestCase {
         for _ in 1...15 where !(card.exists && card.isHittable) { app.swipeUp(velocity: .slow) }
         card.tap()
         XCTAssertTrue(app.datePickers.firstMatch.waitForExistence(timeout: 10))
-        captureEditor("30-en-xxxl-profile")
+        // From below the date wheels, which would turn instead of scrolling the form.
+        captureEditor("30-en-xxxl-profile", from: 0.9)
     }
 
     private func captureHistory(
@@ -85,11 +86,11 @@ final class LayoutTests: XCTestCase {
     }
 
     /// Drags above the keyboard, where a normal swipe would start on the keys.
-    private func captureEditor(_ name: String) {
+    private func captureEditor(_ name: String, from start: CGFloat = 0.55) {
         for page in 1...5 {
             capture("\(name)-\(page)", app)
-            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.55))
-                .press(forDuration: 0.1, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.25)))
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: start))
+                .press(forDuration: 0.1, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: start - 0.3)))
         }
     }
 

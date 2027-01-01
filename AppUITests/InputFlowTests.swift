@@ -127,7 +127,8 @@ final class InputFlowTests: XCTestCase {
         for _ in 1...5 where !high.isHittable { app.swipeUp(velocity: .slow) }
         high.tap()
         XCTAssertNotNil(energy.label.range(of: "2,[0-9]{2}0.*基礎代謝 × 2\\.00", options: .regularExpression), energy.label)
-        app.swipeUp(velocity: .slow)
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7))
+            .press(forDuration: 0.1, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.4)))
         capture("19-energy")
         app.swipeDown()
 

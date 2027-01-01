@@ -25,25 +25,18 @@ struct EnergySection: View {
             VStack(alignment: .leading, spacing: 2) {
                 KilocaloriesText(value: energy.selected.kilocalories)
                 Text("energy.factor \(energy.selected.factor)")
-                Text(energy.selected.level.detail)
+                    .font(.caption)
+                    .foregroundStyle(Theme.secondary)
             }
-            .font(.caption)
-            .foregroundStyle(Theme.secondary)
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("energy")
+            Text(energy.selected.level.detail)
+                .font(.caption)
+                .foregroundStyle(Theme.secondary)
+                .fixedSize(horizontal: false, vertical: true)
             VStack(alignment: .leading, spacing: 4) {
                 ForEach(energy.others, id: \.level) { other in
-                    HStack(alignment: .firstTextBaseline) {
-                        Text(other.level.name)
-                        Spacer()
-                        Text(verbatim: other.kilocalories.formatted())
-                            .monospacedDigit()
-                            .fontWeight(.semibold)
-                        Text("bmr.unit")
-                            .foregroundStyle(Theme.secondary)
-                    }
-                    .font(.footnote)
-                    .accessibilityElement(children: .combine)
+                    row(other)
                 }
             }
             Text("energy.note")
@@ -51,6 +44,24 @@ struct EnergySection: View {
                 .foregroundStyle(Theme.secondary)
         }
         .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private func row(_ row: DashboardModel.Energy.Row) -> some View {
+        let isLarge = dynamicTypeSize.isAccessibilitySize
+        let layout = isLarge
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline))
+        return layout {
+            Text(row.level.name)
+            if !isLarge { Spacer() }
+            Text(verbatim: row.kilocalories.formatted())
+                .monospacedDigit()
+                .fontWeight(.semibold)
+            Text("bmr.unit")
+                .foregroundStyle(Theme.secondary)
+        }
+        .font(.footnote)
+        .accessibilityElement(children: .combine)
     }
 
     private var levelPicker: some View {
