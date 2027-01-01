@@ -19,7 +19,7 @@ struct ResultImage: Transferable {
         DataRepresentation(exportedContentType: .png) { image in
             try await image.png()
         }
-        .suggestedFileName("DEBU.png")
+        .suggestedFileName("Irohakari.png")
     }
 
     @MainActor
@@ -49,7 +49,7 @@ private struct ResultPicture: View {
     var body: some View {
         VStack(spacing: 16) {
             HStack(alignment: .firstTextBaseline) {
-                Text(verbatim: "DEBU")
+                Text("app.name")
                     .font(.system(.title3, design: .rounded, weight: .black))
                 Spacer()
                 Text(date, format: .dateTime.year().month().day())

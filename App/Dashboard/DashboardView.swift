@@ -53,7 +53,7 @@ struct DashboardView: View {
             }
             .scrollDismissesKeyboard(.interactively)
             .background(Theme.background)
-            .navigationTitle(Text(verbatim: "DEBU"))
+            .navigationTitle("app.name")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {

@@ -72,7 +72,7 @@ struct PrivacyView: View {
             Text("privacy.processing")
             Text("privacy.storage")
             Text("privacy.backup")
-            if let url = URL(string: "https://github.com/fluxrozin/debu/blob/main/docs/privacy-policy.md") {
+            if let url = URL(string: "https://github.com/fluxrozin/irohakari/blob/main/docs/privacy-policy.md") {
                 Link("privacy.policy", destination: url)
             }
         }

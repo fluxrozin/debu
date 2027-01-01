@@ -13,7 +13,7 @@ App/                    SwiftUIアプリ（要macOS・Xcode）
   Resources/            String Catalog、色、PrivacyInfo.xcprivacy
 AppTests/               アプリの単体テスト
 AppUITests/             画面操作のテスト
-DEBU.xcodeproj/         App/とAppTests/のファイルは自動で取り込まれる
+Irohakari.xcodeproj/    App/とAppTests/のファイルは自動で取り込まれる
 scripts/                CI用スクリプト
 Packages/BodyMetrics/   計算パッケージ（Foundationのみ）
   Sources/BodyMetrics/
@@ -158,7 +158,7 @@ CSVはUTF-8（BOM付き）、古い順で、列は`date,height_cm,weight_kg,bmi,
 
 ## 7. ヘルスケア連携への備え
 
-Apple Developer Programへの参加後に作る（[要件](requirements.md)）。
+TestFlightでの配布を確かめた後に作る（[要件](requirements.md)）。
 
 - HealthKitの権限と入出力は`HealthKitService`にまとめる。
 - HealthKit由来のデータをiCloudに保存しない前提とし、着手時にAppleの最新規定を確認する。

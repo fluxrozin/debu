@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct DEBUApp: App {
+struct IrohakariApp: App {
     @State private var model: DashboardModel
     @State private var history: HistoryStore
 

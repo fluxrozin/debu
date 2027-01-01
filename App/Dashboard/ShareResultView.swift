@@ -23,7 +23,7 @@ struct ShareResultView: View {
             Form {
                 Section {
                     Toggle("share.measurements", isOn: $settings.sharesMeasurements)
-                    ShareLink(item: image, preview: SharePreview(Text(verbatim: "DEBU"), image: image)) {
+                    ShareLink(item: image, preview: SharePreview(Text("app.name"), image: image)) {
                         Label("share.action", systemImage: "square.and.arrow.up")
                     }
                 }

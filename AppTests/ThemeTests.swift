@@ -2,7 +2,7 @@ import SwiftUI
 import Testing
 import UIKit
 
-@testable import DEBU
+@testable import Irohakari
 
 /// WCAG AA for body text. Xcode's audit also reports text blurred behind the navigation bar,
 /// so the palette itself is checked here.

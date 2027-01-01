@@ -2,7 +2,7 @@
 
 元の要件書v1.0を精査した記録。結果は[要件](requirements.md)と各設計文書に反映済み。
 
-本書の「要件書」と章番号は、統合前の[要件書v1.0](https://github.com/fluxrozin/debu/blob/87b5342c4a42c3de91f7b0bafe9811d123d514e0/BMI_App_Requirements_and_UI_Design.md)を指す。
+本書の「要件書」と章番号は、統合前の[要件書v1.0](https://github.com/fluxrozin/irohakari/blob/87b5342c4a42c3de91f7b0bafe9811d123d514e0/BMI_App_Requirements_and_UI_Design.md)を指す。
 
 ## 1. 参考画像
 
@@ -71,20 +71,21 @@
 
 | ID | 事項 | 決定 |
 |---|---|---|
-| D-01 | アプリ名 | DEBU。Bundle IDは仮に`io.github.fluxrozin.debu`とし、配布準備で確定する |
+| D-01 | アプリ名 | いろはかり（英語名: Irohakari）。Bundle IDは`com.irohakari.app`。旧名は「DEBU」（2027-01-01に変更） |
 | D-02 | 最低対応iOS | iOS 18 |
 | D-03 | 入力範囲 | 身長100〜250cm、体重20〜300kg |
 | D-04 | 20歳以上の確認方法 | 初回に対象範囲を案内。年齢の入力は求めない（基礎代謝を使う人だけ生年月日を保存する。D-12） |
 | D-05 | 美容関連3指標の表示 | 初期表示し、設定で非表示にできる |
 | D-06 | ビルド環境 | GitHub ActionsのmacOSランナー |
 | D-07 | 配色・フォント | [画面設計](ui-design.md)のデザインで暫定確定。後から調整できる |
-| D-08 | HealthKitの同期方式 | Apple Developer Programへの参加後、連携の着手前に決める（D-14） |
+| D-08 | HealthKitの同期方式 | TestFlightへの移行後、連携の着手前に決める（D-14） |
 | D-09 | 収益化、M3の指標と計算式 | M1では扱わない。M3着手前に決める |
-| D-14 | ヘルスケア連携 | Apple Developer Programに参加した後に作る。無料のApple IDとSideloadlyで入れると、HealthKitの権限が付かないため（2027-01-01に実機で確認・決定）。詳細は[要件](requirements.md)の「HealthKit（Developer Program参加後）」 |
+| D-15 | ウィジェット | ヘルスケア連携の次の候補とする。App IDではApp Groups（`group.com.irohakari.app`）を有効にした（2027-01-01決定） |
+| D-14 | ヘルスケア連携 | TestFlightでの配布を確かめた後に作る。無料のApple IDとSideloadlyで入れると、HealthKitの権限が付かないため（2027-01-01に実機で確認・決定）。詳細は[要件](requirements.md)の「HealthKit（TestFlight移行後）」 |
 | D-13 | 総エネルギー消費量 | 食事摂取基準（2025年版）の係数で推定し、基礎代謝のカードに加える。活動レベルは生年月日と同じ画面で選び、代謝は「体重の比較」と切り替えて表示する。摂取量の推奨値としては扱わない（2027-01-01決定） |
 | D-12 | 基礎代謝の式と、年齢・性別の扱い | 国立健康・栄養研究所の式とMifflin–St Jeor式を切り替える。生年月日と性別を任意で端末内に保存する（2027-01-01決定） |
 | D-11 | M1後の追加機能の順序 | 自分のベスト体重 → 履歴・グラフ・書き出し → BMR → HealthKit（無料のApple IDで使えるか試作で確認してから決める）（2027-01-01決定） |
-| D-10 | 配布 | Apple Developer Programに登録せず、TestFlightとApp Storeでは配布しない（2027-01-01決定） |
+| D-10 | 配布 | Apple Developer Programの署名を使い、実機への配布はTestFlightに一本化する（2027-01-01決定）。同日の「登録せず、TestFlightでは配布しない」という決定を改めた |
 
 ## 5. 分類表の出典照合
 

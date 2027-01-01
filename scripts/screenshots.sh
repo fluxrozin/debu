@@ -1,9 +1,9 @@
 #!/bin/bash
-# Usage: screenshots.sh <simulator-udid> <path/to/DEBU.app> <output-dir>
+# Usage: screenshots.sh <simulator-udid> <path/to/Irohakari.app> <output-dir>
 set -euo pipefail
 
 udid=$1 app=$2 out=$3
-bundle_id=io.github.fluxrozin.debu
+bundle_id=com.irohakari.app
 minimum_bytes=150000
 
 capture() {

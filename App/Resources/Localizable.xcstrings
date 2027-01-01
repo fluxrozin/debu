@@ -171,6 +171,23 @@
         }
       }
     },
+    "app.name" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Irohakari"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "いろはかり"
+          }
+        }
+      }
+    },
     "appearance.dark" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1911,13 +1928,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DEBU is for adults aged 20 or over. It helps you understand body measurements and does not diagnose disease. Talk to a doctor before making any health decision."
+            "value" : "Irohakari is for adults aged 20 or over. It helps you understand body measurements and does not diagnose disease. Talk to a doctor before making any health decision."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DEBUは20歳以上の成人を対象としています。身体指標を理解するためのアプリで、病気を診断するものではありません。健康に関する判断は、医師に相談してください。"
+            "value" : "いろはかりは20歳以上の成人を対象としています。身体指標を理解するためのアプリで、病気を診断するものではありません。健康に関する判断は、医師に相談してください。"
           }
         }
       }

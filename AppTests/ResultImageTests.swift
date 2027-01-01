@@ -3,7 +3,7 @@ import Foundation
 import SwiftUI
 import Testing
 
-@testable import DEBU
+@testable import Irohakari
 
 @MainActor @Suite struct ResultImageTests {
     /// The pictures are attached so that CI exports them for review.

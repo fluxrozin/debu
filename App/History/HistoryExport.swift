@@ -10,6 +10,6 @@ struct HistoryExport: Transferable {
         DataRepresentation(exportedContentType: .commaSeparatedText) { export in
             HistoryCSV.data(for: export.records)
         }
-        .suggestedFileName("DEBU-history.csv")
+        .suggestedFileName("Irohakari-history.csv")
     }
 }

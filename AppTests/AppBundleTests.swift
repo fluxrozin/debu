@@ -2,11 +2,16 @@ import BodyMetrics
 import Foundation
 import Testing
 
-@testable import DEBU
+@testable import Irohakari
 
 @Suite struct AppBundleTests {
-    @Test func displayName() {
-        #expect(Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String == "DEBU")
+    /// The name on the Home Screen and the one inside the app.
+    @Test(arguments: [("en", "Irohakari"), ("ja", "いろはかり")])
+    func nameIsLocalized(language: String, name: String) throws {
+        let path = try #require(Bundle.main.path(forResource: language, ofType: "lproj"))
+        let bundle = try #require(Bundle(path: path))
+        #expect(bundle.localizedString(forKey: "CFBundleDisplayName", value: nil, table: "InfoPlist") == name)
+        #expect(bundle.localizedString(forKey: "app.name", value: nil, table: nil) == name)
     }
 
     @Test(arguments: ["en", "ja"])

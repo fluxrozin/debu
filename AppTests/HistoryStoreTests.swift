@@ -2,7 +2,7 @@ import BodyMetrics
 import Foundation
 import Testing
 
-@testable import DEBU
+@testable import Irohakari
 
 @MainActor
 @Suite struct HistoryStoreTests {

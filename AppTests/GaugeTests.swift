@@ -3,7 +3,7 @@ import CoreGraphics
 import Foundation
 import Testing
 
-@testable import DEBU
+@testable import Irohakari
 
 @Suite struct GaugeTests {
     private let english = Locale(identifier: "en_US")
