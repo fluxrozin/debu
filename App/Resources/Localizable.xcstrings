@@ -1061,13 +1061,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tap Record on the Calculator tab to keep your height and weight."
+            "value" : "Tap Record now on the Calculator tab to keep your height and weight."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "「計算」タブの「記録する」を押すと、身長と体重を残せます。"
+            "value" : "「計算」タブの「現在日時で記録する」を押すと、身長と体重を残せます。"
           }
         }
       }
@@ -1690,13 +1690,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Record"
+            "value" : "Record now"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "記録する"
+            "value" : "現在日時で記録する"
           }
         }
       }

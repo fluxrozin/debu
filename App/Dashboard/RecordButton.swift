@@ -10,6 +10,9 @@ struct RecordButton: View {
     @State private var showsSaved = false
     @State private var showsFailure = false
 
+    // A capsule on one line, but it still fits the text when large sizes wrap it.
+    private let shape = RoundedRectangle(cornerRadius: 24)
+
     var body: some View {
         Button {
             guard let measurement else { return }
@@ -26,11 +29,14 @@ struct RecordButton: View {
                 systemImage: showsSaved ? "checkmark" : "square.and.pencil"
             )
             .font(.headline)
+            .multilineTextAlignment(.center)
+            .padding(.horizontal, 20)
+            .padding(.vertical, 8)
             .frame(maxWidth: .infinity, minHeight: 48)
             .foregroundStyle(Color.accentColor)
-            .background(Theme.card, in: .capsule)
-            .overlay { Capsule().strokeBorder(Color.accentColor, lineWidth: 1.5) }
-            .contentShape(.capsule)
+            .background(Theme.card, in: shape)
+            .overlay { shape.strokeBorder(Color.accentColor, lineWidth: 1.5) }
+            .contentShape(shape)
         }
         // The bordered style puts the text on a tint that is too close to it (4.3:1).
         .buttonStyle(.plain)

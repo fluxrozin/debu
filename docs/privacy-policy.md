@@ -6,7 +6,7 @@
 
 iPhoneアプリ「DEBU」は、個人情報を収集せず、外部にも送信しません。
 
-- **扱うデータ:** 入力した身長・体重、自分のベスト体重、「記録する」で保存した履歴（日時、身長、体重）と、単位や分類基準などの設定。
+- **扱うデータ:** 入力した身長・体重、自分のベスト体重、記録した履歴（日時、身長、体重）と、単位や分類基準などの設定。
 - **使い道:** BMIなどの計算と表示、次に開いたときの復元、履歴とグラフの表示。計算はすべて端末内で行います。
 - **保存場所:** お使いの端末内。iOSのバックアップに含まれる場合があります。
 - **第三者への提供:** ありません。履歴は、ご自身が書き出しの操作をしたときだけ、選んだ保存先や相手に渡ります。広告、解析、追跡の仕組みは入れていません。
@@ -23,7 +23,7 @@ Last updated: January 1, 2027
 
 The iPhone app DEBU does not collect personal information or send it anywhere.
 
-- **Data used:** The height and weight you enter, your best weight, the history you save with “Record” (date, height and weight), and settings such as units and the classification standard.
+- **Data used:** The height and weight you enter, your best weight, the history you record (date, height and weight), and settings such as units and the classification standard.
 - **Purpose:** To calculate and show BMI and related figures, and to restore them the next time you open the app, and to show your history and its chart. All calculations happen on your device.
 - **Storage:** On your device. iOS backups may include this data.
 - **Sharing:** None. Your history leaves the app only when you export it, and goes only where you choose. The app contains no advertising, analytics or tracking.
