@@ -4,7 +4,7 @@
 
 ## 0. 自分のiPhoneに入れる（無料のApple ID）
 
-CIの`archive`ジョブ（手動実行のみ）が、署名なしのIPAを作る。WindowsのSideloadlyで署名して入れる。まだ実機では試していない。
+CIの`archive`ジョブ（手動実行のみ）が、署名なしのIPAを作る。WindowsのSideloadlyで署名して入れる。実機で動作を確認済み（2027-01-01）。この方法ではHealthKitの権限が付かない。
 
 1. GitHub Actionsの実行結果から`DEBU-unsigned-ipa`をダウンロードして展開し、`DEBU.ipa`を取り出す（保存期間14日、GitHubへのログインが必要）。
 2. Windowsに[Sideloadly](https://sideloadly.io)を公式サイトから入れる。iTunesが必要な場合は、Microsoft Store版ではなくAppleのサイト版を使う。
