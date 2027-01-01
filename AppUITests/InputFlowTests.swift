@@ -122,7 +122,12 @@ final class InputFlowTests: XCTestCase {
 
         app.buttons["設定"].tap()
         XCTAssertTrue(app.navigationBars["設定"].waitForExistence(timeout: 10))
-        choose("Mifflin–St Jeor式", from: "基礎代謝の式")
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "基礎代謝の式")).firstMatch.tap()
+        XCTAssertTrue(app.navigationBars["基礎代謝の式"].waitForExistence(timeout: 10))
+        app.buttons["Mifflin–St Jeor式"].tap()
+        capture("19-equation")
+        app.navigationBars["基礎代謝の式"].buttons.firstMatch.tap()
+        XCTAssertTrue(app.navigationBars["設定"].waitForExistence(timeout: 10))
         app.navigationBars["設定"].buttons["完了"].tap()
         XCTAssertTrue(app.navigationBars["設定"].waitForNonExistence(timeout: 10))
         XCTAssertTrue(card.label.contains("Mifflin–St Jeor式"), card.label)

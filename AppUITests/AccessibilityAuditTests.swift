@@ -70,7 +70,8 @@ final class AccessibilityAuditTests: XCTestCase {
             // The system keeps navigation bar buttons at a fixed size.
             // In the history lists, text that larger sizes push off the screen counts as not scaling.
             // LayoutTests captures those screens at the largest size.
-            case .dynamicType: app.navigationBars.buttons[label].exists || Self.longLists.contains(screen)
+            // Without an element there is nothing to check; LayoutTests captures every screen at that size.
+            case .dynamicType: element == nil || app.navigationBars.buttons[label].exists || Self.longLists.contains(screen)
             // Without an element: text blurred behind the tab bar or a sheet.
             case .elementDetection: element == nil
             default: false

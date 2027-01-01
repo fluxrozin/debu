@@ -82,7 +82,10 @@ struct ProfileEditor: View {
     }
 
     private static func monthName(_ month: Int) -> String {
-        let symbols = Calendar(identifier: .gregorian).standaloneMonthSymbols
+        var calendar = Calendar(identifier: .gregorian)
+        // Without a locale the names are "M01" to "M12".
+        calendar.locale = .current
+        let symbols = calendar.standaloneMonthSymbols
         return symbols.indices.contains(month - 1) ? symbols[month - 1] : String(month)
     }
 }

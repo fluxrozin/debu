@@ -54,14 +54,20 @@ struct BMRCard: View {
     }
 
     private func value(_ text: String) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: spacing) {
-            Text(verbatim: text)
-                .font(.system(.largeTitle, design: .rounded, weight: .black))
-                .monospacedDigit()
-            Text("bmr.unit")
-                .font(.subheadline)
-                .foregroundStyle(Theme.secondary)
+        ViewThatFits(in: .horizontal) {
+            HStack(alignment: .firstTextBaseline, spacing: spacing) { valueAndUnit(text) }
+            VStack(alignment: .leading, spacing: 0) { valueAndUnit(text) }
         }
+    }
+
+    @ViewBuilder
+    private func valueAndUnit(_ text: String) -> some View {
+        Text(verbatim: text)
+            .font(.system(.largeTitle, design: .rounded, weight: .black))
+            .monospacedDigit()
+        Text("bmr.unit")
+            .font(.subheadline)
+            .foregroundStyle(Theme.secondary)
     }
 
     @ViewBuilder

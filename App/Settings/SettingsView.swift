@@ -32,10 +32,14 @@ struct SettingsView: View {
                         ForEach(WeightUnit.allCases, id: \.self) { Text(verbatim: $0.symbol) }
                     }
                     .tint(Theme.secondary)
-                    Picker("bmr.equation.title", selection: $settings.bmrEquation) {
-                        ForEach(BMREquation.allCases, id: \.self) { Text($0.name) }
+                    NavigationLink {
+                        EquationPicker(settings: settings)
+                    } label: {
+                        LabeledContent("bmr.equation.title") {
+                            Text(settings.bmrEquation.name)
+                                .foregroundStyle(Theme.secondary)
+                        }
                     }
-                    .tint(Theme.secondary)
                 } header: {
                     SectionHeader("settings.calculation")
                 }

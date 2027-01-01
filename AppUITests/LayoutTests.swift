@@ -26,7 +26,7 @@ final class LayoutTests: XCTestCase {
         }
         guide.tap()
         XCTAssertTrue(app.navigationBars["About these numbers"].waitForExistence(timeout: 10))
-        for page in 1...6 {
+        for page in 10...29 {
             capture("25-en-xxxl-guide-\(page)", app)
             app.swipeUp(velocity: .slow)
         }
