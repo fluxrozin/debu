@@ -54,8 +54,19 @@ final class DashboardModel {
         }
     }
 
-    var bestWeightText: String {
-        settings.bestWeightKg.map { formatter.weight($0, in: settings.weightUnit) } ?? ""
+    /// Interprets text as a BMI and returns the matching weight at the entered height.
+    func parseBMI(_ text: String) -> InputState {
+        heightCm.map { validator.weight(bmi: text, heightCm: $0) } ?? .empty
+    }
+
+    /// Without the unit symbol.
+    func weightText(_ weightKg: Decimal) -> String {
+        formatter.weight(weightKg, in: settings.weightUnit)
+    }
+
+    /// Empty without a height.
+    func bmiText(weightKg: Decimal) -> String {
+        measurement(weightKg: weightKg).map { formatter.bmi(for: $0) } ?? ""
     }
 
     // Text fields can write back an unchanged value when focus moves; that is not an edit.

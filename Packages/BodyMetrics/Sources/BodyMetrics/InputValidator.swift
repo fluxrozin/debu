@@ -27,6 +27,11 @@ public struct InputValidator: Sendable {
         state(text, range: BodyMeasurement.weightRangeKg, convert: UnitConverter.kilograms(fromPounds:))
     }
 
+    /// The result is the weight in kilograms that gives this BMI at the height.
+    public func weight(bmi text: String, heightCm: Decimal) -> InputState {
+        state(text, range: BodyMeasurement.weightRangeKg) { $0 * heightCm * heightCm / 10_000 }
+    }
+
     /// Blank inches count as zero; blank feet mean the height is not entered yet.
     public func height(feet feetText: String, inches inchesText: String) -> InputState {
         let feet = parse(feetText)

@@ -125,13 +125,13 @@ import Testing
         let model = makeModel(japan)
         model.editCentimeters("170")
         model.editWeight("65")
-        #expect(model.settings.bestWeightKg == nil && model.bestWeightText.isEmpty)
+        #expect(model.settings.bestWeightKg == nil && BestWeightDraft(model: model).weightText.isEmpty)
         model.settings.bestWeightKg = 60
         model.reset()
 
         let relaunched = makeModel(japan)
         #expect(relaunched.settings.bestWeightKg == 60)
-        #expect(relaunched.bestWeightText == "60.0")
+        #expect(BestWeightDraft(model: relaunched).weightText == "60.0")
         #expect(relaunched.measurement(weightKg: 60) == nil)
         relaunched.editCentimeters("170")
         let best = try #require(relaunched.measurement(weightKg: 60))
@@ -171,9 +171,49 @@ import Testing
         let model = makeModel(us)
         #expect(model.parseWeight("150") == .valid(Decimal(680_388_555) / 10_000_000))
         model.settings.bestWeightKg = Decimal(680_388_555) / 10_000_000
-        #expect(model.bestWeightText == "150.0")
+        #expect(BestWeightDraft(model: model).weightText == "150.0")
         model.setWeightUnit(.kilograms)
-        #expect(model.bestWeightText == "68.0")
+        #expect(BestWeightDraft(model: model).weightText == "68.0")
+    }
+
+    @Test func bestWeightFieldsFollowEachOther() {
+        let model = makeModel(japan)
+        model.editCentimeters("170")
+        var draft = BestWeightDraft(model: model)
+        #expect(!draft.canSave)
+        draft.editBMI("21")
+        #expect(draft.weightText == "60.7")
+        draft.save()
+        // Stored without rounding, so the BMI stays exactly as typed.
+        #expect(model.settings.bestWeightKg == Decimal(6069) / 100)
+        #expect(BestWeightDraft(model: model).bmiText == "21.0")
+
+        draft.editWeight("60")
+        #expect(draft.bmiText == "20.8")
+        draft.editWeight("")
+        #expect(draft.bmiText.isEmpty && !draft.canSave)
+        draft.editBMI("2")
+        #expect(draft.weightText.isEmpty && !draft.canSave)
+    }
+
+    @Test func reopeningWithoutEditingKeepsPrecision() {
+        let model = makeModel(japan)
+        model.editCentimeters("170")
+        model.settings.bestWeightKg = Decimal(6069) / 100
+        var draft = BestWeightDraft(model: model)
+        draft.editWeight(draft.weightText)
+        draft.editBMI(draft.bmiText)
+        draft.save()
+        #expect(model.settings.bestWeightKg == Decimal(6069) / 100)
+    }
+
+    @Test func bestWeightByBMINeedsHeight() {
+        let model = makeModel(japan)
+        var draft = BestWeightDraft(model: model)
+        draft.editBMI("21")
+        #expect(!draft.canSave)
+        draft.editWeight("60")
+        #expect(draft.canSave && draft.bmiText.isEmpty)
     }
 
     @Test func storedBestWeightOutOfRangeIsIgnored() {

@@ -103,6 +103,23 @@
         }
       }
     },
+    "bestWeight.category" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Category"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分類"
+          }
+        }
+      }
+    },
     "bestWeight.delete" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -133,6 +150,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "あなたが決めた値を、ほかの指標と並べて表示します。推奨体重ではありません。"
+          }
+        }
+      }
+    },
+    "bestWeight.linked" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter either weight or BMI. The other is calculated from your height."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "体重とBMIのどちらかを入力すると、もう一方を身長から計算します。"
+          }
+        }
+      }
+    },
+    "bestWeight.needsHeight" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter your height on the main screen to set this by BMI."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "メイン画面で身長を入力すると、BMIでも設定できます。"
           }
         }
       }

@@ -79,12 +79,13 @@ final class InputFlowTests: XCTestCase {
         let save = app.buttons["保存"]
         XCTAssertTrue(save.waitForExistence(timeout: 10))
         XCTAssertFalse(save.isEnabled)
-        type("60", into: "bestWeight.field")
+        type("21", into: "bestWeight.bmi")
+        XCTAssertEqual(app.textFields["bestWeight.weight"].value as? String, "60.7")
         capture("11-best-weight")
         save.tap()
         XCTAssertTrue(save.waitForNonExistence(timeout: 10))
         XCTAssertNotNil(
-            row.label.range(of: "自分のベスト体重.*自分で決めた値・普通体重.*60\\.0 kg.*BMI 20\\.8", options: .regularExpression),
+            row.label.range(of: "自分のベスト体重.*自分で決めた値・普通体重.*60\\.7 kg.*BMI 21\\.0", options: .regularExpression),
             row.label
         )
         capture("12-best-weight-row")

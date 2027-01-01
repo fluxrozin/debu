@@ -166,6 +166,9 @@ private func body(_ height: String, _ weight: String) throws -> BodyMeasurement 
         #expect(validator.height(feet: "5.5", inches: "0") == .invalid)
         #expect(validator.height(feet: "2", inches: "0") == .outOfRange(dec("60.96")))
         #expect(validator.weightPounds("150") == .valid(dec("68.0388555")))
+        #expect(validator.weight(bmi: "21", heightCm: 170) == .valid(dec("60.69")))
+        #expect(validator.weight(bmi: "2", heightCm: 170) == .outOfRange(dec("5.78")))
+        #expect(validator.weight(bmi: "abc", heightCm: 170) == .invalid)
     }
 }
 

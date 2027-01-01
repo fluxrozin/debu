@@ -3,53 +3,51 @@ import SwiftUI
 
 /// Sets the user's own reference weight. It is never treated as a target.
 struct BestWeightEditor: View {
+    private enum Field: Hashable {
+        case weight, bmi
+    }
+
     let model: DashboardModel
 
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.locale) private var locale
-    @FocusState private var isFocused: Bool
-    @State private var text: String
-    private let initialText: String
+    @FocusState private var focus: Field?
+    @State private var draft: BestWeightDraft
 
     init(model: DashboardModel) {
         self.model = model
-        initialText = model.bestWeightText
-        _text = State(initialValue: initialText)
+        _draft = State(initialValue: BestWeightDraft(model: model))
     }
 
     var body: some View {
-        let unit = model.settings.weightUnit
-        let state = model.parseWeight(text)
         NavigationStack {
             Form {
                 Section {
-                    HStack(alignment: .firstTextBaseline) {
-                        TextField("bestWeight.title", text: $text, prompt: Text(verbatim: "—"))
-                            .font(.system(.title, design: .rounded, weight: .heavy))
-                            .monospacedDigit()
-                            .keyboardType(.decimalPad)
-                            .focused($isFocused)
-                            .accessibilityLabel(Text("\(Text("bestWeight.title")), \(Text(verbatim: unit.symbol))"))
-                            .accessibilityIdentifier("bestWeight.field")
-                        Text(verbatim: unit.symbol)
-                            .foregroundStyle(Theme.secondary)
-                            .accessibilityHidden(true)
-                    }
-                    if case .valid(let weight) = state, let measurement = model.measurement(weightKg: weight) {
-                        LabeledContent {
+                    row(
+                        .weight, "input.weight", unit: model.settings.weightUnit.symbol,
+                        text: Binding(get: { draft.weightText }, set: { draft.editWeight($0) })
+                    )
+                    row(
+                        .bmi, "guide.bmi.title", unit: nil,
+                        text: Binding(get: { draft.bmiText }, set: { draft.editBMI($0) })
+                    )
+                    .disabled(model.heightCm == nil)
+                    if case .valid(let weight) = draft.state, let measurement = model.measurement(weightKg: weight) {
+                        LabeledContent("bestWeight.category") {
                             Text(model.settings.standard.category(for: measurement).name)
                                 .foregroundStyle(Theme.secondary)
-                        } label: {
-                            Text(verbatim: "BMI \(DisplayFormatter(locale: locale).bmi(for: measurement))")
                         }
+                        .accessibilityElement(children: .combine)
+                        .accessibilityIdentifier("bestWeight.category")
                     }
                 } footer: {
                     VStack(alignment: .leading, spacing: 6) {
-                        switch state {
-                        case .invalid: Text("error.invalid").bold()
-                        case .outOfRange: Text(LocalizedStringKey("error.range.\(unit.rawValue)" as String)).bold()
-                        default: EmptyView()
+                        if draft.state == .invalid {
+                            Text("error.invalid").bold()
                         }
+                        // Always visible, so the text does not jump while "2" becomes "21".
+                        Text(LocalizedStringKey("error.range.\(model.settings.weightUnit.rawValue)" as String))
+                            .bold(isOutOfRange)
+                        Text(model.heightCm == nil ? "bestWeight.needsHeight" : "bestWeight.linked")
                         Text("bestWeight.footnote")
                     }
                     .foregroundStyle(Theme.secondary)
@@ -72,20 +70,41 @@ struct BestWeightEditor: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("save") {
-                        // Unchanged text is rounded, so saving it would lose precision.
-                        if case .valid(let weight) = state, text != initialText {
-                            model.settings.bestWeightKg = weight
-                        }
+                        draft.save()
                         dismiss()
                     }
-                    .disabled(!isValid(state))
+                    .disabled(!draft.canSave)
                 }
             }
-            .onAppear { isFocused = true }
+            .onAppear { focus = .weight }
         }
     }
 
-    private func isValid(_ state: InputState) -> Bool {
-        if case .valid = state { true } else { false }
+    private var isOutOfRange: Bool {
+        if case .outOfRange = draft.state { true } else { false }
+    }
+
+    private func row(
+        _ field: Field, _ label: LocalizedStringKey, unit: String?, text: Binding<String>
+    ) -> some View {
+        HStack(alignment: .firstTextBaseline) {
+            Text(label)
+                .accessibilityHidden(true)
+            TextField(label, text: text, prompt: Text(verbatim: "—"))
+                .font(.system(.title2, design: .rounded, weight: .heavy))
+                .monospacedDigit()
+                .multilineTextAlignment(.trailing)
+                .keyboardType(.decimalPad)
+                .focused($focus, equals: field)
+                .accessibilityLabel(unit.map { Text("\(Text(label)), \(Text(verbatim: $0))") } ?? Text(label))
+                .accessibilityIdentifier("bestWeight.\(field)")
+            if let unit {
+                Text(verbatim: unit)
+                    .foregroundStyle(Theme.secondary)
+                    .accessibilityHidden(true)
+            }
+        }
+        .contentShape(.rect)
+        .onTapGesture { focus = field }
     }
 }
