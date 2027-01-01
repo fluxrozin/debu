@@ -56,9 +56,19 @@ TestFlightで実機に配り、App Storeに申請するまでの手順。要件�
 
 1. App Group、App ID、App Store Connect用のプロファイル、アプリのレコードを登録する（2027-01-01完了）。
 2. リポジトリ名を`irohakari`に変える（2027-01-01完了）。
-3. 配布用証明書、プロファイル、App Store ConnectのAPIキーを、GitHubのSecretsに登録する。鍵はリポジトリやチャットに書かない。
-4. 署名とアップロードを行うCIを追加する。Macが手元にないため、CIから行う。
-5. TestFlightで自分のiPhoneに入れ、次節を確認する。
+3. 次のSecretsをGitHubに登録する。値をリポジトリやチャットに書かない。
+
+   | Secret | 内容 |
+   |---|---|
+   | `APP_PROFILE_BASE64` | `com.irohakari.app`のApp Store Connect用プロファイル（`.mobileprovision`）のBase64 |
+   | `DIST_P12_BASE64`、`DIST_P12_PASSWORD` | 配布用証明書（`.p12`）のBase64と、そのパスワード |
+   | `ASC_KEY_P8`、`ASC_KEY_ID`、`ASC_ISSUER_ID` | App Store ConnectのAPIキー（`.p8`）の中身、Key ID、Issuer ID |
+
+4. GitHubのActionsで[TestFlight](../.github/workflows/testflight.yml)を実行する。`upload`をオフにすると、署名と検査だけを行う。オンにすると、CIが成功した`main`のコミットだけを送信する。ビルド番号は実行番号と試行回数（`3.1`など）になる。
+5. App Store ConnectのTestFlightで処理が終わるのを待ち、「内部テスト」のグループに自分とビルドを加える。
+6. iPhoneのTestFlightアプリから入れ、次節を確認する。
+
+TestFlightのビルドは[90日間](https://developer.apple.com/help/app-store-connect/test-a-beta-version/testflight-overview/)使える。証明書とプロファイルには期限があり、App IDの機能を変えたときもプロファイルの作り直しと再登録が要る。
 
 ## 4. 実機で確認すること
 
