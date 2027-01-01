@@ -24,6 +24,7 @@ final class SettingsStore {
         static let birthMonth = "birthMonth"
         static let sex = "sex"
         static let bmrEquation = "bmrEquation"
+        static let activityLevel = "activityLevel"
     }
 
     var standard: ClassificationStandard {
@@ -62,6 +63,10 @@ final class SettingsStore {
         didSet { defaults.set(bmrEquation.rawValue, forKey: Key.bmrEquation) }
     }
 
+    var activityLevel: ActivityLevel {
+        didSet { defaults.set(activityLevel.rawValue, forKey: Key.activityLevel) }
+    }
+
     @ObservationIgnored private let defaults: UserDefaults
 
     init(defaults: UserDefaults = .standard, locale: Locale = .current) {
@@ -91,6 +96,7 @@ final class SettingsStore {
             .flatMap { BodyMeasurement.weightRangeKg.contains($0) ? $0 : nil }
 
         bmrEquation = equation
+        activityLevel = stored(Key.activityLevel) ?? .moderate
         bmrProfile = birth.flatMap { birth in sex.map { BMRProfile(birth: birth, sex: $0) } }
 
         // Fix the first-launch choices, so a later language change does not alter them.

@@ -231,6 +231,31 @@ import Testing
         #expect(makeModel(japan).settings.bmrProfile == nil)
     }
 
+    @Test func energyFollowsActivityAndAge() throws {
+        let now = Date(timeIntervalSince1970: 1_798_761_600)  // 2027-01-01
+        let model = makeModel(japan)
+        model.editCentimeters("170")
+        model.editWeight("65")
+        #expect(model.energy(at: now) == nil)
+        model.settings.bmrProfile = BMRProfile(
+            birth: try #require(BirthDate(year: 1996, month: 5, day: 20)), sex: .male)
+        var energy = try #require(model.energy(at: now))
+        #expect(energy.selected == .init(level: .moderate, factor: "1.75", kilocalories: 2620))
+        #expect(energy.others.map(\.kilocalories) == [2250, 2990])
+
+        model.settings.activityLevel = .high
+        #expect(makeModel(japan).energy(at: now)?.selected.kilocalories == 2990)
+
+        // Age 76: no high level. The choice itself is kept.
+        model.settings.bmrProfile?.birth = try #require(BirthDate(year: 1950, month: 5, day: 20))
+        energy = try #require(model.energy(at: now))
+        #expect(energy.levels == [.low, .moderate] && energy.selected.level == .moderate)
+        #expect(model.settings.activityLevel == .high)
+
+        model.reset()
+        #expect(model.energy(at: now) == nil)
+    }
+
     @Test func bmrEquationFollowsTheFirstLanguage() {
         #expect(SettingsStore(defaults: defaults, locale: us).bmrEquation == .mifflin)
         #expect(SettingsStore(defaults: defaults, locale: japan).bmrEquation == .mifflin)
@@ -242,7 +267,8 @@ import Testing
         draft.sex = .female
         // The starting date is not an answer.
         #expect(draft.age(at: now) == nil && draft.profile(at: now) == nil)
-        draft.date = draft.date
+        let shown = draft.date
+        draft.date = shown
         #expect(draft.profile(at: now) == nil)
         let birth = try #require(BirthDate(year: 1985, month: 5, day: 20))
         draft.date = try #require(birth.date())

@@ -21,6 +21,25 @@ import Testing
         #expect(equation.kilocalories(for: measurement, age: age, sex: sex) == expected)
     }
 
+    @Test(arguments: [
+        (ActivityLevel.low, 2250), (.moderate, 2620), (.high, 2990),  // 1497.13 × 1.50, 1.75, 2.00
+    ])
+    func totalEnergy(level: ActivityLevel, expected: Int) throws {
+        let measurement = try #require(BodyMeasurement(heightCm: 170, weightKg: 65))
+        #expect(
+            BMREquation.ganpule.totalKilocalories(for: measurement, age: 30, sex: .male, activity: level) == expected)
+        #expect(
+            BMREquation.ganpule.totalKilocalories(for: measurement, age: 19, sex: .male, activity: level) == nil)
+    }
+
+    @Test(arguments: [
+        (17, nil, nil, nil), (18, "1.5", "1.75", "2"), (64, "1.5", "1.75", "2"), (65, "1.5", "1.7", "1.9"),
+        (74, "1.5", "1.7", "1.9"), (75, "1.4", "1.7", nil), (79, "1.4", "1.7", nil),
+    ] as [(Int, String?, String?, String?)])
+    func activityFactors(age: Int, low: String?, moderate: String?, high: String?) {
+        #expect(ActivityLevel.allCases.map { $0.factor(age: age)?.description } == [low, moderate, high])
+    }
+
     @Test(arguments: [(BMREquation.ganpule, 79), (.mifflin, 78)])
     func ageLimits(equation: BMREquation, oldest: Int) throws {
         let measurement = try #require(BodyMeasurement(heightCm: 170, weightKg: 65))

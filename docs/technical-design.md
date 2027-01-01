@@ -44,6 +44,7 @@ Packages/BodyMetrics/   計算パッケージ（Foundationのみ）
 | `ClassificationStandard` | JASSO・WHOの区分表 |
 | `WeightReferenceCatalog` | 参照BMIと医学的／非医学的の区分を一元管理 |
 | `SpecCalculator` | スペの計算 |
+| `ActivityLevel` | 身体活動レベルと、年齢別の係数 |
 | `BMREquation`、`BirthDate` | 基礎代謝の式と対象年齢、生年月日からの年齢計算 |
 | `GaugeScale` | BMIからゲージ角度への変換、範囲外の判定 |
 | `DisplayFormatter` | 丸め、桁数、ロケール |
@@ -128,6 +129,7 @@ JASSOではB0〜B2を1区分として一覧とゲージに表示する。
 | 身長・体重の単位 | 端末の地域設定に従う |
 | 自分のベスト体重（kg。BMIで入力しても体重に換算して保存し、後で身長を変えても体重は変わらない） | なし |
 | 生年月日（`1990-05-20`の形）と性別 | なし |
+| 活動レベル | ふつう |
 | 基礎代謝の式 | 日本語なら国立健康・栄養研究所の式、それ以外はMifflin–St Jeor式 |
 | 分類基準 | 日本語ならJASSO、それ以外はWHO |
 | 外観 | システム |

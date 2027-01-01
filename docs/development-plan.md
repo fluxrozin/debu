@@ -55,7 +55,7 @@ HealthKitは権限と同期の影響が大きいため、手入力の履歴が�
 - 工程4: 小型・大型画面、日英、最大文字サイズ、高コントラスト、グレースケールをシミュレーターで確認し、崩れと薄い文字を修正した。VoiceOver、「視差効果を減らす」、針の動きは実機での確認が残っている（[テスト計画](test-plan.md)4章）。
 
 - 工程5: アイコン、WHOの原典確認、審査要件の確認、プライバシーポリシーを用意した。Apple Developer Programに登録しないため、TestFlightとApp Storeでの配布は行わない（[配布手順](release.md)）。ユーザーが実機（無料のApple ID）で確認済み。VoiceOverなど個別項目の結果は未記録。
-- M1後の追加: 自分のベスト体重と、履歴（記録、グラフ、CSV書き出し）、基礎代謝を実装した。以後の順序は[D-11](requirements-review.md)に従う。
+- M1後の追加: 自分のベスト体重と、履歴（記録、グラフ、CSV書き出し）、基礎代謝、総エネルギー消費量を実装した。以後の順序は[D-11](requirements-review.md)に従う。
 
 作業ブランチのCIは`gh workflow run ci.yml --ref <ブランチ名>`で実行し、画面は実行結果の`screenshots`と`layout-small`、`layout-large`から取得する。機種別の撮影は、この手動実行のときだけ行う。
 

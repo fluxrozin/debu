@@ -63,6 +63,35 @@ final class DashboardModel {
         return .value(kilocalories: value, age: age)
     }
 
+    struct Energy: Equatable {
+        struct Row: Equatable {
+            let level: ActivityLevel
+            let factor: String
+            let kilocalories: Int
+        }
+
+        let selected: Row
+        let others: [Row]
+        /// Levels that exist for the age, lowest first.
+        let levels: [ActivityLevel]
+    }
+
+    /// `nil` without a basal metabolic rate.
+    func energy(at now: Date = .now) -> Energy? {
+        guard let profile = settings.bmrProfile, let age = profile.birth.age(at: now), let measurement else { return nil }
+        let rows = ActivityLevel.allCases.compactMap { level -> Energy.Row? in
+            guard let factor = level.factor(age: age),
+                let value = settings.bmrEquation.totalKilocalories(
+                    for: measurement, age: age, sex: profile.sex, activity: level)
+            else { return nil }
+            return Energy.Row(level: level, factor: formatter.factor(factor), kilocalories: value)
+        }
+        // From age 75 there is no "high" level, so the one below it takes over.
+        let selected = rows.first { $0.level == settings.activityLevel } ?? rows.last
+        guard let selected else { return nil }
+        return Energy(selected: selected, others: rows.filter { $0 != selected }, levels: rows.map(\.level))
+    }
+
     /// Interprets text in the selected weight unit.
     func parseWeight(_ text: String) -> InputState {
         validator.weight(text, in: settings.weightUnit)

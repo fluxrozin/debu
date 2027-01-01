@@ -35,6 +35,125 @@
         }
       }
     },
+    "activity.high" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "High"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "高い"
+          }
+        }
+      }
+    },
+    "activity.high.detail" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your work involves a lot of moving or standing, or you regularly do active sports."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移動や立つことの多い仕事をしている。または、活発な運動の習慣がある。"
+          }
+        }
+      }
+    },
+    "activity.low" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Low"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "低い"
+          }
+        }
+      }
+    },
+    "activity.low.detail" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You sit for most of the day and your activities are mostly quiet."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一日の大部分を座って過ごし、静かな活動が中心。"
+          }
+        }
+      }
+    },
+    "activity.moderate" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moderate"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ふつう"
+          }
+        }
+      }
+    },
+    "activity.moderate.detail" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You mostly sit at work, but your day includes some moving or standing at work, walking to commute or shop, housework, or light sports."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "座り仕事が中心だが、職場での移動や立ち仕事、通勤や買い物での歩行、家事、軽いスポーツのどれかをする。"
+          }
+        }
+      }
+    },
+    "activity.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activity level"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "活動レベル"
+          }
+        }
+      }
+    },
     "appearance.dark" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -732,6 +851,57 @@
         }
       }
     },
+    "energy.factor %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Basal metabolic rate × %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "基礎代謝 × %@"
+          }
+        }
+      }
+    },
+    "energy.note" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "People differ widely. This is not a recommended amount to eat."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "個人差が大きく、食べる量の推奨値ではありません。"
+          }
+        }
+      }
+    },
+    "energy.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Total energy expenditure (estimate)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "総エネルギー消費量（推定）"
+          }
+        }
+      }
+    },
     "error.invalid" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -953,6 +1123,57 @@
         }
       }
     },
+    "guide.energy.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Total energy expenditure is the energy you use in a whole day. The app multiplies your basal metabolic rate by a factor for your activity level and rounds to 10 kcal."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "総エネルギー消費量は、1日に使うエネルギーの合計です。基礎代謝に、活動レベルごとの係数を掛けて推定し、10kcal単位で表示します。"
+          }
+        }
+      }
+    },
+    "guide.energy.levels" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The factors come from the Dietary Reference Intakes for Japanese (2025). They are 1.50, 1.75 and 2.00 up to age 64, and 1.50, 1.70 and 1.90 from 65 to 74. From 75 they are 1.40 and 1.70, with no high level. That report does not cover using them with the Mifflin–St Jeor equation."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "係数は「日本人の食事摂取基準（2025年版）」によります。64歳までは1.50・1.75・2.00、65〜74歳は1.50・1.70・1.90です。75歳以上は1.40・1.70で、「高い」はありません。Mifflin–St Jeor式と組み合わせた使い方は、この報告書にはありません。"
+          }
+        }
+      }
+    },
+    "guide.energy.limits" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Even with the same age, height, weight and activity level, people can differ by 200 kcal or more a day, so eating this amount may not keep your weight the same. Changes in your weight are a better guide to whether you eat too much or too little."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "年齢、身長、体重、活動レベルが同じでも、1日200kcal以上の個人差があることは珍しくありません。この量を食べても、体重が維持できるとは限りません。食べる量の過不足は、体重の変化で確かめてください。"
+          }
+        }
+      }
+    },
     "guide.references.best" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1017,6 +1238,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "体重指標"
+          }
+        }
+      }
+    },
+    "guide.sources.energy" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dietary Reference Intakes for Japanese 2025, energy (PDF, Japanese)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "日本人の食事摂取基準（2025年版）エネルギー（PDF）"
           }
         }
       }

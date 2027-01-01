@@ -121,6 +121,15 @@ final class InputFlowTests: XCTestCase {
         XCTAssertNotNil(
             card.label.range(of: "1,4[0-9]{2}.*kcal/日.*歳・男性.*国立健康・栄養研究所の式", options: .regularExpression), card.label)
         capture("19-bmr")
+        let energy = element("energy")
+        XCTAssertTrue(energy.label.contains("基礎代謝 × 1.75"), energy.label)
+        let high = app.segmentedControls.buttons["高い"]
+        for _ in 1...5 where !high.isHittable { app.swipeUp(velocity: .slow) }
+        high.tap()
+        XCTAssertNotNil(energy.label.range(of: "2,[0-9]{2}0.*基礎代謝 × 2\\.00", options: .regularExpression), energy.label)
+        app.swipeUp(velocity: .slow)
+        capture("19-energy")
+        app.swipeDown()
 
         app.buttons["設定"].tap()
         XCTAssertTrue(app.navigationBars["設定"].waitForExistence(timeout: 10))

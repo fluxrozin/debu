@@ -6,8 +6,8 @@
 
 iPhoneアプリ「DEBU」は、個人情報を収集せず、外部にも送信しません。
 
-- **扱うデータ:** 入力した身長・体重、自分のベスト体重、任意で設定した生年月日と性別、記録した履歴（日時、身長、体重）と、単位や分類基準などの設定。
-- **使い道:** BMI、基礎代謝などの計算と表示、次に開いたときの復元、履歴とグラフの表示。計算はすべて端末内で行います。
+- **扱うデータ:** 入力した身長・体重、自分のベスト体重、任意で設定した生年月日と性別、記録した履歴（日時、身長、体重）と、単位、分類基準、活動レベルなどの設定。
+- **使い道:** BMI、基礎代謝、総エネルギー消費量などの計算と表示、次に開いたときの復元、履歴とグラフの表示。計算はすべて端末内で行います。
 - **保存場所:** お使いの端末内。iOSのバックアップに含まれる場合があります。
 - **第三者への提供:** ありません。履歴は、ご自身が書き出しの操作をしたときだけ、選んだ保存先や相手に渡ります。広告、解析、追跡の仕組みは入れていません。
 - **消去方法:** 身長と体重は、アプリの「入力値をリセット」で、自分のベスト体重と、生年月日・性別は、それぞれの編集画面で、履歴は「履歴」タブか設定で消去できます。アプリを削除すると、端末内の履歴と設定も消去されます。
@@ -23,8 +23,8 @@ Last updated: January 1, 2027
 
 The iPhone app DEBU does not collect personal information or send it anywhere.
 
-- **Data used:** The height and weight you enter, your best weight, your date of birth and sex if you choose to set them, the history you record (date, height and weight), and settings such as units and the classification standard.
-- **Purpose:** To calculate and show BMI, basal metabolic rate and related figures, and to restore them the next time you open the app, and to show your history and its chart. All calculations happen on your device.
+- **Data used:** The height and weight you enter, your best weight, your date of birth and sex if you choose to set them, the history you record (date, height and weight), and settings such as units, the classification standard and your activity level.
+- **Purpose:** To calculate and show BMI, basal metabolic rate, total energy expenditure and related figures, and to restore them the next time you open the app, and to show your history and its chart. All calculations happen on your device.
 - **Storage:** On your device. iOS backups may include this data.
 - **Sharing:** None. Your history leaves the app only when you export it, and goes only where you choose. The app contains no advertising, analytics or tracking.
 - **Deletion:** Use “Reset input” in the app to clear your height and weight, and the edit screens to delete your best weight and your date of birth and sex, and the History tab or Settings to delete your history. Deleting the app also removes its history and settings from the device.

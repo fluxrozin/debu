@@ -88,18 +88,35 @@ public enum BMREquation: String, CaseIterable, Sendable {
 
     /// Kilocalories per day, rounded. `nil` outside the age range.
     public func kilocalories(for measurement: BodyMeasurement, age: Int, sex: Sex) -> Int? {
+        exactKilocalories(for: measurement, age: age, sex: sex).map { Self.rounded($0, toMultipleOf: 1) }
+    }
+
+    /// Total energy expenditure per day, to the nearest 10 kcal because people differ by far more than that.
+    /// `nil` outside the age range, or when the level has no factor for the age.
+    public func totalKilocalories(
+        for measurement: BodyMeasurement, age: Int, sex: Sex, activity: ActivityLevel
+    ) -> Int? {
+        guard let basal = exactKilocalories(for: measurement, age: age, sex: sex),
+            let factor = activity.factor(age: age)
+        else { return nil }
+        return Self.rounded(basal * factor, toMultipleOf: 10)
+    }
+
+    private static func rounded(_ value: Decimal, toMultipleOf step: Int) -> Int {
+        NSDecimalNumber(decimal: (value / Decimal(step)).roundedHalfUp(scale: 0)).intValue * step
+    }
+
+    private func exactKilocalories(for measurement: BodyMeasurement, age: Int, sex: Sex) -> Decimal? {
         guard ages.contains(age) else { return nil }
         let (height, weight, years) = (measurement.heightCm, measurement.weightKg, Decimal(age))
-        let result: Decimal
         switch self {
         case .ganpule:
             let constant = Decimal(sex == .male ? 4_235 : 9_708)
             // Ten-thousandths of a megajoule.
             let energy = 481 * weight + 234 * height - 138 * years - constant
-            result = energy * 100 / 4_186
+            return energy * 100 / 4_186
         case .mifflin:
-            result = 10 * weight + Decimal(625) * height / 100 - 5 * years + (sex == .male ? 5 : -161)
+            return 10 * weight + Decimal(625) * height / 100 - 5 * years + (sex == .male ? 5 : -161)
         }
-        return NSDecimalNumber(decimal: result.roundedHalfUp(scale: 0)).intValue
     }
 }

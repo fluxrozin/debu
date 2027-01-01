@@ -1,15 +1,25 @@
 import BodyMetrics
 import SwiftUI
 
-/// Opens the date of birth and sex when tapped.
+/// The upper part opens the date of birth and sex. Total energy appears once there is a basal rate.
 struct BMRCard: View {
     let model: DashboardModel
     let edit: () -> Void
 
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @ScaledMetric(relativeTo: .caption) private var spacing = 6
 
     var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            basalRate
+            if let energy = model.energy() {
+                Divider()
+                EnergySection(energy: energy, settings: model.settings)
+            }
+        }
+        .card()
+    }
+
+    private var basalRate: some View {
         Button(action: edit) {
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: spacing) {
@@ -23,7 +33,7 @@ struct BMRCard: View {
                 }
                 content
             }
-            .card()
+            .frame(maxWidth: .infinity, alignment: .leading)
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
@@ -39,32 +49,18 @@ struct BMRCard: View {
                 .foregroundStyle(Color.accentColor)
                 .multilineTextAlignment(.leading)
         case .noMeasurement(let age):
-            value("—")
+            KilocaloriesText(value: nil)
             basis(age)
         case .outOfRange(let age):
-            value("—")
+            KilocaloriesText(value: nil)
             let ages = model.settings.bmrEquation.ages
             Text("bmr.outOfRange \(ages.lowerBound) \(ages.upperBound)")
                 .font(.caption)
                 .multilineTextAlignment(.leading)
             basis(age)
         case .value(let kilocalories, let age):
-            value(kilocalories.formatted())
+            KilocaloriesText(value: kilocalories)
             basis(age)
-        }
-    }
-
-    private func value(_ text: String) -> some View {
-        let layout = dynamicTypeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
-            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: spacing))
-        return layout {
-            Text(verbatim: text)
-                .font(.system(.largeTitle, design: .rounded, weight: .black))
-                .monospacedDigit()
-            Text("bmr.unit")
-                .font(.subheadline)
-                .foregroundStyle(Theme.secondary)
         }
     }
 

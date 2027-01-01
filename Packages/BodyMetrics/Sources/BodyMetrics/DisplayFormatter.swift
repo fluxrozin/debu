@@ -12,6 +12,11 @@ public struct DisplayFormatter: Sendable {
         string(value.roundedHalfUp(scale: 1), fractionDigits: 1)
     }
 
+    /// Activity factors: two decimal places.
+    public func factor(_ value: Decimal) -> String {
+        string(value, fractionDigits: 2)
+    }
+
     /// One decimal place, or two truncated ones when rounding would show a different band.
     public func bmi(for measurement: BodyMeasurement) -> String {
         let bmi = BMIEngine.bmi(for: measurement)

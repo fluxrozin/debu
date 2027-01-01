@@ -26,7 +26,7 @@ final class LayoutTests: XCTestCase {
         }
         guide.tap()
         XCTAssertTrue(app.navigationBars["About these numbers"].waitForExistence(timeout: 10))
-        for page in 10...29 {
+        for page in 10...39 {
             capture("25-en-xxxl-guide-\(page)", app)
             app.swipeUp(velocity: .slow)
         }
@@ -43,7 +43,7 @@ final class LayoutTests: XCTestCase {
     func testEnglishBestWeightLargestText() {
         app.launch(language: "en", locale: "en_US", extra: largestText)
         let row = app.buttons["reference.best"]
-        for _ in 1...20 where !(row.exists && row.isHittable) { app.swipeUp(velocity: .slow) }
+        for _ in 1...30 where !(row.exists && row.isHittable) { app.swipeUp(velocity: .slow) }
         row.tap()
         XCTAssertTrue(app.textFields["bestWeight.weight"].waitForExistence(timeout: 10))
         captureEditor("29-en-xxxl-best-weight")
@@ -96,7 +96,7 @@ final class LayoutTests: XCTestCase {
     private func captureDashboard(_ name: String, _ language: String, _ locale: String, _ extra: [String]) {
         app.launch(language: language, locale: locale, extra: extra)
         let end = app.staticTexts["dashboard.end"]
-        for page in 1...25 {
+        for page in 1...35 {
             capture("\(name)-\(String(format: "%02d", page))", app)
             if end.exists && end.isHittable { return }
             app.swipeUp(velocity: .slow)

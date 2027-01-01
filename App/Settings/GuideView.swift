@@ -34,6 +34,13 @@ struct GuideView: View {
                 SectionHeader("bmr.title")
             }
             Section {
+                Text("guide.energy.body")
+                Text("guide.energy.levels")
+                Text("guide.energy.limits")
+            } header: {
+                SectionHeader("energy.title")
+            }
+            Section {
                 source("guide.sources.jasso", "https://www.jasso.or.jp/data/magazine/pdf/chart_A.pdf")
                 source("guide.sources.who", "https://www.who.int/data/nutrition/nlis/info/malnutrition-in-women")
                 source(
@@ -41,6 +48,7 @@ struct GuideView: View {
                     "https://iris.who.int/server/api/core/bitstreams/6c8852f7-9e0c-4252-bb0c-c9724411f878/content"
                 )
                 source("guide.sources.ganpule", "https://www.jstage.jst.go.jp/article/jnsv/57/3/57_3_224/_article")
+                source("guide.sources.energy", "https://www.mhlw.go.jp/content/10904750/001316461.pdf")
                 source("guide.sources.mifflin", "https://pubmed.ncbi.nlm.nih.gov/2305711/")
             } header: {
                 SectionHeader("guide.sources.title")

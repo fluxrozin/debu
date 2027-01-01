@@ -18,6 +18,13 @@ extension Sex {
     var name: LocalizedStringKey { LocalizedStringKey(localizationKey) }
 }
 
+extension ActivityLevel {
+    var localizationKey: String { "activity.\(rawValue)" }
+    var detailLocalizationKey: String { "activity.\(rawValue).detail" }
+    var name: LocalizedStringKey { LocalizedStringKey(localizationKey) }
+    var detail: LocalizedStringKey { LocalizedStringKey(detailLocalizationKey) }
+}
+
 extension BMREquation {
     var localizationKey: String { "bmr.equation.\(rawValue)" }
     var name: LocalizedStringKey { LocalizedStringKey(localizationKey) }
