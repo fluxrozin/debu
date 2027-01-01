@@ -35,9 +35,15 @@ import Testing
             reading: GaugeReading(measurement: try #require(model.measurement), standard: standard, locale: locale),
             standard: standard, height: try #require(model.heightDescription),
             weight: try #require(model.weightDescription), locale: locale, colorScheme: scheme)
+        // Without height and weight the picture is shorter.
+        let short = ResultImage(
+            reading: image.reading, standard: standard, height: nil, weight: nil, locale: locale, colorScheme: scheme)
+        let shortData = try short.png()
+        Attachment.record(shortData, named: "36-result-short-\(language)-\(weight)_0.png")
         let data = try image.png()
         let picture = try #require(UIImage(data: data))
-        #expect(picture.size.width == 1080 && picture.size.height > 1000)
+        #expect(picture.size.width == 1080)
+        #expect(try #require(UIImage(data: shortData)).size.height + 150 < picture.size.height)
         Attachment.record(data, named: "35-result-\(language)-\(weight)_0.png")
     }
 }

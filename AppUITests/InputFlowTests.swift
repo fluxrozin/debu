@@ -214,14 +214,25 @@ final class InputFlowTests: XCTestCase {
     }
 
     func testShareResult() {
-        launchWithSample()
-        let share = app.buttons["計算結果を画像で共有"]
-        XCTAssertTrue(share.isEnabled)
-        share.tap()
+        launchWithSample(["--erase-saved-data"])
+        app.buttons["計算結果を共有"].tap()
+        XCTAssertTrue(app.navigationBars["計算結果を共有"].waitForExistence(timeout: 10))
+        let toggle = app.switches["身長と体重を入れる"].firstMatch
+        XCTAssertEqual(toggle.value as? String, "0")
+        let preview = app.images["share.preview"]
+        XCTAssertTrue(preview.waitForExistence(timeout: 10))
+        let ratio = preview.frame.height / preview.frame.width
+        capture("34-share-off")
+        // The label also belongs to the switch, so tap the control itself.
+        toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.5)).tap()
+        XCTAssertEqual(toggle.value as? String, "1")
+        XCTAssertGreaterThan(preview.frame.height / preview.frame.width, ratio)
+        capture("34-share-on")
+        app.buttons["画像を共有"].tap()
         let sheet = app.descendants(matching: .any).matching(identifier: "ActivityListView").firstMatch
         XCTAssertTrue(sheet.waitForExistence(timeout: 30))
         sleep(2)
-        capture("34-share-result")
+        capture("34-share-sheet")
     }
 
     func testExportThenDeleteAllHistory() {
@@ -275,7 +286,7 @@ final class InputFlowTests: XCTestCase {
         XCTAssertTrue(clear.waitForNonExistence(timeout: 30))
         capture("09-cleared")
         waitForGauge(containing: ["BMI未計算"])
-        XCTAssertFalse(app.buttons["計算結果を画像で共有"].isEnabled)
+        XCTAssertFalse(app.buttons["計算結果を共有"].isEnabled)
     }
 
     private func launchWithSample(_ extra: [String] = []) {

@@ -60,6 +60,13 @@ final class LayoutTests: XCTestCase {
         captureEditor("29-en-xxxl-best-weight")
     }
 
+    func testEnglishShareLargestText() {
+        app.launch(language: "en", locale: "en_US", extra: largestText + ["-sharesMeasurements", "YES"])
+        app.buttons["Share result"].tap()
+        XCTAssertTrue(app.navigationBars["Share result"].waitForExistence(timeout: 10))
+        captureEditor("37-en-xxxl-share")
+    }
+
     func testProfile() {
         app.launch(language: "ja", locale: "ja_JP", section: "metabolism")
         let card = app.buttons["bmr"]

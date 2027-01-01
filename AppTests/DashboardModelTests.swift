@@ -261,6 +261,13 @@ import Testing
         #expect(SettingsStore(defaults: defaults, locale: japan).bmrEquation == .mifflin)
     }
 
+    @Test func heightAndWeightAreSharedOnlyWhenChosen() {
+        let model = makeModel(japan)
+        #expect(!model.settings.sharesMeasurements)
+        model.settings.sharesMeasurements = true
+        #expect(makeModel(japan).settings.sharesMeasurements)
+    }
+
     @Test func profileDraft() throws {
         let now = Date(timeIntervalSince1970: 1_798_761_600)
         var draft = ProfileDraft(profile: nil, activity: .high)

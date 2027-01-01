@@ -7,8 +7,9 @@ import UniformTypeIdentifiers
 struct ResultImage: Transferable {
     let reading: GaugeReading
     let standard: ClassificationStandard
-    let height: String
-    let weight: String
+    /// `nil` keeps the value out of the picture.
+    let height: String?
+    let weight: String?
     let locale: Locale
     let colorScheme: ColorScheme
 
@@ -21,9 +22,15 @@ struct ResultImage: Transferable {
         .suggestedFileName("DEBU.png")
     }
 
+    @MainActor
+    func png() throws -> Data {
+        guard let data = rendered()?.pngData() else { throw Failure.notRendered }
+        return data
+    }
+
     /// Always at the standard text size, because nobody can scroll a picture.
     @MainActor
-    func png(date: Date = .now) throws -> Data {
+    func rendered(date: Date = .now) -> UIImage? {
         let content = ResultPicture(result: self, date: date)
             .environment(\.locale, locale)
             .environment(\.colorScheme, colorScheme)
@@ -31,8 +38,7 @@ struct ResultImage: Transferable {
         let renderer = ImageRenderer(content: content)
         renderer.scale = 3
         renderer.isOpaque = true
-        guard let data = renderer.uiImage?.pngData() else { throw Failure.notRendered }
-        return data
+        return renderer.uiImage
     }
 }
 
@@ -51,11 +57,13 @@ private struct ResultPicture: View {
                     .foregroundStyle(Theme.secondary)
             }
             GaugeView(reading: result.reading, standard: result.standard)
-            HStack(spacing: 12) {
-                value("input.height", result.height)
-                value("input.weight", result.weight)
+            if let height = result.height, let weight = result.weight {
+                HStack(spacing: 12) {
+                    value("input.height", height)
+                    value("input.weight", weight)
+                }
+                .fixedSize(horizontal: false, vertical: true)
             }
-            .fixedSize(horizontal: false, vertical: true)
             Text("disclaimer.bmiOnly")
                 .font(.caption)
                 .foregroundStyle(Theme.secondary)

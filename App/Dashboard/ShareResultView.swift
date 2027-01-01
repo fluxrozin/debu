@@ -1,0 +1,54 @@
+import BodyMetrics
+import SwiftUI
+
+/// Shows the picture before it is shared, and lets the user keep height and weight out of it.
+struct ShareResultView: View {
+    let model: DashboardModel
+    let measurement: BodyMeasurement
+
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
+
+    var body: some View {
+        @Bindable var settings = model.settings
+        let includes = settings.sharesMeasurements
+        let image = ResultImage(
+            reading: GaugeReading(measurement: measurement, standard: settings.standard, locale: locale),
+            standard: settings.standard,
+            height: includes ? model.heightDescription : nil,
+            weight: includes ? model.weightDescription : nil,
+            locale: locale, colorScheme: colorScheme)
+        NavigationStack {
+            Form {
+                Section {
+                    Toggle("share.measurements", isOn: $settings.sharesMeasurements)
+                    ShareLink(item: image, preview: SharePreview(Text(verbatim: "DEBU"), image: image)) {
+                        Label("share.action", systemImage: "square.and.arrow.up")
+                    }
+                }
+                Section {
+                    if let picture = image.rendered() {
+                        Image(uiImage: picture)
+                            .resizable()
+                            .scaledToFit()
+                            .frame(maxWidth: 360)
+                            .frame(maxWidth: .infinity)
+                            .listRowInsets(EdgeInsets())
+                            .accessibilityLabel("share.preview")
+                            .accessibilityIdentifier("share.preview")
+                    }
+                } header: {
+                    SectionHeader("share.preview")
+                }
+            }
+            .navigationTitle("share.title")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("keyboard.done") { dismiss() }
+                }
+            }
+        }
+    }
+}

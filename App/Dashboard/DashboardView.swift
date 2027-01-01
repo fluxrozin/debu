@@ -6,11 +6,11 @@ struct DashboardView: View {
     let history: HistoryStore
 
     @Environment(\.locale) private var locale
-    @Environment(\.colorScheme) private var colorScheme
     @FocusState private var focus: InputCards.Field?
     @State private var showsSettings = false
     @State private var showsBestWeight = false
     @State private var showsProfile = false
+    @State private var showsShare = false
     @State private var confirmsReset = false
     @State private var showsNotice = false
 
@@ -60,7 +60,11 @@ struct DashboardView: View {
                     Button("reset.title", systemImage: "arrow.counterclockwise") { confirmsReset = true }
                 }
                 ToolbarItemGroup(placement: .topBarTrailing) {
-                    share(reading)
+                    Button("share.title", systemImage: "square.and.arrow.up") {
+                        focus = nil
+                        showsShare = true
+                    }
+                    .disabled(measurement == nil)
                     Button("settings.title", systemImage: "gearshape") { showsSettings = true }
                 }
                 ToolbarItemGroup(placement: .keyboard) {
@@ -93,21 +97,12 @@ struct DashboardView: View {
             ProfileEditor(settings: settings)
                 .preferredColorScheme(settings.appearance.colorScheme)
         }
-        .onAppear { showsNotice = !settings.hasSeenNotice }
-    }
-
-    @ViewBuilder
-    private func share(_ reading: GaugeReading?) -> some View {
-        if let reading, let height = model.heightDescription, let weight = model.weightDescription {
-            let image = ResultImage(
-                reading: reading, standard: model.settings.standard, height: height, weight: weight,
-                locale: locale, colorScheme: colorScheme)
-            ShareLink(item: image, preview: SharePreview(Text(verbatim: "DEBU"), image: image)) {
-                Label("result.share", systemImage: "square.and.arrow.up")
+        .sheet(isPresented: $showsShare) {
+            if let measurement {
+                ShareResultView(model: model, measurement: measurement)
+                    .preferredColorScheme(settings.appearance.colorScheme)
             }
-        } else {
-            Button("result.share", systemImage: "square.and.arrow.up") {}
-                .disabled(true)
         }
+        .onAppear { showsNotice = !settings.hasSeenNotice }
     }
 }

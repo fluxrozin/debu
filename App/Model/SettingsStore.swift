@@ -31,6 +31,7 @@ final class SettingsStore {
         static let bmrEquation = "bmrEquation"
         static let activityLevel = "activityLevel"
         static let dashboardSection = "dashboardSection"
+        static let sharesMeasurements = "sharesMeasurements"
     }
 
     var standard: ClassificationStandard {
@@ -74,6 +75,10 @@ final class SettingsStore {
     var dashboardSection: DashboardSection {
         didSet { defaults.set(dashboardSection.rawValue, forKey: Key.dashboardSection) }
     }
+    /// Whether a shared picture shows height and weight. Off until the user turns it on.
+    var sharesMeasurements: Bool {
+        didSet { defaults.set(sharesMeasurements, forKey: Key.sharesMeasurements) }
+    }
 
     @ObservationIgnored private let defaults: UserDefaults
 
@@ -106,6 +111,7 @@ final class SettingsStore {
         bmrEquation = equation
         activityLevel = stored(Key.activityLevel) ?? .moderate
         dashboardSection = stored(Key.dashboardSection) ?? .weight
+        sharesMeasurements = defaults.bool(forKey: Key.sharesMeasurements)
         bmrProfile = birth.flatMap { birth in sex.map { BMRProfile(birth: birth, sex: $0) } }
 
         // Fix the first-launch choices, so a later language change does not alter them.
