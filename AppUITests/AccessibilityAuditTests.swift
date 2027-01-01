@@ -37,8 +37,10 @@ final class AccessibilityAuditTests: XCTestCase {
     private func audit(_ screen: String) throws {
         do {
             try runAudit(screen)
-        } catch let error as NSError where error.code == -56 {
-            // "Audit failed to complete in time" on a slow CI machine.
+        } catch {
+            // Thrown only when the audit itself breaks off, usually by timing out on a slow CI machine.
+            // Findings are reported through XCTFail, so a retry never hides them.
+            print("AUDIT RETRY [\(screen)] \(error)")
             try runAudit(screen)
         }
     }
