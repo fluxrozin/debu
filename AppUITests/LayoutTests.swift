@@ -68,6 +68,8 @@ final class LayoutTests: XCTestCase {
             capture("\(name)-\(page)", app)
             app.swipeUp(velocity: .slow)
         }
+        // A tap while the list was still coasting was once lost on CI.
+        sleep(2)
         app.buttons[add].tap()
         XCTAssertTrue(app.navigationBars[add].waitForExistence(timeout: 10))
         captureEditor("\(name)-editor")

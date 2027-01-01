@@ -6,6 +6,7 @@ struct BMRCard: View {
     let model: DashboardModel
     let edit: () -> Void
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @ScaledMetric(relativeTo: .caption) private var spacing = 6
 
     var body: some View {
@@ -54,20 +55,17 @@ struct BMRCard: View {
     }
 
     private func value(_ text: String) -> some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(alignment: .firstTextBaseline, spacing: spacing) { valueAndUnit(text) }
-            VStack(alignment: .leading, spacing: 0) { valueAndUnit(text) }
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: spacing))
+        return layout {
+            Text(verbatim: text)
+                .font(.system(.largeTitle, design: .rounded, weight: .black))
+                .monospacedDigit()
+            Text("bmr.unit")
+                .font(.subheadline)
+                .foregroundStyle(Theme.secondary)
         }
-    }
-
-    @ViewBuilder
-    private func valueAndUnit(_ text: String) -> some View {
-        Text(verbatim: text)
-            .font(.system(.largeTitle, design: .rounded, weight: .black))
-            .monospacedDigit()
-        Text("bmr.unit")
-            .font(.subheadline)
-            .foregroundStyle(Theme.secondary)
     }
 
     @ViewBuilder
