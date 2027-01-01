@@ -103,23 +103,6 @@
         }
       }
     },
-    "approximately %@" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "approx. %@"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "約%@"
-          }
-        }
-      }
-    },
     "bestWeight.delete" : {
       "extractionState" : "manual",
       "localizations" : {

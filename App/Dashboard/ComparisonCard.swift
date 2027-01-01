@@ -55,15 +55,13 @@ struct ComparisonCard: View {
     }
 
     private func row(_ reference: WeightReference, _ formatter: DisplayFormatter) -> some View {
-        let isBoundary = reference.kind == .medicalBoundary
-        return ComparisonRow(
+        ComparisonRow(
             name: reference.name, note: reference.note,
             bmi: formatter.oneDecimal(reference.bmi),
             weight: model.heightCm.map {
-                let text = weightText(reference.weightKg(heightCm: $0), formatter)
-                return isBoundary ? Text("approximately \(text)") : Text(verbatim: text)
+                Text(verbatim: weightText(reference.weightKg(heightCm: $0), formatter))
             },
-            isBoundary: isBoundary
+            isBoundary: reference.kind == .medicalBoundary
         )
         .accessibilityIdentifier(reference.localizationKey)
     }
@@ -71,17 +69,12 @@ struct ComparisonCard: View {
     private func best(_ weightKg: Decimal, _ formatter: DisplayFormatter) -> some View {
         let measurement = model.measurement(weightKg: weightKg)
         return Button(action: editBestWeight) {
-            HStack(spacing: 10) {
-                ComparisonRow(
-                    name: "bestWeight.title", note: bestWeightNote(measurement),
-                    bmi: measurement.map { formatter.bmi(for: $0) },
-                    weight: Text(verbatim: weightText(weightKg, formatter)),
-                    isBoundary: false
-                )
-                Image(systemName: "pencil")
-                    .foregroundStyle(Color.accentColor)
-                    .accessibilityHidden(true)
-            }
+            ComparisonRow(
+                name: "bestWeight.title", note: bestWeightNote(measurement),
+                bmi: measurement.map { formatter.bmi(for: $0) },
+                weight: Text(verbatim: weightText(weightKg, formatter)),
+                isBoundary: false, isEditable: true
+            )
             .padding(12)
             .background(Theme.background, in: .rect(cornerRadius: 14))
             .contentShape(.rect)
@@ -120,6 +113,7 @@ private struct ComparisonRow: View {
     let bmi: String?
     let weight: Text?
     let isBoundary: Bool
+    var isEditable = false
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
@@ -129,8 +123,16 @@ private struct ComparisonRow: View {
             : AnyLayout(HStackLayout(spacing: 12))
         layout {
             VStack(alignment: .leading, spacing: 2) {
-                Text(name)
-                    .font(.subheadline.weight(isBoundary || note == nil ? .bold : .medium))
+                // The pencil sits by the name, so the weights stay aligned on the right.
+                HStack(spacing: 6) {
+                    Text(name)
+                    if isEditable {
+                        Image(systemName: "pencil")
+                            .foregroundStyle(Color.accentColor)
+                            .accessibilityHidden(true)
+                    }
+                }
+                .font(.subheadline.weight(isBoundary || note == nil ? .bold : .medium))
                 if let note {
                     Text(note)
                         .font(.caption)

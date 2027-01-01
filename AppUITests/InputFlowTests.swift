@@ -35,7 +35,7 @@ final class InputFlowTests: XCTestCase {
         capture("04-comparison")
         // VoiceOver reads the row in this order.
         let row = element("reference.normalUpperBoundary").label
-        XCTAssertNotNil(row.range(of: "普通体重の上限境界.*医学的境界.*約72\\.3 kg.*BMI 25\\.0", options: .regularExpression), row)
+        XCTAssertNotNil(row.range(of: "普通体重の上限境界.*医学的境界.*72\\.3 kg.*BMI 25\\.0", options: .regularExpression), row)
         app.swipeUp()
         capture("05-classification")
 
