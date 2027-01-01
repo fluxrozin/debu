@@ -1979,13 +1979,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Everything you enter is processed only on this device. The app does not send them anywhere."
+            "value" : "Everything you enter is processed only on this device. It leaves the app only when you share a result or export your history."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "入力した内容はこの端末の中だけで処理し、外部に送信しません。"
+            "value" : "入力した内容はこの端末の中だけで処理します。計算結果の共有か履歴の書き出しをしたときだけ、選んだ相手や保存先に渡ります。"
           }
         }
       }
@@ -2615,6 +2615,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "入力値をリセット"
+          }
+        }
+      }
+    },
+    "result.share" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share result as image"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "計算結果を画像で共有"
           }
         }
       }

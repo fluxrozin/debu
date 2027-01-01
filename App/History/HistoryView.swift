@@ -38,16 +38,16 @@ struct HistoryView: View {
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .topBarLeading) {
+                        Button("record.add", systemImage: "plus") { editing = .new }
+                            .disabled(history.isUnreadable)
+                    }
+                    ToolbarItem(placement: .topBarTrailing) {
                         ShareLink(
                             item: HistoryExport(records: history.records), preview: SharePreview("history.export")
                         ) {
                             Label("history.export", systemImage: "square.and.arrow.up")
                         }
                         .disabled(history.records.isEmpty)
-                    }
-                    ToolbarItem(placement: .topBarTrailing) {
-                        Button("record.add", systemImage: "plus") { editing = .new }
-                            .disabled(history.isUnreadable)
                     }
                 }
         }

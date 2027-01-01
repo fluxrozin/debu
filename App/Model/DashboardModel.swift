@@ -41,6 +41,24 @@ final class DashboardModel {
         if case .valid(let height) = heightState { height } else { nil }
     }
 
+    /// With the unit, in the unit being shown. `nil` without a valid height.
+    var heightDescription: String? {
+        heightCm.map { height in
+            switch settings.heightUnit {
+            case .centimeters:
+                return "\(formatter.oneDecimal(height)) cm"
+            case .feetInches:
+                let value = UnitConverter.displayFeetInches(fromCentimeters: height)
+                return "\(value.feet) ft \(formatter.oneDecimal(value.inches)) in"
+            }
+        }
+    }
+
+    var weightDescription: String? {
+        guard case .valid(let weight) = weightState else { return nil }
+        return "\(formatter.weight(weight, in: settings.weightUnit)) \(settings.weightUnit.symbol)"
+    }
+
     /// Any weight at the entered height.
     func measurement(weightKg: Decimal) -> BodyMeasurement? {
         heightCm.flatMap { BodyMeasurement(heightCm: $0, weightKg: weightKg) }

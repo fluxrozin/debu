@@ -17,6 +17,16 @@ import Testing
         #expect(bundle.localizedString(forKey: key, value: nil, table: nil) != key)
     }
 
+    /// Without it, choosing Save Image in the share sheet closes the app.
+    @Test(arguments: ["en", "ja"])
+    func photoPermissionIsExplained(language: String) throws {
+        let key = "NSPhotoLibraryAddUsageDescription"
+        #expect(Bundle.main.object(forInfoDictionaryKey: key) != nil)
+        let path = try #require(Bundle.main.path(forResource: language, ofType: "lproj"))
+        let bundle = try #require(Bundle(path: path))
+        #expect(bundle.localizedString(forKey: key, value: nil, table: "InfoPlist") != key)
+    }
+
     @Test func privacyManifestIsBundled() {
         #expect(Bundle.main.url(forResource: "PrivacyInfo", withExtension: "xcprivacy") != nil)
     }

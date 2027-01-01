@@ -213,6 +213,17 @@ final class InputFlowTests: XCTestCase {
         XCTAssertEqual(rows.count, 1)
     }
 
+    func testShareResult() {
+        launchWithSample()
+        let share = app.buttons["計算結果を画像で共有"]
+        XCTAssertTrue(share.isEnabled)
+        share.tap()
+        let sheet = app.descendants(matching: .any).matching(identifier: "ActivityListView").firstMatch
+        XCTAssertTrue(sheet.waitForExistence(timeout: 30))
+        sleep(2)
+        capture("34-share-result")
+    }
+
     func testExportThenDeleteAllHistory() {
         launchWithSample(["--sample-history"])
         app.tabBars.buttons["履歴"].tap()
@@ -264,6 +275,7 @@ final class InputFlowTests: XCTestCase {
         XCTAssertTrue(clear.waitForNonExistence(timeout: 30))
         capture("09-cleared")
         waitForGauge(containing: ["BMI未計算"])
+        XCTAssertFalse(app.buttons["計算結果を画像で共有"].isEnabled)
     }
 
     private func launchWithSample(_ extra: [String] = []) {

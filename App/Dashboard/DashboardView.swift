@@ -6,6 +6,7 @@ struct DashboardView: View {
     let history: HistoryStore
 
     @Environment(\.locale) private var locale
+    @Environment(\.colorScheme) private var colorScheme
     @FocusState private var focus: InputCards.Field?
     @State private var showsSettings = false
     @State private var showsBestWeight = false
@@ -56,10 +57,11 @@ struct DashboardView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button("settings.title", systemImage: "gearshape") { showsSettings = true }
-                }
-                ToolbarItem(placement: .topBarTrailing) {
                     Button("reset.title", systemImage: "arrow.counterclockwise") { confirmsReset = true }
+                }
+                ToolbarItemGroup(placement: .topBarTrailing) {
+                    share(reading)
+                    Button("settings.title", systemImage: "gearshape") { showsSettings = true }
                 }
                 ToolbarItemGroup(placement: .keyboard) {
                     Spacer()
@@ -92,5 +94,20 @@ struct DashboardView: View {
                 .preferredColorScheme(settings.appearance.colorScheme)
         }
         .onAppear { showsNotice = !settings.hasSeenNotice }
+    }
+
+    @ViewBuilder
+    private func share(_ reading: GaugeReading?) -> some View {
+        if let reading, let height = model.heightDescription, let weight = model.weightDescription {
+            let image = ResultImage(
+                reading: reading, standard: model.settings.standard, height: height, weight: weight,
+                locale: locale, colorScheme: colorScheme)
+            ShareLink(item: image, preview: SharePreview(Text(verbatim: "DEBU"), image: image)) {
+                Label("result.share", systemImage: "square.and.arrow.up")
+            }
+        } else {
+            Button("result.share", systemImage: "square.and.arrow.up") {}
+                .disabled(true)
+        }
     }
 }
