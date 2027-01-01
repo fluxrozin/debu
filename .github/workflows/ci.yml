@@ -13,9 +13,13 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+# One released version everywhere, so a new default on the runner changes nothing.
+env:
+  DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+
 jobs:
   body-metrics:
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 20
     defaults:
       run:
@@ -30,7 +34,7 @@ jobs:
         run: xcodebuild build -scheme BodyMetrics -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO
 
   app:
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
@@ -42,7 +46,7 @@ jobs:
       - name: Start simulator
         run: |
           udid=$(xcrun simctl list devices available --json |
-            jq -r '[.devices | to_entries[] | select(.key | contains("iOS-26-5")) | .value[] | select(.name == "iPhone 17")][0].udid // empty')
+            jq -r '[.devices | to_entries[] | select(.key | contains("iOS-27-2")) | .value[] | select(.name == "iPhone 17")][0].udid // empty')
           test -n "$udid"
           echo "SIMULATOR_UDID=$udid" >> "$GITHUB_ENV"
           xcrun simctl bootstatus "$udid" -b
@@ -73,14 +77,14 @@ jobs:
   # Slow, so only on demand: gh workflow run ci.yml --ref <branch>
   layout:
     if: github.event_name == 'workflow_dispatch'
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
         include:
           - { name: small, device: iPhone SE (3rd generation) }
-          - { name: large, device: iPhone 17 Pro Max }
+          - { name: large, device: iPhone 18 Pro Max }
     steps:
       - uses: actions/checkout@v7
       - name: Build
@@ -92,7 +96,7 @@ jobs:
         env:
           DEVICE: ${{ matrix.device }}
         run: |
-          udid=$(xcrun simctl create Layout "$DEVICE" com.apple.CoreSimulator.SimRuntime.iOS-26-5)
+          udid=$(xcrun simctl create Layout "$DEVICE" com.apple.CoreSimulator.SimRuntime.iOS-27-2)
           echo "SIMULATOR_UDID=$udid" >> "$GITHUB_ENV"
           xcrun simctl bootstatus "$udid" -b
       - name: Capture every page

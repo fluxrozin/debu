@@ -18,9 +18,13 @@ permissions:
 concurrency:
   group: testflight
 
+# The same version as in ci.yml.
+env:
+  DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+
 jobs:
   sign:
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
@@ -137,6 +141,8 @@ jobs:
           codesign --verify --deep --strict "$app"
           expect "bundle ID" "$(info CFBundleIdentifier Info.plist)" com.irohakari.app
           expect "build number" "$(info CFBundleVersion Info.plist)" "$GITHUB_RUN_NUMBER.$GITHUB_RUN_ATTEMPT"
+          expect "SDK" "$(info DTSDKName Info.plist)" iphoneos27.2
+          expect "minimum iOS" "$(info MinimumOSVersion Info.plist)" 18.0
           expect "encryption answer" "$(info ITSAppUsesNonExemptEncryption Info.plist)" false
           expect "icon" "$(info CFBundleIcons.CFBundlePrimaryIcon.CFBundleIconName Info.plist)" AppIcon
           expect "English name" "$(info CFBundleDisplayName en.lproj/InfoPlist.strings)" Irohakari

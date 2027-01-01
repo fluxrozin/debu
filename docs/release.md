@@ -6,8 +6,7 @@ TestFlightで実機に配り、App Storeに申請するまでの手順。要件�
 
 | 要件 | 状況 |
 |---|---|
-| iOS 26 SDK以降でビルド（[要件](https://developer.apple.com/news/upcoming-requirements/)） | 対応済み。CIはXcode 26.6 |
-| 2027年4月からiOS 27 SDK以降が必要（[申請案内](https://developer.apple.com/app-store/submitting/)） | 4月以降に申請・更新する場合は、CIのXcodeを27に上げる |
+| iOS 26 SDK以降でビルド。2027年4月からはiOS 27 SDK以降（[要件](https://developer.apple.com/news/upcoming-requirements/)、[申請案内](https://developer.apple.com/app-store/submitting/)） | 対応済み。CIはXcode 27.2。対応するiOSは18以降のまま |
 | 健康に関する計算の根拠を明示（[ガイドライン](https://developer.apple.com/app-store/review/guidelines/)1.4.1） | 対応済み。計算式と出典をアプリ内に表示 |
 | 医師への相談を促す（同1.4.1） | 対応済み。初回案内と「指標の説明」に記載 |
 | アプリ内とApp Store Connectにプライバシーポリシーのリンク（同5.1.1） | アプリ内は対応済み。URLは`https://github.com/fluxrozin/irohakari/blob/main/docs/privacy-policy.md` |
@@ -34,7 +33,7 @@ TestFlightで実機に配り、App Storeに申請するまでの手順。要件�
 | 医療機器の申告 | 欧州経済領域、英国、米国で配る場合に[必要](https://developer.apple.com/help/app-store-connect/manage-app-information/declare-regulated-medical-device-status/)。診断や治療を目的としないため「いいえ」を想定するが、申告者が判断する |
 | EUの事業者情報 | EUで配る場合に[申告](https://developer.apple.com/help/app-store-connect/manage-compliance-information/manage-european-union-digital-services-act-trader-requirements/)する |
 | サポートURL | `https://github.com/fluxrozin/irohakari/issues` |
-| 画像 | CIの`layout-large`（iPhone 17 Pro Max）から選ぶ |
+| 画像 | CIの`layout-large`（iPhone 18 Pro Max）から選ぶ |
 
 ## 3. TestFlightまでの手順
 
