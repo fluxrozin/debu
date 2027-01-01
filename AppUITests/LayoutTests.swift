@@ -46,10 +46,7 @@ final class LayoutTests: XCTestCase {
         for _ in 1...20 where !(row.exists && row.isHittable) { app.swipeUp(velocity: .slow) }
         row.tap()
         XCTAssertTrue(app.textFields["bestWeight.weight"].waitForExistence(timeout: 10))
-        for page in 1...3 {
-            capture("29-en-xxxl-best-weight-\(page)", app)
-            app.swipeUp(velocity: .slow)
-        }
+        captureEditor("29-en-xxxl-best-weight")
     }
 
     private func captureHistory(
@@ -64,9 +61,16 @@ final class LayoutTests: XCTestCase {
         }
         app.buttons[add].tap()
         XCTAssertTrue(app.navigationBars[add].waitForExistence(timeout: 10))
-        capture("\(name)-editor-1", app)
-        app.swipeUp(velocity: .slow)
-        capture("\(name)-editor-2", app)
+        captureEditor("\(name)-editor")
+    }
+
+    /// Drags above the keyboard, where a normal swipe would start on the keys.
+    private func captureEditor(_ name: String) {
+        for page in 1...5 {
+            capture("\(name)-\(page)", app)
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.55))
+                .press(forDuration: 0.1, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.25)))
+        }
     }
 
     private func captureDashboard(_ name: String, _ language: String, _ locale: String, _ extra: [String]) {

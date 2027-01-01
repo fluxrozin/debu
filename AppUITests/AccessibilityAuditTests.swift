@@ -4,6 +4,7 @@ import XCTest
 /// Findings known to be unreliable are printed as "AUDIT NOTE" instead of failing.
 @MainActor
 final class AccessibilityAuditTests: XCTestCase {
+    private static let longLists = ["english history", "english record"]
     private let app = XCUIApplication()
 
     func testDashboard() throws {
@@ -67,7 +68,11 @@ final class AccessibilityAuditTests: XCTestCase {
             // Rejects ordinary Japanese sentences. The English screens are still checked.
             case .sufficientElementDescription: !screen.hasPrefix("english")
             // The system keeps navigation bar buttons at a fixed size.
-            case .dynamicType: app.navigationBars.buttons[label].exists
+            // In the history lists, text that larger sizes push off the screen counts as not scaling.
+            // LayoutTests captures those screens at the largest size.
+            case .dynamicType: app.navigationBars.buttons[label].exists || Self.longLists.contains(screen)
+            // Without an element: text blurred behind the tab bar or a sheet.
+            case .elementDetection: element == nil
             default: false
             }
             if isUnreliable {

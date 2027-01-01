@@ -34,6 +34,8 @@ struct HistoryChart: View {
             } else {
                 chart(points)
                     .frame(height: 200)
+                    // Axis labels overlap at larger sizes. The list below has every value in full size.
+                    .dynamicTypeSize(...DynamicTypeSize.xxLarge)
                     .accessibilityIdentifier("history.chart")
             }
         }
@@ -51,6 +53,8 @@ struct HistoryChart: View {
                     .symbolSize(24)
             }
         }
+        // The whole period, so a few records close together do not fill it.
+        .chartXScale(domain: start...Date.now)
         .chartYScale(domain: .automatic(includesZero: false))
         // The default label color is too faint for text.
         .chartXAxis { axis }
@@ -73,8 +77,14 @@ struct HistoryChart: View {
         LocalizedStringKey("history.metric.\(metric.rawValue)" as String)
     }
 
+    private var start: Date {
+        if let start = period.start(endingAt: .now, calendar: calendar) { return start }
+        let week = HistoryPeriod.week.start(endingAt: .now, calendar: calendar) ?? .now
+        return min(week, records.last?.date ?? week)
+    }
+
     private var points: [Point] {
-        let start = period.start(endingAt: .now, calendar: calendar) ?? .distantPast
+        let start = start
         return records.filter { $0.date >= start }.map { record in
             let value = switch (metric, settings.weightUnit) {
             case (.bmi, _): BMIEngine.bmi(for: record.measurement)

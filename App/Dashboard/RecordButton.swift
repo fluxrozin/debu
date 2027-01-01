@@ -26,10 +26,14 @@ struct RecordButton: View {
                 systemImage: showsSaved ? "checkmark" : "square.and.pencil"
             )
             .font(.headline)
-            .frame(maxWidth: .infinity, minHeight: 32)
+            .frame(maxWidth: .infinity, minHeight: 48)
+            .foregroundStyle(Color.accentColor)
+            .background(Theme.card, in: .capsule)
+            .overlay { Capsule().strokeBorder(Color.accentColor, lineWidth: 1.5) }
+            .contentShape(.capsule)
         }
-        .buttonStyle(.bordered)
-        .tint(Color.accentColor)
+        // The bordered style puts the text on a tint that is too close to it (4.3:1).
+        .buttonStyle(.plain)
         // Briefly off after saving, so a double tap does not save twice.
         .disabled(measurement == nil || showsSaved)
         .accessibilityIdentifier("record.save")

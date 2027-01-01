@@ -63,10 +63,11 @@ struct HistoryView: View {
         if history.isUnreadable {
             ContentUnavailableView(
                 "history.unreadable", systemImage: "exclamationmark.triangle",
-                description: Text("history.unreadable.detail"))
+                description: Text("history.unreadable.detail").foregroundStyle(Theme.secondary))
         } else if history.records.isEmpty {
             ContentUnavailableView(
-                "history.empty", systemImage: "calendar", description: Text("history.empty.detail"))
+                "history.empty", systemImage: "calendar",
+                description: Text("history.empty.detail").foregroundStyle(Theme.secondary))
         } else {
             List {
                 Section {
