@@ -51,6 +51,19 @@ final class LayoutTests: XCTestCase {
         captureHistory("28-en-xxxl-history", "en", "en_US", "History", "Add record", imperial + largestText)
     }
 
+    /// The largest size the chart uses, in the language with the longest dates.
+    func testHistoryPeriods() {
+        let size = ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryXXL"]
+        app.launch(language: "ja", locale: "ja_JP", extra: ["--sample-history"] + size)
+        app.tabBars.buttons["履歴"].tap()
+        for (index, period) in ["週", "月", "年", "全期間"].enumerated() {
+            let button = app.buttons[period]
+            XCTAssertTrue(button.waitForExistence(timeout: 10))
+            button.tap()
+            capture("38-ja-xxl-period-\(index + 1)", app)
+        }
+    }
+
     func testEnglishBestWeightLargestText() {
         app.launch(language: "en", locale: "en_US", extra: largestText)
         let row = app.buttons["reference.best"]

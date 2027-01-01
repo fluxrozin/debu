@@ -54,7 +54,8 @@ struct HistoryChart: View {
             }
         }
         // The whole period, so a few records close together do not fill it.
-        .chartXScale(domain: start...Date.now)
+        // Dates are written to the right of their grid line, so the last one needs room to not be cut off.
+        .chartXScale(domain: start...Date.now, range: .plotDimension(endPadding: dynamicTypeSize > .large ? 64 : 48))
         .chartYScale(domain: .automatic(includesZero: false))
         // The default label color is too faint for text.
         .chartXAxis { axis }
