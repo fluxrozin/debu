@@ -1,21 +1,5 @@
 # 配布手順
 
-> **現在の方針（2027-01-01）:** 実機への配布はTestFlightに一本化する。次節の方法は、TestFlightでの配布を確かめるまでの暫定とし、確かめたらCIの`archive`ジョブと一緒に廃止する。
-
-## 0. 自分のiPhoneに入れる（無料のApple ID、廃止予定）
-
-CIの`archive`ジョブ（手動実行のみ）が、署名なしのIPAを作る。WindowsのSideloadlyで署名して入れる。実機で動作を確認済み（2027-01-01）。この方法ではHealthKitの権限が付かない。
-
-1. GitHub Actionsの実行結果から`Irohakari-unsigned-ipa`をダウンロードして展開し、`Irohakari.ipa`を取り出す（保存期間14日、GitHubへのログインが必要）。
-2. Windowsに[Sideloadly](https://sideloadly.io)を公式サイトから入れる。iTunesが必要な場合は、Microsoft Store版ではなくAppleのサイト版を使う。
-3. iPhoneをUSBでつなぎ、iPhone側で「信頼」を選ぶ。iOS 18以上が必要。
-4. Sideloadlyに`Irohakari.ipa`を読み込み、Apple IDを入力して開始する。Apple製ではないツールなので、普段とは別のApple IDを勧める。
-5. iPhoneの「設定」>「プライバシーとセキュリティ」>「デベロッパモード」を有効にして再起動する。
-6. 「設定」>「一般」>「VPNとデバイス管理」で、使ったApple IDを信頼する。
-
-無料のApple IDでは7日で起動できなくなる。同じApple IDで同じIPAを入れ直す（[Sideloadlyの説明](https://sideloadly.io/faq)）。
-
-
 TestFlightで実機に配り、App Storeに申請するまでの手順。要件は2027-01-01にAppleの公式ページで確認した。申請前に[最新の要件](https://developer.apple.com/news/upcoming-requirements/)を見直す。
 
 ## 1. 審査要件の確認結果
@@ -67,6 +51,8 @@ TestFlightで実機に配り、App Storeに申請するまでの手順。要件�
 4. GitHubのActionsで[TestFlight](../.github/workflows/testflight.yml)を実行する。`upload`をオフにすると、署名と検査だけを行う。オンにすると、CIが成功した`main`のコミットだけを送信する。ビルド番号は実行番号と試行回数（`3.1`など）になる。
 5. App Store ConnectのTestFlightで処理が終わるのを待ち、「内部テスト」のグループに自分とビルドを加える。
 6. iPhoneのTestFlightアプリから入れ、次節を確認する。
+
+最初のビルド0.1.0（2.1）を送信し、実機で起動できることを確かめた（2027-01-02）。次節の各項目は未記録。
 
 TestFlightのビルドは[90日間](https://developer.apple.com/help/app-store-connect/test-a-beta-version/testflight-overview/)使える。証明書とプロファイルには期限があり、App IDの機能を変えたときもプロファイルの作り直しと再登録が要る。
 
