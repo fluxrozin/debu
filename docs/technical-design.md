@@ -155,9 +155,9 @@ CSVはUTF-8（BOM付き）、古い順で、列は`date,height_cm,weight_kg,bmi,
 - `UserDefaults`の使用理由をプライバシーマニフェストに記載する。
 - 端末のバックアップには設定、前回入力、生年月日と性別、履歴が含まれうる。プライバシーポリシーに明記する。
 
-## 7. ヘルスケア連携を再検討するとき
+## 7. ヘルスケア連携への備え
 
-現在は見送り（[要件](requirements.md)）。
+Apple Developer Programへの参加後に作る（[要件](requirements.md)）。
 
 - HealthKitの権限と入出力は`HealthKitService`にまとめる。
 - HealthKit由来のデータをiCloudに保存しない前提とし、着手時にAppleの最新規定を確認する。
