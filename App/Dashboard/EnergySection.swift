@@ -4,7 +4,7 @@ import SwiftUI
 /// Total energy expenditure for the chosen activity level, with the other levels below it.
 struct EnergySection: View {
     let energy: DashboardModel.Energy
-    @Bindable var settings: SettingsStore
+    let edit: () -> Void
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
@@ -13,15 +13,6 @@ struct EnergySection: View {
             Text("energy.title")
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(Theme.secondary)
-            // Segmented controls ignore Dynamic Type.
-            if dynamicTypeSize.isAccessibilitySize {
-                levelPicker
-                    .pickerStyle(.menu)
-                    .tint(Theme.primary)
-            } else {
-                levelPicker
-                    .pickerStyle(.segmented)
-            }
             VStack(alignment: .leading, spacing: 2) {
                 KilocaloriesText(value: energy.selected.kilocalories)
                 Text("energy.factor \(energy.selected.factor)")
@@ -30,10 +21,20 @@ struct EnergySection: View {
             }
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("energy")
-            Text(energy.selected.level.detail)
-                .font(.caption)
-                .foregroundStyle(Theme.secondary)
-                .fixedSize(horizontal: false, vertical: true)
+            Button(action: edit) {
+                HStack(spacing: 6) {
+                    Text("activity.current \(Text(energy.selected.level.name))")
+                        .multilineTextAlignment(.leading)
+                    Image(systemName: "pencil")
+                        .accessibilityHidden(true)
+                }
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(Color.accentColor)
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                .contentShape(.rect)
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("activity")
             VStack(alignment: .leading, spacing: 4) {
                 ForEach(energy.others, id: \.level) { other in
                     row(other)
@@ -62,14 +63,6 @@ struct EnergySection: View {
         }
         .font(.footnote)
         .accessibilityElement(children: .combine)
-    }
-
-    private var levelPicker: some View {
-        Picker("activity.title", selection: Binding(
-            get: { energy.selected.level }, set: { settings.activityLevel = $0 }
-        )) {
-            ForEach(energy.levels, id: \.self) { Text($0.name) }
-        }
     }
 }
 

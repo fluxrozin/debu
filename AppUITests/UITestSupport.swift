@@ -2,11 +2,12 @@ import XCTest
 
 extension XCUIApplication {
     @MainActor
-    func launch(language: String, locale: String, extra: [String] = []) {
+    func launch(language: String, locale: String, section: String = "weight", extra: [String] = []) {
         launchArguments = [
             "-AppleLanguages", "(\(language))", "-AppleLocale", locale, "-hasSeenNotice", "YES",
             "-heightCm", "170", "-weightKg", "65", "-bestWeightKg", "60",
             "-birthDate", "1990-05-20", "-sex", "female",
+            "-dashboardSection", section,
         ] + extra
         launch()
         XCTAssertTrue(

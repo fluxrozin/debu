@@ -1,7 +1,7 @@
 import BodyMetrics
 import SwiftUI
 
-/// The upper part opens the date of birth and sex. Total energy appears once there is a basal rate.
+/// Opens the profile editor when tapped. Total energy appears once there is a basal rate.
 struct BMRCard: View {
     let model: DashboardModel
     let edit: () -> Void
@@ -13,7 +13,7 @@ struct BMRCard: View {
             basalRate
             if let energy = model.energy() {
                 Divider()
-                EnergySection(energy: energy, settings: model.settings)
+                EnergySection(energy: energy, edit: edit)
             }
         }
         .card()

@@ -1,7 +1,7 @@
 import BodyMetrics
 import SwiftUI
 
-/// Date of birth and sex, used only to estimate the basal metabolic rate.
+/// Date of birth, sex and activity level, used only to estimate energy use.
 struct ProfileEditor: View {
     let settings: SettingsStore
 
@@ -10,7 +10,7 @@ struct ProfileEditor: View {
 
     init(settings: SettingsStore) {
         self.settings = settings
-        _draft = State(initialValue: ProfileDraft(profile: settings.bmrProfile))
+        _draft = State(initialValue: ProfileDraft(profile: settings.bmrProfile, activity: settings.activityLevel))
     }
 
     var body: some View {
@@ -46,6 +46,24 @@ struct ProfileEditor: View {
                     }
                     .foregroundStyle(Theme.secondary)
                 }
+                Section {
+                    Picker("activity.title", selection: Binding(
+                        get: { draft.activity() }, set: { draft.choose($0) }
+                    )) {
+                        ForEach(draft.levels(), id: \.self) { level in
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(level.name)
+                                Text(level.detail)
+                                    .font(.footnote)
+                                    .foregroundStyle(Theme.secondary)
+                            }
+                        }
+                    }
+                    .pickerStyle(.inline)
+                    .labelsHidden()
+                } header: {
+                    SectionHeader("activity.title")
+                }
                 if settings.bmrProfile != nil {
                     Section {
                         Button("profile.delete", role: .destructive) {
@@ -65,6 +83,7 @@ struct ProfileEditor: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("save") {
                         settings.bmrProfile = draft.profile()
+                        settings.activityLevel = draft.activity()
                         dismiss()
                     }
                     .disabled(draft.profile() == nil)

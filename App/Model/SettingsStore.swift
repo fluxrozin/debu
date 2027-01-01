@@ -6,6 +6,11 @@ enum Appearance: String, CaseIterable {
     case system, light, dark
 }
 
+/// What the dashboard shows below the gauge.
+enum DashboardSection: String, CaseIterable {
+    case weight, metabolism
+}
+
 /// User preferences and the last valid input, kept in UserDefaults.
 @MainActor @Observable
 final class SettingsStore {
@@ -25,6 +30,7 @@ final class SettingsStore {
         static let sex = "sex"
         static let bmrEquation = "bmrEquation"
         static let activityLevel = "activityLevel"
+        static let dashboardSection = "dashboardSection"
     }
 
     var standard: ClassificationStandard {
@@ -62,9 +68,11 @@ final class SettingsStore {
     var bmrEquation: BMREquation {
         didSet { defaults.set(bmrEquation.rawValue, forKey: Key.bmrEquation) }
     }
-
     var activityLevel: ActivityLevel {
         didSet { defaults.set(activityLevel.rawValue, forKey: Key.activityLevel) }
+    }
+    var dashboardSection: DashboardSection {
+        didSet { defaults.set(dashboardSection.rawValue, forKey: Key.dashboardSection) }
     }
 
     @ObservationIgnored private let defaults: UserDefaults
@@ -97,6 +105,7 @@ final class SettingsStore {
 
         bmrEquation = equation
         activityLevel = stored(Key.activityLevel) ?? .moderate
+        dashboardSection = stored(Key.dashboardSection) ?? .weight
         bmrProfile = birth.flatMap { birth in sex.map { BMRProfile(birth: birth, sex: $0) } }
 
         // Fix the first-launch choices, so a later language change does not alter them.

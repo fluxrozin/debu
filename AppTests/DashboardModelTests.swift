@@ -249,7 +249,7 @@ import Testing
         // Age 76: no high level. The choice itself is kept.
         model.settings.bmrProfile?.birth = try #require(BirthDate(year: 1950, month: 5, day: 20))
         energy = try #require(model.energy(at: now))
-        #expect(energy.levels == [.low, .moderate] && energy.selected.level == .moderate)
+        #expect(energy.selected.level == .moderate && energy.others.map(\.level) == [.low])
         #expect(model.settings.activityLevel == .high)
 
         model.reset()
@@ -263,7 +263,7 @@ import Testing
 
     @Test func profileDraft() throws {
         let now = Date(timeIntervalSince1970: 1_798_761_600)
-        var draft = ProfileDraft(profile: nil)
+        var draft = ProfileDraft(profile: nil, activity: .high)
         draft.sex = .female
         // The starting date is not an answer.
         #expect(draft.age(at: now) == nil && draft.profile(at: now) == nil)
@@ -275,8 +275,12 @@ import Testing
         #expect(draft.age(at: now) == 41)
         let profile = BMRProfile(birth: birth, sex: .female)
         #expect(draft.profile(at: now) == profile)
-        #expect(ProfileDraft(profile: profile).profile(at: now) == profile)
+        #expect(ProfileDraft(profile: profile, activity: .low).profile(at: now) == profile)
         #expect(ProfileDraft.range(at: now).contains(draft.date))
+
+        #expect(draft.levels(at: now) == ActivityLevel.allCases && draft.activity(at: now) == .high)
+        draft.date = try #require(BirthDate(year: 1950, month: 5, day: 20)?.date())
+        #expect(draft.levels(at: now) == [.low, .moderate] && draft.activity(at: now) == .moderate)
     }
 
     @Test func birthMonthFromTheFirstVersionIsKept() {

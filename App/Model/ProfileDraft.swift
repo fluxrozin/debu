@@ -1,7 +1,7 @@
 import BodyMetrics
 import Foundation
 
-/// Unsaved date of birth and sex. Both must be chosen before they can be saved.
+/// Unsaved date of birth, sex and activity level. The first two must be chosen before they can be saved.
 struct ProfileDraft {
     /// The wheels always show a date, so a new profile also needs them to be moved.
     private(set) var hasDate: Bool
@@ -9,12 +9,31 @@ struct ProfileDraft {
         didSet { if date != oldValue { hasDate = true } }
     }
     var sex: Sex?
+    private var chosenActivity: ActivityLevel
 
-    init(profile: BMRProfile?) {
+    init(profile: BMRProfile?, activity: ActivityLevel) {
         let start = BirthDate(year: 1990, month: 1, day: 1)
         hasDate = profile != nil
         date = (profile?.birth ?? start)?.date() ?? .now
         sex = profile?.sex
+        chosenActivity = activity
+    }
+
+    /// From age 75 there is no "high" level, so the one below it is selected.
+    func activity(at now: Date = .now) -> ActivityLevel {
+        let levels = levels(at: now)
+        return levels.contains(chosenActivity) ? chosenActivity : levels.last ?? .moderate
+    }
+
+    mutating func choose(_ activity: ActivityLevel) {
+        chosenActivity = activity
+    }
+
+    /// Levels that exist for the age, lowest first.
+    func levels(at now: Date = .now) -> [ActivityLevel] {
+        let age = age(at: now) ?? 0
+        let known = ActivityLevel.allCases.filter { $0.factor(age: age) != nil }
+        return known.isEmpty ? ActivityLevel.allCases : known
     }
 
     static func range(at now: Date = .now) -> ClosedRange<Date> {

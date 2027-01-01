@@ -14,6 +14,17 @@ final class LayoutTests: XCTestCase {
     }
     func testEnglishLargestText() { captureDashboard("23-en-xxxl", "en", "en_US", imperial + largestText) }
 
+    func testMetabolism() {
+        captureDashboard("31-ja-metabolism", "ja", "ja_JP", ["-standard", "jasso"], section: "metabolism")
+    }
+    func testMetabolismLargestText() {
+        captureDashboard(
+            "32-ja-xxxl-metabolism", "ja", "ja_JP", ["-standard", "jasso"] + largestText, section: "metabolism")
+    }
+    func testEnglishMetabolismLargestText() {
+        captureDashboard("33-en-xxxl-metabolism", "en", "en_US", imperial + largestText, section: "metabolism")
+    }
+
     func testEnglishSettingsLargestText() {
         app.launch(language: "en", locale: "en_US", extra: largestText)
         app.buttons["Settings"].tap()
@@ -50,7 +61,7 @@ final class LayoutTests: XCTestCase {
     }
 
     func testProfile() {
-        app.launch(language: "ja", locale: "ja_JP")
+        app.launch(language: "ja", locale: "ja_JP", section: "metabolism")
         let card = app.buttons["bmr"]
         for _ in 1...5 where !(card.exists && card.isHittable) { app.swipeUp(velocity: .slow) }
         card.tap()
@@ -59,7 +70,7 @@ final class LayoutTests: XCTestCase {
     }
 
     func testEnglishProfileLargestText() {
-        app.launch(language: "en", locale: "en_US", extra: largestText)
+        app.launch(language: "en", locale: "en_US", section: "metabolism", extra: largestText)
         let card = app.buttons["bmr"]
         for _ in 1...15 where !(card.exists && card.isHittable) { app.swipeUp(velocity: .slow) }
         card.tap()
@@ -94,8 +105,10 @@ final class LayoutTests: XCTestCase {
         }
     }
 
-    private func captureDashboard(_ name: String, _ language: String, _ locale: String, _ extra: [String]) {
-        app.launch(language: language, locale: locale, extra: extra)
+    private func captureDashboard(
+        _ name: String, _ language: String, _ locale: String, _ extra: [String], section: String = "weight"
+    ) {
+        app.launch(language: language, locale: locale, section: section, extra: extra)
         let end = app.staticTexts["dashboard.end"]
         for page in 1...35 {
             capture("\(name)-\(String(format: "%02d", page))", app)

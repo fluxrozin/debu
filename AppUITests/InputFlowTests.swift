@@ -103,7 +103,10 @@ final class InputFlowTests: XCTestCase {
     func testBMR() {
         launchWithSample(["--erase-saved-data"])
         let card = app.buttons["bmr"]
-        for _ in 1...5 where !card.isHittable { app.swipeUp(velocity: .slow) }
+        drag(from: 0.7, to: 0.4)
+        app.segmentedControls.buttons["代謝"].tap()
+        XCTAssertTrue(card.waitForExistence(timeout: 10))
+        XCTAssertFalse(element("reference.standard").exists)
         XCTAssertTrue(card.label.contains("生年月日と性別を設定"), card.label)
         capture("19-bmr-not-set")
         card.tap()
@@ -116,20 +119,18 @@ final class InputFlowTests: XCTestCase {
             wheels.element(boundBy: index).adjust(toPickerWheelValue: value)
         }
         capture("19-profile")
+        // From below the date wheels, which would turn instead of scrolling the form.
+        drag(from: 0.9, to: 0.5)
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "高い")).firstMatch.tap()
+        capture("19-activity")
         save.tap()
         XCTAssertTrue(save.waitForNonExistence(timeout: 10))
         XCTAssertNotNil(
             card.label.range(of: "1,4[0-9]{2}.*kcal/日.*歳・男性.*国立健康・栄養研究所の式", options: .regularExpression), card.label)
-        capture("19-bmr")
         let energy = element("energy")
-        XCTAssertTrue(energy.label.contains("基礎代謝 × 1.75"), energy.label)
-        let high = app.segmentedControls.buttons["高い"]
-        for _ in 1...5 where !high.isHittable { app.swipeUp(velocity: .slow) }
-        high.tap()
         XCTAssertNotNil(energy.label.range(of: "2,[0-9]{2}0.*基礎代謝 × 2\\.00", options: .regularExpression), energy.label)
-        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7))
-            .press(forDuration: 0.1, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.4)))
-        capture("19-energy")
+        XCTAssertEqual(app.buttons["activity"].label, "活動レベル：高い")
+        capture("19-metabolism")
         app.swipeDown()
 
         app.buttons["設定"].tap()
@@ -145,8 +146,9 @@ final class InputFlowTests: XCTestCase {
         XCTAssertTrue(card.label.contains("Mifflin–St Jeor式"), card.label)
 
         card.tap()
+        XCTAssertTrue(save.waitForExistence(timeout: 10))
         let delete = app.buttons["生年月日と性別を削除"]
-        XCTAssertTrue(delete.waitForExistence(timeout: 10))
+        for _ in 1...4 where !(delete.exists && delete.isHittable) { drag(from: 0.9, to: 0.5) }
         delete.tap()
         XCTAssertTrue(delete.waitForNonExistence(timeout: 10))
         XCTAssertTrue(card.label.contains("生年月日と性別を設定"), card.label)
@@ -270,6 +272,11 @@ final class InputFlowTests: XCTestCase {
         ] + extra
         app.launch()
         waitForGauge(containing: ["22.5"])
+    }
+
+    private func drag(from start: CGFloat, to end: CGFloat) {
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: start))
+            .press(forDuration: 0.1, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: end)))
     }
 
     private func element(_ identifier: String) -> XCUIElement {

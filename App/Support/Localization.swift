@@ -50,6 +50,11 @@ extension Appearance {
     }
 }
 
+extension DashboardSection {
+    var localizationKey: String { "section.\(rawValue)" }
+    var name: LocalizedStringKey { LocalizedStringKey(localizationKey) }
+}
+
 extension HeightUnit {
     var symbol: String {
         switch self {

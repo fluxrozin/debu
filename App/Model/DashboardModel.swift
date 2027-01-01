@@ -72,8 +72,6 @@ final class DashboardModel {
 
         let selected: Row
         let others: [Row]
-        /// Levels that exist for the age, lowest first.
-        let levels: [ActivityLevel]
     }
 
     /// `nil` without a basal metabolic rate.
@@ -89,7 +87,7 @@ final class DashboardModel {
         // From age 75 there is no "high" level, so the one below it takes over.
         let selected = rows.first { $0.level == settings.activityLevel } ?? rows.last
         guard let selected else { return nil }
-        return Energy(selected: selected, others: rows.filter { $0 != selected }, levels: rows.map(\.level))
+        return Energy(selected: selected, others: rows.filter { $0 != selected })
     }
 
     /// Interprets text in the selected weight unit.

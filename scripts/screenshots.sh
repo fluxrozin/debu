@@ -11,7 +11,7 @@ capture() {
     shift 4
     xcrun simctl ui "$udid" appearance "$appearance"
     xcrun simctl launch --terminate-running-process "$udid" "$bundle_id" \
-        -AppleLanguages "($language)" -AppleLocale "$locale" -hasSeenNotice YES "$@"
+        -AppleLanguages "($language)" -AppleLocale "$locale" -hasSeenNotice YES -dashboardSection weight "$@"
     # A blank screen compresses to a far smaller file than any real one, so wait for content.
     for _ in 1 2 3 4 5 6; do
         sleep 4

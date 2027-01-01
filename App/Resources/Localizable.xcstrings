@@ -35,6 +35,23 @@
         }
       }
     },
+    "activity.current %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activity level: %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "活動レベル：%@"
+          }
+        }
+      }
+    },
     "activity.high" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2081,13 +2098,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Used only to estimate your basal metabolic rate. Stored only on this device."
+            "value" : "Used only to estimate your energy use. Stored only on this device."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "基礎代謝の計算だけに使い、この端末の中にだけ保存します。"
+            "value" : "代謝の計算だけに使い、この端末の中にだけ保存します。"
           }
         }
       }
@@ -2138,7 +2155,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "生年月日と性別"
+            "value" : "代謝の設定"
           }
         }
       }
@@ -2615,6 +2632,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "保存"
+          }
+        }
+      }
+    },
+    "section.metabolism" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metabolism"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "代謝"
+          }
+        }
+      }
+    },
+    "section.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "表示する内容"
+          }
+        }
+      }
+    },
+    "section.weight" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weight"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "体重の比較"
           }
         }
       }

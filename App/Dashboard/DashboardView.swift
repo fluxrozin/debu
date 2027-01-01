@@ -26,9 +26,14 @@ struct DashboardView: View {
                     GaugeView(reading: reading, standard: settings.standard)
                     SummaryCards(measurement: measurement, settings: settings)
                     RecordButton(measurement: measurement, history: history)
-                    BMRCard(model: model, edit: { showsProfile = true })
-                    ComparisonCard(model: model, editBestWeight: { showsBestWeight = true })
-                    ClassificationCard(standard: settings.standard, current: reading?.category)
+                    SectionPicker(settings: settings)
+                    switch settings.dashboardSection {
+                    case .weight:
+                        ComparisonCard(model: model, editBestWeight: { showsBestWeight = true })
+                        ClassificationCard(standard: settings.standard, current: reading?.category)
+                    case .metabolism:
+                        BMRCard(model: model, edit: { showsProfile = true })
+                    }
                     NavigationLink {
                         GuideView()
                     } label: {

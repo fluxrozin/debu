@@ -25,6 +25,18 @@ final class AccessibilityAuditTests: XCTestCase {
         try audit("english comparison")
     }
 
+    func testMetabolism() throws {
+        app.launch(language: "ja", locale: "ja_JP", section: "metabolism")
+        app.swipeUp()
+        try audit("metabolism")
+    }
+
+    func testMetabolismInEnglish() throws {
+        app.launch(language: "en", locale: "en_US", section: "metabolism")
+        app.swipeUp()
+        try audit("english metabolism")
+    }
+
     func testSettingsAndGuide() throws {
         app.launch(language: "ja", locale: "ja_JP")
         app.buttons["設定"].tap()
