@@ -27,6 +27,13 @@ public struct InputValidator: Sendable {
         state(text, range: BodyMeasurement.weightRangeKg, convert: UnitConverter.kilograms(fromPounds:))
     }
 
+    public func weight(_ text: String, in unit: WeightUnit) -> InputState {
+        switch unit {
+        case .kilograms: weightKilograms(text)
+        case .pounds: weightPounds(text)
+        }
+    }
+
     /// The result is the weight in kilograms that gives this BMI at the height.
     public func weight(bmi text: String, heightCm: Decimal) -> InputState {
         state(text, range: BodyMeasurement.weightRangeKg) { $0 * heightCm * heightCm / 10_000 }

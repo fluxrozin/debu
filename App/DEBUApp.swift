@@ -3,6 +3,7 @@ import SwiftUI
 @main
 struct DEBUApp: App {
     @State private var model: DashboardModel
+    @State private var history: HistoryStore
 
     init() {
         #if DEBUG
@@ -11,14 +12,19 @@ struct DEBUApp: App {
                 let domain = Bundle.main.bundleIdentifier
             {
                 UserDefaults.standard.removePersistentDomain(forName: domain)
+                try? HistoryStore.standardFile.delete()
             }
+            let usesSample = ProcessInfo.processInfo.arguments.contains("--sample-history")
+            _history = State(initialValue: usesSample ? .sample() : HistoryStore())
+        #else
+            _history = State(initialValue: HistoryStore())
         #endif
         _model = State(initialValue: DashboardModel(settings: SettingsStore()))
     }
 
     var body: some Scene {
         WindowGroup {
-            DashboardView(model: model)
+            RootView(model: model, history: history)
         }
     }
 }

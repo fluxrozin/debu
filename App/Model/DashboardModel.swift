@@ -48,10 +48,7 @@ final class DashboardModel {
 
     /// Interprets text in the selected weight unit.
     func parseWeight(_ text: String) -> InputState {
-        switch settings.weightUnit {
-        case .kilograms: validator.weightKilograms(text)
-        case .pounds: validator.weightPounds(text)
-        }
+        validator.weight(text, in: settings.weightUnit)
     }
 
     /// Interprets text as a BMI and returns the matching weight at the entered height.

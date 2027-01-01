@@ -29,7 +29,7 @@ Packages/BodyMetrics/   計算パッケージ（Foundationのみ）
 | 多言語化 | String Catalog |
 | 設定の保存 | UserDefaults |
 | CI | GitHub Actions（macOS、Xcode） |
-| 履歴・グラフ（M2） | SwiftData、Swift Charts |
+| 履歴・グラフ | JSONファイル、Swift Charts |
 | ヘルスケア連携（M2） | HealthKit |
 | 課金（M3候補） | StoreKit 2 |
 
@@ -47,6 +47,10 @@ Packages/BodyMetrics/   計算パッケージ（Foundationのみ）
 | `GaugeScale` | BMIからゲージ角度への変換、範囲外の判定 |
 | `DisplayFormatter` | 丸め、桁数、ロケール |
 | `SettingsStore` | 設定と前回入力の保存 |
+| `HistoryRecord`、`HistoryFile` | 1件の記録と、JSONファイルの読み書き |
+| `HistoryCSV`、`HistoryPeriod` | 書き出しの形式と、グラフの期間 |
+| `HistoryStore` | 履歴の一覧。保存に成功した変更だけを画面に反映 |
+| `RecordDraft` | 記録の編集中の値。触れていない欄は元の精度を保つ |
 | `DashboardModel` | 入力を受け取り、画面全体の結果を1つの値として公開 |
 
 `DashboardModel`は入力や設定が変わるたびに全結果をまとめて作り直す。ゲージや各カードは同じ結果を参照するため、表示がずれない。
@@ -129,6 +133,14 @@ JASSOではB0〜B2を1区分として一覧とゲージに表示する。
 
 保存先は`UserDefaults`。`Decimal`はロケールに依存しない文字列で保存する。リセットは身長・体重だけを消し、自分のベスト体重と設定は残す。
 
+### 履歴
+
+`Application Support/history.json`に全件を保存し、変更のたびにファイルを丸ごと安全に置き換える。1日1件なら10年でも数千件なので、SwiftDataは使わない。この方式なら`Decimal`を文字列で正確に残せて、計算パッケージと同じくLinuxでテストできる。
+
+ファイルを読み込めないときは空とみなさず、エラーを表示して書き込みを止める。元のデータを上書きしないためで、設定から全削除すれば再び使える。
+
+CSVはUTF-8（BOM付き）、古い順で、列は`date,height_cm,weight_kg,bmi,spec`。日時は端末のタイムゾーン、身長と体重は丸めずcmとkgで出す。
+
 言語はiOSのアプリ別言語設定を使い、設定画面から誘導する。独自の言語切替は実装しない。
 
 ## 6. プライバシー
@@ -136,11 +148,10 @@ JASSOではB0〜B2を1区分として一覧とゲージに表示する。
 - M1の身長・体重は端末内だけで処理し、外部送信、解析SDK、広告SDKは入れない。
 - ログに身長・体重を出力しない。
 - `UserDefaults`の使用理由をプライバシーマニフェストに記載する。
-- 端末のバックアップには設定と前回入力が含まれうる。プライバシーポリシーに明記する。
+- 端末のバックアップには設定、前回入力、履歴が含まれうる。プライバシーポリシーに明記する。
 
 ## 7. M2以降への備え
 
-- 履歴の読み書きは`HistoryRepository`、HealthKitの権限と入出力は`HealthKitService`にまとめる。
-- 履歴はSwiftDataに保存し、前回入力とは別に管理する。試算を自動で履歴に加えない。
+- HealthKitの権限と入出力は`HealthKitService`にまとめる。
 - HealthKit由来のデータをiCloudに保存しない前提とし、着手時にAppleの最新規定を確認する。
-- M1には履歴やHealthKitの空実装を置かない。
+- HealthKitの空実装を置かない。

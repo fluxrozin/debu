@@ -3,10 +3,13 @@ import SwiftUI
 
 struct SettingsView: View {
     let model: DashboardModel
+    let history: HistoryStore
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
     @State private var confirmsReset = false
+    @State private var confirmsDeleteHistory = false
+    @State private var showsFailure = false
 
     var body: some View {
         @Bindable var settings = model.settings
@@ -47,6 +50,10 @@ struct SettingsView: View {
                 Section {
                     Button("reset.title", role: .destructive) { confirmsReset = true }
                         .foregroundStyle(Theme.destructive)
+                    if !history.records.isEmpty || history.isUnreadable {
+                        Button("history.deleteAll", role: .destructive) { confirmsDeleteHistory = true }
+                            .foregroundStyle(Theme.destructive)
+                    }
                 } header: {
                     SectionHeader("settings.data")
                 }
@@ -68,6 +75,13 @@ struct SettingsView: View {
                 Button("reset.action", role: .destructive) { model.reset() }
                 Button("cancel", role: .cancel) {}
             }
+            .alert("history.deleteAll.confirm", isPresented: $confirmsDeleteHistory) {
+                Button("delete", role: .destructive) { showsFailure = !history.deleteAll() }
+                Button("cancel", role: .cancel) {}
+            } message: {
+                Text("history.deleteAll.detail")
+            }
+            .alert("history.saveFailed", isPresented: $showsFailure) {}
         }
     }
 }

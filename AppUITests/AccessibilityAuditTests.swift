@@ -34,6 +34,16 @@ final class AccessibilityAuditTests: XCTestCase {
         try audit("guide")
     }
 
+    func testHistory() throws {
+        app.launch(language: "en", locale: "en_US", extra: ["--sample-history"])
+        app.tabBars.buttons["History"].tap()
+        XCTAssertTrue(app.navigationBars["History"].waitForExistence(timeout: 10))
+        try audit("english history")
+        app.buttons["Add record"].tap()
+        XCTAssertTrue(app.navigationBars["Add record"].waitForExistence(timeout: 10))
+        try audit("english record")
+    }
+
     private func audit(_ screen: String) throws {
         do {
             try runAudit(screen)

@@ -3,6 +3,7 @@ import SwiftUI
 
 struct DashboardView: View {
     let model: DashboardModel
+    let history: HistoryStore
 
     @Environment(\.locale) private var locale
     @FocusState private var focus: InputCards.Field?
@@ -23,6 +24,7 @@ struct DashboardView: View {
                     InputCards(model: model, focus: $focus)
                     GaugeView(reading: reading, standard: settings.standard)
                     SummaryCards(measurement: measurement, settings: settings)
+                    RecordButton(measurement: measurement, history: history)
                     ComparisonCard(model: model, editBestWeight: { showsBestWeight = true })
                     ClassificationCard(standard: settings.standard, current: reading?.category)
                     NavigationLink {
@@ -71,14 +73,13 @@ struct DashboardView: View {
             Text("notice.message")
         }
         .sheet(isPresented: $showsSettings) {
-            SettingsView(model: model)
+            SettingsView(model: model, history: history)
                 .preferredColorScheme(settings.appearance.colorScheme)
         }
         .sheet(isPresented: $showsBestWeight) {
             BestWeightEditor(model: model)
                 .preferredColorScheme(settings.appearance.colorScheme)
         }
-        .preferredColorScheme(settings.appearance.colorScheme)
         .onAppear { showsNotice = !settings.hasSeenNotice }
     }
 }

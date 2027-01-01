@@ -100,6 +100,85 @@ final class InputFlowTests: XCTestCase {
         XCTAssertEqual(row.label, "自分のベスト体重を設定")
     }
 
+    func testHistory() {
+        launchWithSample(["--erase-saved-data"])
+        let button = app.buttons["record.save"]
+        for _ in 1...3 where !button.isHittable { app.swipeUp(velocity: .slow) }
+        capture("13-record")
+        button.tap()
+        app.tabBars.buttons["履歴"].tap()
+        let rows = app.buttons.matching(identifier: "history.row")
+        XCTAssertTrue(rows.firstMatch.waitForExistence(timeout: 10))
+        XCTAssertEqual(rows.count, 1)
+        XCTAssertNotNil(
+            rows.firstMatch.label.range(of: "普通体重.*65\\.0 kg.*BMI 22\\.5", options: .regularExpression),
+            rows.firstMatch.label)
+
+        rows.firstMatch.tap()
+        let field = app.textFields["record.weight"]
+        XCTAssertTrue(field.waitForExistence(timeout: 10))
+        // The text is right-aligned, so this puts the cursor after it.
+        field.coordinate(withNormalizedOffset: CGVector(dx: 0.98, dy: 0.5)).tap()
+        field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 4) + "64")
+        capture("14-record-edit")
+        app.buttons["保存"].tap()
+        XCTAssertTrue(field.waitForNonExistence(timeout: 10))
+        XCTAssertTrue(rows.firstMatch.label.contains("64.0 kg"), rows.firstMatch.label)
+
+        // Records survive a relaunch.
+        app.terminate()
+        launchWithSample()
+        app.tabBars.buttons["履歴"].tap()
+        XCTAssertTrue(rows.firstMatch.waitForExistence(timeout: 10))
+        XCTAssertTrue(rows.firstMatch.label.contains("64.0 kg"), rows.firstMatch.label)
+
+        app.buttons["記録を追加"].tap()
+        type("63.5", into: "record.weight")
+        app.buttons["保存"].tap()
+        XCTAssertTrue(field.waitForNonExistence(timeout: 10))
+        XCTAssertEqual(rows.count, 2)
+        capture("15-history")
+
+        rows.firstMatch.tap()
+        XCTAssertTrue(field.waitForExistence(timeout: 10))
+        app.swipeUp()
+        app.buttons["この記録を削除"].tap()
+        let delete = app.alerts.buttons["削除"]
+        XCTAssertTrue(delete.waitForExistence(timeout: 10))
+        delete.tap()
+        XCTAssertTrue(field.waitForNonExistence(timeout: 10))
+        XCTAssertEqual(rows.count, 1)
+    }
+
+    func testExportThenDeleteAllHistory() {
+        launchWithSample(["--sample-history"])
+        app.tabBars.buttons["履歴"].tap()
+        let export = app.buttons["履歴を書き出す（CSV）"]
+        XCTAssertTrue(export.waitForExistence(timeout: 10))
+        export.tap()
+        let sheet = app.descendants(matching: .any).matching(identifier: "ActivityListView").firstMatch
+        XCTAssertTrue(sheet.waitForExistence(timeout: 30))
+        capture("16-export")
+
+        app.terminate()
+        launchWithSample(["--sample-history"])
+        app.buttons["設定"].tap()
+        let deleteAll = app.buttons["履歴をすべて削除"]
+        XCTAssertTrue(app.navigationBars["設定"].waitForExistence(timeout: 10))
+        for _ in 1...3 where !(deleteAll.exists && deleteAll.isHittable) { app.swipeUp(velocity: .slow) }
+        deleteAll.tap()
+        let delete = app.alerts.buttons["削除"]
+        XCTAssertTrue(delete.waitForExistence(timeout: 10))
+        capture("17-delete-history")
+        delete.tap()
+        XCTAssertTrue(deleteAll.waitForNonExistence(timeout: 10))
+        app.navigationBars["設定"].buttons["完了"].tap()
+        XCTAssertTrue(app.navigationBars["設定"].waitForNonExistence(timeout: 10))
+        app.tabBars.buttons["履歴"].tap()
+        XCTAssertTrue(app.staticTexts["記録はまだありません"].waitForExistence(timeout: 10))
+        capture("18-history-empty")
+    }
+
     private func visitSettingsAndGuide() {
         app.buttons["設定"].tap()
         XCTAssertTrue(app.navigationBars["設定"].waitForExistence(timeout: 10))

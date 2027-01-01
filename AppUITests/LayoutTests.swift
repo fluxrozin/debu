@@ -32,6 +32,43 @@ final class LayoutTests: XCTestCase {
         }
     }
 
+    func testHistory() { captureHistory("26-ja-history", "ja", "ja_JP", "履歴", "記録を追加") }
+    func testEnglishHistoryDark() {
+        captureHistory("27-en-history", "en", "en_US", "History", "Add record", imperial + ["-appearance", "dark"])
+    }
+    func testEnglishHistoryLargestText() {
+        captureHistory("28-en-xxxl-history", "en", "en_US", "History", "Add record", imperial + largestText)
+    }
+
+    func testEnglishBestWeightLargestText() {
+        app.launch(language: "en", locale: "en_US", extra: largestText)
+        let row = app.buttons["reference.best"]
+        for _ in 1...20 where !(row.exists && row.isHittable) { app.swipeUp(velocity: .slow) }
+        row.tap()
+        XCTAssertTrue(app.textFields["bestWeight.weight"].waitForExistence(timeout: 10))
+        for page in 1...3 {
+            capture("29-en-xxxl-best-weight-\(page)", app)
+            app.swipeUp(velocity: .slow)
+        }
+    }
+
+    private func captureHistory(
+        _ name: String, _ language: String, _ locale: String, _ tab: String, _ add: String, _ extra: [String] = []
+    ) {
+        app.launch(language: language, locale: locale, extra: ["--sample-history"] + extra)
+        app.tabBars.buttons[tab].tap()
+        XCTAssertTrue(app.navigationBars[tab].waitForExistence(timeout: 10))
+        for page in 1...3 {
+            capture("\(name)-\(page)", app)
+            app.swipeUp(velocity: .slow)
+        }
+        app.buttons[add].tap()
+        XCTAssertTrue(app.navigationBars[add].waitForExistence(timeout: 10))
+        capture("\(name)-editor-1", app)
+        app.swipeUp(velocity: .slow)
+        capture("\(name)-editor-2", app)
+    }
+
     private func captureDashboard(_ name: String, _ language: String, _ locale: String, _ extra: [String]) {
         app.launch(language: language, locale: locale, extra: extra)
         let end = app.staticTexts["dashboard.end"]

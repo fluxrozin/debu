@@ -22,13 +22,15 @@ struct BestWeightEditor: View {
         NavigationStack {
             Form {
                 Section {
-                    row(
-                        .weight, "input.weight", unit: model.settings.weightUnit.symbol,
-                        text: Binding(get: { draft.weightText }, set: { draft.editWeight($0) })
+                    NumberRow(
+                        identifier: "bestWeight.weight", label: "input.weight", unit: model.settings.weightUnit.symbol,
+                        text: Binding(get: { draft.weightText }, set: { draft.editWeight($0) }),
+                        field: .weight, focus: $focus
                     )
-                    row(
-                        .bmi, "guide.bmi.title", unit: nil,
-                        text: Binding(get: { draft.bmiText }, set: { draft.editBMI($0) })
+                    NumberRow(
+                        identifier: "bestWeight.bmi", label: "guide.bmi.title", unit: nil,
+                        text: Binding(get: { draft.bmiText }, set: { draft.editBMI($0) }),
+                        field: .bmi, focus: $focus
                     )
                     .disabled(model.heightCm == nil)
                     if case .valid(let weight) = draft.state, let measurement = model.measurement(weightKg: weight) {
@@ -41,12 +43,7 @@ struct BestWeightEditor: View {
                     }
                 } footer: {
                     VStack(alignment: .leading, spacing: 6) {
-                        if draft.state == .invalid {
-                            Text("error.invalid").bold()
-                        }
-                        // Always visible, so the text does not jump while "2" becomes "21".
-                        Text(LocalizedStringKey("error.range.\(model.settings.weightUnit.rawValue)" as String))
-                            .bold(isOutOfRange)
+                        RangeHint(state: draft.state, range: model.settings.weightUnit.rawValue)
                         Text(model.heightCm == nil ? "bestWeight.needsHeight" : "bestWeight.linked")
                         Text("bestWeight.footnote")
                     }
@@ -78,33 +75,5 @@ struct BestWeightEditor: View {
             }
             .onAppear { focus = .weight }
         }
-    }
-
-    private var isOutOfRange: Bool {
-        if case .outOfRange = draft.state { true } else { false }
-    }
-
-    private func row(
-        _ field: Field, _ label: LocalizedStringKey, unit: String?, text: Binding<String>
-    ) -> some View {
-        HStack(alignment: .firstTextBaseline) {
-            Text(label)
-                .accessibilityHidden(true)
-            TextField(label, text: text, prompt: Text(verbatim: "—"))
-                .font(.system(.title2, design: .rounded, weight: .heavy))
-                .monospacedDigit()
-                .multilineTextAlignment(.trailing)
-                .keyboardType(.decimalPad)
-                .focused($focus, equals: field)
-                .accessibilityLabel(unit.map { Text("\(Text(label)), \(Text(verbatim: $0))") } ?? Text(label))
-                .accessibilityIdentifier("bestWeight.\(field)")
-            if let unit {
-                Text(verbatim: unit)
-                    .foregroundStyle(Theme.secondary)
-                    .accessibilityHidden(true)
-            }
-        }
-        .contentShape(.rect)
-        .onTapGesture { focus = field }
     }
 }
