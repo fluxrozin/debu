@@ -40,20 +40,39 @@ import Testing
 
     @Test func age() throws {
         let tokyo = try #require(TimeZone(identifier: "Asia/Tokyo"))
-        let birth = try #require(BirthMonth(year: 1990, month: 2))
+        let birth = try #require(BirthDate(year: 1990, month: 2, day: 1))
         // 2027-01-31 14:59:59 UTC is 23:59:59 in Tokyo; one second later it is February there.
         let lastSecond = Date(timeIntervalSince1970: 1_801_407_599)
         #expect(birth.age(at: lastSecond, timeZone: tokyo) == 36)
         #expect(birth.age(at: lastSecond.addingTimeInterval(1), timeZone: tokyo) == 37)
-        #expect(BirthMonth(year: 2027, month: 2)?.age(at: lastSecond, timeZone: tokyo) == nil)
-        #expect(BirthMonth(year: 2027, month: 1)?.age(at: lastSecond, timeZone: tokyo) == 0)
+        #expect(BirthDate(year: 2027, month: 1, day: 31)?.age(at: lastSecond, timeZone: tokyo) == 0)
+        #expect(BirthDate(year: 2027, month: 2, day: 1)?.age(at: lastSecond, timeZone: tokyo) == nil)
+    }
+
+    @Test func leapDay() throws {
+        let birth = try #require(BirthDate(year: 2000, month: 2, day: 29))
+        let february28 = try #require(BirthDate(year: 2027, month: 2, day: 28)?.date(timeZone: .gmt))
+        #expect(birth.age(at: february28, timeZone: .gmt) == 26)
+        #expect(birth.age(at: february28.addingTimeInterval(86_400), timeZone: .gmt) == 27)
+    }
+
+    @Test(arguments: ["Asia/Tokyo", "America/Los_Angeles", "Pacific/Kiritimati", "America/Sao_Paulo"])
+    func datesKeepTheirDay(zone: String) throws {
+        let timeZone = try #require(TimeZone(identifier: zone))
+        for (year, month, day) in [(1948, 5, 2), (1990, 1, 1), (2000, 2, 29), (1985, 11, 2)] {
+            let birth = try #require(BirthDate(year: year, month: month, day: day))
+            let date = try #require(birth.date(timeZone: timeZone))
+            #expect(BirthDate(date, timeZone: timeZone) == birth)
+        }
     }
 
     @Test func storedForm() {
-        #expect(BirthMonth(rawValue: "1990-05") == BirthMonth(year: 1990, month: 5))
-        #expect(BirthMonth(year: 1990, month: 5)?.rawValue == "1990-05")
-        for text in ["", "1990", "1990-13", "1990-0", "1990-05-01", "x-05", "-5"] {
-            #expect(BirthMonth(rawValue: text) == nil, "\(text)")
+        let birth = BirthDate(year: 1990, month: 5, day: 7)
+        #expect(birth?.rawValue == "1990-05-07")
+        #expect(BirthDate(rawValue: "1990-05-07") == birth)
+        #expect(BirthDate(rawValue: "1990-05") == BirthDate(year: 1990, month: 5, day: 1))
+        for text in ["", "1990", "1990-13-01", "1990-02-30", "1990-05-", "1990-05-01-1", "x-05-01"] {
+            #expect(BirthDate(rawValue: text) == nil, "\(text)")
         }
     }
 }

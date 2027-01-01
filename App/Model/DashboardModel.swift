@@ -54,7 +54,7 @@ final class DashboardModel {
     }
 
     func bmr(at now: Date = .now) -> BMR {
-        // No age means the clock was set to before the birth month.
+        // No age means the clock was set to before the date of birth.
         guard let profile = settings.bmrProfile, let age = profile.birth.age(at: now) else { return .noProfile }
         guard settings.bmrEquation.ages.contains(age) else { return .outOfRange(age: age) }
         guard let measurement,

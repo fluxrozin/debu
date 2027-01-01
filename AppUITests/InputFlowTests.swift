@@ -104,15 +104,17 @@ final class InputFlowTests: XCTestCase {
         launchWithSample(["--erase-saved-data"])
         let card = app.buttons["bmr"]
         for _ in 1...5 where !card.isHittable { app.swipeUp(velocity: .slow) }
-        XCTAssertTrue(card.label.contains("生年月と性別を設定"), card.label)
+        XCTAssertTrue(card.label.contains("生年月日と性別を設定"), card.label)
         capture("19-bmr-not-set")
         card.tap()
         let save = app.buttons["保存"]
         XCTAssertTrue(save.waitForExistence(timeout: 10))
-        type("1990", into: "profile.year")
-        XCTAssertFalse(save.isEnabled)
-        choose("5月", from: "生まれた月")
         choose("男性", from: "性別")
+        XCTAssertFalse(save.isEnabled, "The starting date must not be saved by accident")
+        let wheels = app.datePickers.pickerWheels
+        for (index, value) in ["1985年", "5月", "20日"].enumerated() {
+            wheels.element(boundBy: index).adjust(toPickerWheelValue: value)
+        }
         capture("19-profile")
         save.tap()
         XCTAssertTrue(save.waitForNonExistence(timeout: 10))
@@ -133,11 +135,11 @@ final class InputFlowTests: XCTestCase {
         XCTAssertTrue(card.label.contains("Mifflin–St Jeor式"), card.label)
 
         card.tap()
-        let delete = app.buttons["生年月と性別を削除"]
+        let delete = app.buttons["生年月日と性別を削除"]
         XCTAssertTrue(delete.waitForExistence(timeout: 10))
         delete.tap()
         XCTAssertTrue(delete.waitForNonExistence(timeout: 10))
-        XCTAssertTrue(card.label.contains("生年月と性別を設定"), card.label)
+        XCTAssertTrue(card.label.contains("生年月日と性別を設定"), card.label)
     }
 
     /// Picks from a menu in a form, whose button is labeled with the title and the current value.

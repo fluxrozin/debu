@@ -211,7 +211,7 @@ import Testing
         let now = Date(timeIntervalSince1970: 1_798_761_600)  // 2027-01-01
         let model = makeModel(japan)
         #expect(model.bmr(at: now) == .noProfile)
-        model.settings.bmrProfile = BMRProfile(birth: try #require(BirthMonth(year: 1996, month: 5)), sex: .male)
+        model.settings.bmrProfile = BMRProfile(birth: try #require(BirthDate(year: 1996, month: 5, day: 20)), sex: .male)
         #expect(model.bmr(at: now) == .noMeasurement(age: 30))
         model.editCentimeters("170")
         model.editWeight("65")
@@ -225,7 +225,7 @@ import Testing
         #expect(relaunched.settings.bmrProfile == model.settings.bmrProfile)
         #expect(relaunched.settings.bmrEquation == .mifflin)
 
-        relaunched.settings.bmrProfile?.birth = try #require(BirthMonth(year: 2010, month: 5))
+        relaunched.settings.bmrProfile?.birth = try #require(BirthDate(year: 2010, month: 5, day: 20))
         #expect(relaunched.bmr(at: now) == .outOfRange(age: 16))
         relaunched.settings.bmrProfile = nil
         #expect(makeModel(japan).settings.bmrProfile == nil)
@@ -236,20 +236,30 @@ import Testing
         #expect(SettingsStore(defaults: defaults, locale: japan).bmrEquation == .mifflin)
     }
 
-    @Test func profileDraft() {
+    @Test func profileDraft() throws {
         let now = Date(timeIntervalSince1970: 1_798_761_600)
         var draft = ProfileDraft(profile: nil)
-        draft.month = 5
         draft.sex = .female
-        #expect(draft.profile(at: now) == nil && !draft.isYearInvalid(at: now))
-        for year in ["199", "1800", "2028", "abcd", "19900"] {
-            draft.yearText = year
-            #expect(draft.profile(at: now) == nil, "\(year)")
-            #expect(draft.isYearInvalid(at: now) == (year != "199"), "\(year)")
-        }
-        draft.yearText = "１９９０"
-        #expect(draft.age(at: now) == 36)
-        #expect(draft.profile(at: now) == BMRProfile(birth: BirthMonth(year: 1990, month: 5)!, sex: .female))
+        // The starting date is not an answer.
+        #expect(draft.age(at: now) == nil && draft.profile(at: now) == nil)
+        draft.date = draft.date
+        #expect(draft.profile(at: now) == nil)
+        let birth = try #require(BirthDate(year: 1985, month: 5, day: 20))
+        draft.date = try #require(birth.date())
+        #expect(draft.age(at: now) == 41)
+        let profile = BMRProfile(birth: birth, sex: .female)
+        #expect(draft.profile(at: now) == profile)
+        #expect(ProfileDraft(profile: profile).profile(at: now) == profile)
+        #expect(ProfileDraft.range(at: now).contains(draft.date))
+    }
+
+    @Test func birthMonthFromTheFirstVersionIsKept() {
+        defaults.set("1990-05", forKey: SettingsStore.Key.birthMonth)
+        defaults.set("male", forKey: SettingsStore.Key.sex)
+        let settings = SettingsStore(defaults: defaults, locale: japan)
+        #expect(settings.bmrProfile?.birth == BirthDate(year: 1990, month: 5, day: 1))
+        settings.bmrProfile = nil
+        #expect(SettingsStore(defaults: defaults, locale: japan).bmrProfile == nil)
     }
 
     @Test func bestWeightByBMINeedsHeight() {

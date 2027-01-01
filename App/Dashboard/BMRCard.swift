@@ -1,7 +1,7 @@
 import BodyMetrics
 import SwiftUI
 
-/// Opens the birth month and sex when tapped.
+/// Opens the date of birth and sex when tapped.
 struct BMRCard: View {
     let model: DashboardModel
     let edit: () -> Void

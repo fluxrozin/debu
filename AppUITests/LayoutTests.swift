@@ -49,12 +49,21 @@ final class LayoutTests: XCTestCase {
         captureEditor("29-en-xxxl-best-weight")
     }
 
+    func testProfile() {
+        app.launch(language: "ja", locale: "ja_JP")
+        let card = app.buttons["bmr"]
+        for _ in 1...5 where !(card.exists && card.isHittable) { app.swipeUp(velocity: .slow) }
+        card.tap()
+        XCTAssertTrue(app.datePickers.firstMatch.waitForExistence(timeout: 10))
+        capture("30-ja-profile", app)
+    }
+
     func testEnglishProfileLargestText() {
         app.launch(language: "en", locale: "en_US", extra: largestText)
         let card = app.buttons["bmr"]
         for _ in 1...15 where !(card.exists && card.isHittable) { app.swipeUp(velocity: .slow) }
         card.tap()
-        XCTAssertTrue(app.textFields["profile.year"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.datePickers.firstMatch.waitForExistence(timeout: 10))
         captureEditor("30-en-xxxl-profile")
     }
 

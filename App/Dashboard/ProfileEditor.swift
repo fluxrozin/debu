@@ -1,16 +1,11 @@
 import BodyMetrics
 import SwiftUI
 
-/// Birth month and sex, used only to estimate the basal metabolic rate.
+/// Date of birth and sex, used only to estimate the basal metabolic rate.
 struct ProfileEditor: View {
-    private enum Field: Hashable {
-        case year
-    }
-
     let settings: SettingsStore
 
     @Environment(\.dismiss) private var dismiss
-    @FocusState private var focus: Field?
     @State private var draft: ProfileDraft
 
     init(settings: SettingsStore) {
@@ -22,15 +17,12 @@ struct ProfileEditor: View {
         NavigationStack {
             Form {
                 Section {
-                    NumberRow(
-                        identifier: "profile.year", label: "profile.year", unit: nil, text: $draft.yearText,
-                        field: .year, focus: $focus, keyboard: .numberPad
+                    DatePicker(
+                        "profile.birthDate", selection: $draft.date, in: ProfileDraft.range(), displayedComponents: .date
                     )
-                    Picker("profile.month", selection: $draft.month) {
-                        Text("profile.unselected").tag(Int?.none)
-                        ForEach(1...12, id: \.self) { Text(verbatim: Self.monthName($0)).tag(Optional($0)) }
-                    }
-                    .tint(Theme.secondary)
+                    .datePickerStyle(.wheel)
+                    .labelsHidden()
+                    .frame(maxWidth: .infinity)
                     Picker("profile.sex", selection: $draft.sex) {
                         Text("profile.unselected").tag(Sex?.none)
                         ForEach(Sex.allCases, id: \.self) { Text($0.name).tag(Optional($0)) }
@@ -42,10 +34,13 @@ struct ProfileEditor: View {
                                 .foregroundStyle(Theme.secondary)
                         }
                     }
+                } header: {
+                    SectionHeader("profile.birthDate")
                 } footer: {
                     VStack(alignment: .leading, spacing: 6) {
-                        Text("profile.year.hint")
-                            .bold(draft.isYearInvalid())
+                        if !draft.hasDate {
+                            Text("profile.birthDate.hint")
+                        }
                         Text("profile.sex.hint")
                         Text("profile.footnote")
                     }
@@ -75,17 +70,6 @@ struct ProfileEditor: View {
                     .disabled(draft.profile() == nil)
                 }
             }
-            .onAppear {
-                if settings.bmrProfile == nil { focus = .year }
-            }
         }
-    }
-
-    private static func monthName(_ month: Int) -> String {
-        var calendar = Calendar(identifier: .gregorian)
-        // Without a locale the names are "M01" to "M12".
-        calendar.locale = .current
-        let symbols = calendar.standaloneMonthSymbols
-        return symbols.indices.contains(month - 1) ? symbols[month - 1] : String(month)
     }
 }

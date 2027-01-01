@@ -347,13 +347,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Set your birth month and sex"
+            "value" : "Set your date of birth and sex"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "生年月と性別を設定"
+            "value" : "生年月日と性別を設定"
           }
         }
       }
@@ -1741,13 +1741,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The last values you entered, your birth month and sex if you set them, your recorded history and your settings are stored on this device. Reset input clears your height and weight. You can delete your best weight, and your birth month and sex, on their edit screens, and your history on the History tab or in Settings."
+            "value" : "The last values you entered, your date of birth and sex if you set them, your recorded history and your settings are stored on this device. Reset input clears your height and weight. You can delete your best weight, and your date of birth and sex, on their edit screens, and your history on the History tab or in Settings."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "最後に入力した値、設定した生年月と性別、記録した履歴、設定を端末に保存します。身長と体重は「入力値をリセット」で、自分のベスト体重と、生年月・性別は、それぞれの編集画面で、履歴は「履歴」タブか設定で消去できます。"
+            "value" : "最後に入力した値、設定した生年月日と性別、記録した履歴、設定を端末に保存します。身長と体重は「入力値をリセット」で、自分のベスト体重と、生年月日・性別は、それぞれの編集画面で、履歴は「履歴」タブか設定で消去できます。"
           }
         }
       }
@@ -1786,19 +1786,53 @@
         }
       }
     },
+    "profile.birthDate" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Date of birth"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生年月日"
+          }
+        }
+      }
+    },
+    "profile.birthDate.hint" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn the wheels to your date of birth."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ダイヤルを回して、生年月日に合わせてください。"
+          }
+        }
+      }
+    },
     "profile.delete" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Delete birth month and sex"
+            "value" : "Delete date of birth and sex"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "生年月と性別を削除"
+            "value" : "生年月日と性別を削除"
           }
         }
       }
@@ -1816,23 +1850,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "基礎代謝の計算だけに使い、この端末の中にだけ保存します。"
-          }
-        }
-      }
-    },
-    "profile.month" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Birth month"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "生まれた月"
           }
         }
       }
@@ -1883,7 +1900,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "生年月と性別"
+            "value" : "生年月日と性別"
           }
         }
       }
@@ -1901,40 +1918,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "未選択"
-          }
-        }
-      }
-    },
-    "profile.year" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Birth year"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "生まれた年（西暦）"
-          }
-        }
-      }
-    },
-    "profile.year.hint" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enter the year with 4 digits, such as 1990."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "年は、1990のように西暦4桁で入力してください。"
           }
         }
       }
