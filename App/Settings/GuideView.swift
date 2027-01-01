@@ -27,12 +27,21 @@ struct GuideView: View {
                 SectionHeader("guide.spec.title")
             }
             Section {
+                Text("guide.bmr.body")
+                Text("guide.bmr.equations")
+                Text("guide.bmr.limits")
+            } header: {
+                SectionHeader("bmr.title")
+            }
+            Section {
                 source("guide.sources.jasso", "https://www.jasso.or.jp/data/magazine/pdf/chart_A.pdf")
                 source("guide.sources.who", "https://www.who.int/data/nutrition/nlis/info/malnutrition-in-women")
                 source(
                     "guide.sources.whoTable",
                     "https://iris.who.int/server/api/core/bitstreams/6c8852f7-9e0c-4252-bb0c-c9724411f878/content"
                 )
+                source("guide.sources.ganpule", "https://www.jstage.jst.go.jp/article/jnsv/57/3/57_3_224/_article")
+                source("guide.sources.mifflin", "https://pubmed.ncbi.nlm.nih.gov/2305711/")
             } header: {
                 SectionHeader("guide.sources.title")
             }

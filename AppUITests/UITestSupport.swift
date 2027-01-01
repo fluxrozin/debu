@@ -6,6 +6,7 @@ extension XCUIApplication {
         launchArguments = [
             "-AppleLanguages", "(\(language))", "-AppleLocale", locale, "-hasSeenNotice", "YES",
             "-heightCm", "170", "-weightKg", "65", "-bestWeightKg", "60",
+            "-birthMonth", "1990-05", "-sex", "female",
         ] + extra
         launch()
         XCTAssertTrue(

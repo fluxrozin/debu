@@ -207,6 +207,51 @@ import Testing
         #expect(model.settings.bestWeightKg == Decimal(6069) / 100)
     }
 
+    @Test func bmrStates() throws {
+        let now = Date(timeIntervalSince1970: 1_798_761_600)  // 2027-01-01
+        let model = makeModel(japan)
+        #expect(model.bmr(at: now) == .noProfile)
+        model.settings.bmrProfile = BMRProfile(birth: try #require(BirthMonth(year: 1996, month: 5)), sex: .male)
+        #expect(model.bmr(at: now) == .noMeasurement(age: 30))
+        model.editCentimeters("170")
+        model.editWeight("65")
+        #expect(model.bmr(at: now) == .value(kilocalories: 1497, age: 30))
+        model.settings.bmrEquation = .mifflin
+        #expect(model.bmr(at: now) == .value(kilocalories: 1568, age: 30))
+
+        // Kept after a relaunch and a reset.
+        model.reset()
+        let relaunched = makeModel(japan)
+        #expect(relaunched.settings.bmrProfile == model.settings.bmrProfile)
+        #expect(relaunched.settings.bmrEquation == .mifflin)
+
+        relaunched.settings.bmrProfile?.birth = try #require(BirthMonth(year: 2010, month: 5))
+        #expect(relaunched.bmr(at: now) == .outOfRange(age: 16))
+        relaunched.settings.bmrProfile = nil
+        #expect(makeModel(japan).settings.bmrProfile == nil)
+    }
+
+    @Test func bmrEquationFollowsTheFirstLanguage() {
+        #expect(SettingsStore(defaults: defaults, locale: us).bmrEquation == .mifflin)
+        #expect(SettingsStore(defaults: defaults, locale: japan).bmrEquation == .mifflin)
+    }
+
+    @Test func profileDraft() {
+        let now = Date(timeIntervalSince1970: 1_798_761_600)
+        var draft = ProfileDraft(profile: nil)
+        draft.month = 5
+        draft.sex = .female
+        #expect(draft.profile(at: now) == nil && !draft.isYearInvalid(at: now))
+        for year in ["199", "1800", "2028", "abcd", "19900"] {
+            draft.yearText = year
+            #expect(draft.profile(at: now) == nil, "\(year)")
+            #expect(draft.isYearInvalid(at: now) == (year != "199"), "\(year)")
+        }
+        draft.yearText = "１９９０"
+        #expect(draft.age(at: now) == 36)
+        #expect(draft.profile(at: now) == BMRProfile(birth: BirthMonth(year: 1990, month: 5)!, sex: .female))
+    }
+
     @Test func bestWeightByBMINeedsHeight() {
         let model = makeModel(japan)
         var draft = BestWeightDraft(model: model)

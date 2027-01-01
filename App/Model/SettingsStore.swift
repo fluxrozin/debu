@@ -19,6 +19,9 @@ final class SettingsStore {
         static let heightCm = "heightCm"
         static let weightKg = "weightKg"
         static let bestWeightKg = "bestWeightKg"
+        static let birthMonth = "birthMonth"
+        static let sex = "sex"
+        static let bmrEquation = "bmrEquation"
     }
 
     var standard: ClassificationStandard {
@@ -45,6 +48,17 @@ final class SettingsStore {
         didSet { setDecimal(bestWeightKg, Key.bestWeightKg) }
     }
 
+    /// Used only for the basal metabolic rate. Resetting the input keeps it.
+    var bmrProfile: BMRProfile? {
+        didSet {
+            defaults.set(bmrProfile?.birth.rawValue, forKey: Key.birthMonth)
+            defaults.set(bmrProfile?.sex.rawValue, forKey: Key.sex)
+        }
+    }
+    var bmrEquation: BMREquation {
+        didSet { defaults.set(bmrEquation.rawValue, forKey: Key.bmrEquation) }
+    }
+
     @ObservationIgnored private let defaults: UserDefaults
 
     init(defaults: UserDefaults = .standard, locale: Locale = .current) {
@@ -55,6 +69,12 @@ final class SettingsStore {
         let storedStandard: ClassificationStandard? = stored(Key.standard)
         let standard = storedStandard
             ?? .initial(forLanguageCode: locale.language.languageCode?.identifier)
+
+        let storedEquation: BMREquation? = stored(Key.bmrEquation)
+        let equation = storedEquation
+            ?? .initial(forLanguageCode: locale.language.languageCode?.identifier)
+        let birth: BirthMonth? = stored(Key.birthMonth)
+        let sex: Sex? = stored(Key.sex)
 
         self.defaults = defaults
         self.standard = standard
@@ -67,10 +87,12 @@ final class SettingsStore {
         bestWeightKg = Self.decimal(defaults.string(forKey: Key.bestWeightKg))
             .flatMap { BodyMeasurement.weightRangeKg.contains($0) ? $0 : nil }
 
-        if storedStandard == nil {
-            // Fix the first-launch choice, so a later language change does not alter it.
-            defaults.set(standard.rawValue, forKey: Key.standard)
-        }
+        bmrEquation = equation
+        bmrProfile = birth.flatMap { birth in sex.map { BMRProfile(birth: birth, sex: $0) } }
+
+        // Fix the first-launch choices, so a later language change does not alter them.
+        if storedStandard == nil { defaults.set(standard.rawValue, forKey: Key.standard) }
+        if storedEquation == nil { defaults.set(equation.rawValue, forKey: Key.bmrEquation) }
     }
 
     var savedHeightCm: Decimal? {

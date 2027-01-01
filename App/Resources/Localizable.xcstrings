@@ -256,6 +256,142 @@
         }
       }
     },
+    "bmr.basis %lld %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Age %lld, %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld歳・%@"
+          }
+        }
+      }
+    },
+    "bmr.equation.ganpule" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NIHN Japan (Ganpule)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "国立健康・栄養研究所の式"
+          }
+        }
+      }
+    },
+    "bmr.equation.mifflin" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mifflin–St Jeor"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mifflin–St Jeor式"
+          }
+        }
+      }
+    },
+    "bmr.equation.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metabolic rate equation"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "基礎代謝の式"
+          }
+        }
+      }
+    },
+    "bmr.outOfRange %lld %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This equation covers ages %lld to %lld."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この式の対象は%lld〜%lld歳です。"
+          }
+        }
+      }
+    },
+    "bmr.setUp" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set your birth month and sex"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生年月と性別を設定"
+          }
+        }
+      }
+    },
+    "bmr.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Basal metabolic rate (estimate)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "基礎代謝（推定）"
+          }
+        }
+      }
+    },
+    "bmr.unit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "kcal/day"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "kcal/日"
+          }
+        }
+      }
+    },
     "cancel" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -766,6 +902,57 @@
         }
       }
     },
+    "guide.bmr.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Basal metabolic rate is the energy your body uses at complete rest. The app estimates it from your height, weight, age and sex."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "基礎代謝は、安静にしているときに体が使うエネルギーです。身長、体重、年齢、性別から推定します。"
+          }
+        }
+      }
+    },
+    "guide.bmr.equations" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The National Institute of Health and Nutrition equation (Ganpule) was made from Japanese adults and is shown for ages 20 to 79. Mifflin–St Jeor was made from adults in the US, estimates resting energy use, and is shown for ages 20 to 78. You can switch between them in Settings."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "国立健康・栄養研究所の式（Ganpuleらの式）は日本人の成人のデータから作られ、20〜79歳で表示します。Mifflin–St Jeor式は米国の成人のデータから作られた安静時のエネルギー消費量の式で、20〜78歳で表示します。設定で切り替えられます。"
+          }
+        }
+      }
+    },
+    "guide.bmr.limits" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The estimate can differ from a measured value by 100 kcal or more a day. It does not apply during pregnancy or illness, and it is not a target for how much to eat."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推定値は、実測値と1日100kcal以上ずれることがあります。妊娠中や病気のときには当てはまりません。食事量の目標でもありません。"
+          }
+        }
+      }
+    },
     "guide.references.best" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -834,6 +1021,23 @@
         }
       }
     },
+    "guide.sources.ganpule" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accuracy of equations in Japanese adults (Miyake 2011)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "日本人での推定式の検証（Miyakeら 2011、英語）"
+          }
+        }
+      }
+    },
     "guide.sources.jasso" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -847,6 +1051,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "日本肥満学会 肥満度分類"
+          }
+        }
+      }
+    },
+    "guide.sources.mifflin" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mifflin–St Jeor equation (1990)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mifflin–St Jeor式の論文要旨（1990、英語）"
           }
         }
       }
@@ -1503,13 +1724,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your height and weight are processed only on this device. The app does not send them anywhere."
+            "value" : "Everything you enter is processed only on this device. The app does not send them anywhere."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "身長と体重はこの端末の中だけで処理し、外部に送信しません。"
+            "value" : "入力した内容はこの端末の中だけで処理し、外部に送信しません。"
           }
         }
       }
@@ -1520,13 +1741,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The last values you entered, your recorded history and your settings are stored on this device. Reset input clears your height and weight. You can delete your best weight on its edit screen, and your history on the History tab or in Settings."
+            "value" : "The last values you entered, your birth month and sex if you set them, your recorded history and your settings are stored on this device. Reset input clears your height and weight. You can delete your best weight, and your birth month and sex, on their edit screens, and your history on the History tab or in Settings."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "最後に入力した値、記録した履歴、設定を端末に保存します。身長と体重は「入力値をリセット」で、自分のベスト体重は編集画面で、履歴は「履歴」タブか設定で消去できます。"
+            "value" : "最後に入力した値、設定した生年月と性別、記録した履歴、設定を端末に保存します。身長と体重は「入力値をリセット」で、自分のベスト体重と、生年月・性別は、それぞれの編集画面で、履歴は「履歴」タブか設定で消去できます。"
           }
         }
       }
@@ -1544,6 +1765,176 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "プライバシー"
+          }
+        }
+      }
+    },
+    "profile.age" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Age"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "年齢"
+          }
+        }
+      }
+    },
+    "profile.delete" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete birth month and sex"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生年月と性別を削除"
+          }
+        }
+      }
+    },
+    "profile.footnote" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Used only to estimate your basal metabolic rate. Stored only on this device."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "基礎代謝の計算だけに使い、この端末の中にだけ保存します。"
+          }
+        }
+      }
+    },
+    "profile.month" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Birth month"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生まれた月"
+          }
+        }
+      }
+    },
+    "profile.sex" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sex"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "性別"
+          }
+        }
+      }
+    },
+    "profile.sex.hint" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The equations were made with data for two groups, men and women. Choose the one to calculate with."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "計算式は、男女別のデータから作られています。計算に使うほうを選んでください。"
+          }
+        }
+      }
+    },
+    "profile.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Birth month and sex"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生年月と性別"
+          }
+        }
+      }
+    },
+    "profile.unselected" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not set"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未選択"
+          }
+        }
+      }
+    },
+    "profile.year" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Birth year"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生まれた年（西暦）"
+          }
+        }
+      }
+    },
+    "profile.year.hint" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter the year with 4 digits, such as 1990."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "年は、1990のように西暦4桁で入力してください。"
           }
         }
       }
@@ -2122,6 +2513,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "設定"
+          }
+        }
+      }
+    },
+    "sex.female" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Female"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "女性"
+          }
+        }
+      }
+    },
+    "sex.male" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Male"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "男性"
           }
         }
       }

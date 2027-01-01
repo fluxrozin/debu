@@ -13,6 +13,16 @@ extension ClassificationStandard {
     var shortName: LocalizedStringKey { LocalizedStringKey(shortLocalizationKey) }
 }
 
+extension Sex {
+    var localizationKey: String { "sex.\(rawValue)" }
+    var name: LocalizedStringKey { LocalizedStringKey(localizationKey) }
+}
+
+extension BMREquation {
+    var localizationKey: String { "bmr.equation.\(rawValue)" }
+    var name: LocalizedStringKey { LocalizedStringKey(localizationKey) }
+}
+
 extension WeightReference {
     var localizationKey: String { "reference.\(id.rawValue)" }
     var noteLocalizationKey: String { "reference.\(id.rawValue).note" }

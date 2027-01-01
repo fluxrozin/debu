@@ -73,7 +73,7 @@ final class InputFlowTests: XCTestCase {
     func testBestWeight() {
         launchWithSample(["--erase-saved-data"])
         let row = app.buttons["reference.best"]
-        for _ in 1...3 where !row.isHittable { app.swipeUp(velocity: .slow) }
+        for _ in 1...6 where !row.isHittable { app.swipeUp(velocity: .slow) }
         XCTAssertEqual(row.label, "自分のベスト体重を設定")
         row.tap()
         let save = app.buttons["保存"]
@@ -98,6 +98,50 @@ final class InputFlowTests: XCTestCase {
         delete.tap()
         XCTAssertTrue(delete.waitForNonExistence(timeout: 10))
         XCTAssertEqual(row.label, "自分のベスト体重を設定")
+    }
+
+    func testBMR() {
+        launchWithSample(["--erase-saved-data"])
+        let card = app.buttons["bmr"]
+        for _ in 1...5 where !card.isHittable { app.swipeUp(velocity: .slow) }
+        XCTAssertTrue(card.label.contains("生年月と性別を設定"), card.label)
+        capture("19-bmr-not-set")
+        card.tap()
+        let save = app.buttons["保存"]
+        XCTAssertTrue(save.waitForExistence(timeout: 10))
+        type("1990", into: "profile.year")
+        XCTAssertFalse(save.isEnabled)
+        choose("5月", from: "生まれた月")
+        choose("男性", from: "性別")
+        capture("19-profile")
+        save.tap()
+        XCTAssertTrue(save.waitForNonExistence(timeout: 10))
+        XCTAssertNotNil(
+            card.label.range(of: "1,4[0-9]{2}.*kcal/日.*歳・男性.*国立健康・栄養研究所の式", options: .regularExpression), card.label)
+        capture("19-bmr")
+
+        app.buttons["設定"].tap()
+        XCTAssertTrue(app.navigationBars["設定"].waitForExistence(timeout: 10))
+        choose("Mifflin–St Jeor式", from: "基礎代謝の式")
+        app.navigationBars["設定"].buttons["完了"].tap()
+        XCTAssertTrue(app.navigationBars["設定"].waitForNonExistence(timeout: 10))
+        XCTAssertTrue(card.label.contains("Mifflin–St Jeor式"), card.label)
+
+        card.tap()
+        let delete = app.buttons["生年月と性別を削除"]
+        XCTAssertTrue(delete.waitForExistence(timeout: 10))
+        delete.tap()
+        XCTAssertTrue(delete.waitForNonExistence(timeout: 10))
+        XCTAssertTrue(card.label.contains("生年月と性別を設定"), card.label)
+    }
+
+    /// Picks from a menu in a form, whose button is labeled with the title and the current value.
+    private func choose(_ option: String, from title: String) {
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", title)).firstMatch.tap()
+        let item = app.buttons[option]
+        XCTAssertTrue(item.waitForExistence(timeout: 10), option)
+        item.tap()
+        XCTAssertTrue(item.waitForNonExistence(timeout: 10), option)
     }
 
     func testHistory() {

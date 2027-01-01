@@ -9,6 +9,7 @@ struct DashboardView: View {
     @FocusState private var focus: InputCards.Field?
     @State private var showsSettings = false
     @State private var showsBestWeight = false
+    @State private var showsProfile = false
     @State private var confirmsReset = false
     @State private var showsNotice = false
 
@@ -25,6 +26,7 @@ struct DashboardView: View {
                     GaugeView(reading: reading, standard: settings.standard)
                     SummaryCards(measurement: measurement, settings: settings)
                     RecordButton(measurement: measurement, history: history)
+                    BMRCard(model: model, edit: { showsProfile = true })
                     ComparisonCard(model: model, editBestWeight: { showsBestWeight = true })
                     ClassificationCard(standard: settings.standard, current: reading?.category)
                     NavigationLink {
@@ -78,6 +80,10 @@ struct DashboardView: View {
         }
         .sheet(isPresented: $showsBestWeight) {
             BestWeightEditor(model: model)
+                .preferredColorScheme(settings.appearance.colorScheme)
+        }
+        .sheet(isPresented: $showsProfile) {
+            ProfileEditor(settings: settings)
                 .preferredColorScheme(settings.appearance.colorScheme)
         }
         .onAppear { showsNotice = !settings.hasSeenNotice }

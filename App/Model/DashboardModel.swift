@@ -46,6 +46,23 @@ final class DashboardModel {
         heightCm.flatMap { BodyMeasurement(heightCm: $0, weightKg: weightKg) }
     }
 
+    enum BMR: Equatable {
+        case noProfile
+        case noMeasurement(age: Int)
+        case outOfRange(age: Int)
+        case value(kilocalories: Int, age: Int)
+    }
+
+    func bmr(at now: Date = .now) -> BMR {
+        // No age means the clock was set to before the birth month.
+        guard let profile = settings.bmrProfile, let age = profile.birth.age(at: now) else { return .noProfile }
+        guard settings.bmrEquation.ages.contains(age) else { return .outOfRange(age: age) }
+        guard let measurement,
+            let value = settings.bmrEquation.kilocalories(for: measurement, age: age, sex: profile.sex)
+        else { return .noMeasurement(age: age) }
+        return .value(kilocalories: value, age: age)
+    }
+
     /// Interprets text in the selected weight unit.
     func parseWeight(_ text: String) -> InputState {
         validator.weight(text, in: settings.weightUnit)

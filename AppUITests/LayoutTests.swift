@@ -49,6 +49,15 @@ final class LayoutTests: XCTestCase {
         captureEditor("29-en-xxxl-best-weight")
     }
 
+    func testEnglishProfileLargestText() {
+        app.launch(language: "en", locale: "en_US", extra: largestText)
+        let card = app.buttons["bmr"]
+        for _ in 1...15 where !(card.exists && card.isHittable) { app.swipeUp(velocity: .slow) }
+        card.tap()
+        XCTAssertTrue(app.textFields["profile.year"].waitForExistence(timeout: 10))
+        captureEditor("30-en-xxxl-profile")
+    }
+
     private func captureHistory(
         _ name: String, _ language: String, _ locale: String, _ tab: String, _ add: String, _ extra: [String] = []
     ) {
