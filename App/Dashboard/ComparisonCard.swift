@@ -2,9 +2,8 @@ import BodyMetrics
 import SwiftUI
 
 struct ComparisonCard: View {
-    let measurement: BodyMeasurement?
-    let unit: WeightUnit
-    let showsNonMedical: Bool
+    let model: DashboardModel
+    let editBestWeight: () -> Void
 
     @Environment(\.locale) private var locale
 
@@ -13,31 +12,23 @@ struct ComparisonCard: View {
         VStack(alignment: .leading, spacing: 0) {
             CardTitle("comparison.title")
                 .padding(.bottom, 10)
-            ComparisonRow(
-                name: "reference.current", note: nil,
-                bmi: measurement.map { formatter.bmi(for: $0) },
-                weight: measurement.map { Text(verbatim: "\(formatter.weight($0.weightKg, in: unit)) \(unit.symbol)") },
-                isBoundary: false
-            )
-            .padding(12)
-            .background(Theme.background, in: .rect(cornerRadius: 14))
-            .padding(.bottom, 6)
-
-            ForEach(WeightReferenceCatalog.all.filter { showsNonMedical || $0.kind != .nonMedical }) { reference in
-                let isBoundary = reference.kind == .medicalBoundary
-                ComparisonRow(
-                    name: reference.name, note: reference.note,
-                    bmi: formatter.oneDecimal(reference.bmi),
-                    weight: measurement.map {
-                        let weight = formatter.weight(reference.weightKg(heightCm: $0.heightCm), in: unit)
-                        let text = "\(weight) \(unit.symbol)"
-                        return isBoundary ? Text("approximately \(text)") : Text(verbatim: text)
-                    },
-                    isBoundary: isBoundary
-                )
-                .padding(.horizontal, 12)
-                .padding(.vertical, 9)
-                .accessibilityIdentifier(reference.localizationKey)
+            ForEach(model.comparisonItems) { item in
+                switch item {
+                case .current:
+                    current(formatter)
+                        .padding(.vertical, 3)
+                case .best(let weightKg):
+                    best(weightKg, formatter)
+                        .padding(.vertical, 3)
+                case .reference(let reference):
+                    row(reference, formatter)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 9)
+                }
+            }
+            if model.settings.bestWeightKg == nil {
+                setBestWeight
+                    .padding(.vertical, 3)
             }
             Text("comparison.footnote")
                 .font(.footnote)
@@ -45,6 +36,81 @@ struct ComparisonCard: View {
                 .padding(.top, 8)
         }
         .card()
+    }
+
+    private func current(_ formatter: DisplayFormatter) -> some View {
+        ComparisonRow(
+            name: "reference.current", note: nil,
+            bmi: model.measurement.map { formatter.bmi(for: $0) },
+            weight: model.measurement.map { Text(verbatim: weightText($0.weightKg, formatter)) },
+            isBoundary: false
+        )
+        .padding(12)
+        .background {
+            RoundedRectangle(cornerRadius: 14)
+                .fill(Theme.background)
+                .strokeBorder(Theme.primary, lineWidth: 2)
+        }
+        .accessibilityIdentifier("reference.current")
+    }
+
+    private func row(_ reference: WeightReference, _ formatter: DisplayFormatter) -> some View {
+        let isBoundary = reference.kind == .medicalBoundary
+        return ComparisonRow(
+            name: reference.name, note: reference.note,
+            bmi: formatter.oneDecimal(reference.bmi),
+            weight: model.heightCm.map {
+                let text = weightText(reference.weightKg(heightCm: $0), formatter)
+                return isBoundary ? Text("approximately \(text)") : Text(verbatim: text)
+            },
+            isBoundary: isBoundary
+        )
+        .accessibilityIdentifier(reference.localizationKey)
+    }
+
+    private func best(_ weightKg: Decimal, _ formatter: DisplayFormatter) -> some View {
+        let measurement = model.measurement(weightKg: weightKg)
+        return Button(action: editBestWeight) {
+            HStack(spacing: 10) {
+                ComparisonRow(
+                    name: "bestWeight.title", note: bestWeightNote(measurement),
+                    bmi: measurement.map { formatter.bmi(for: $0) },
+                    weight: Text(verbatim: weightText(weightKg, formatter)),
+                    isBoundary: false
+                )
+                Image(systemName: "pencil")
+                    .foregroundStyle(Color.accentColor)
+                    .accessibilityHidden(true)
+            }
+            .padding(12)
+            .background(Theme.background, in: .rect(cornerRadius: 14))
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("reference.best")
+    }
+
+    private var setBestWeight: some View {
+        Button(action: editBestWeight) {
+            Label("bestWeight.set", systemImage: "plus.circle")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(Color.accentColor)
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                .padding(.horizontal, 12)
+                .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("reference.best")
+    }
+
+    private func weightText(_ weightKg: Decimal, _ formatter: DisplayFormatter) -> String {
+        let unit = model.settings.weightUnit
+        return "\(formatter.weight(weightKg, in: unit)) \(unit.symbol)"
+    }
+
+    private func bestWeightNote(_ measurement: BodyMeasurement?) -> LocalizedStringKey {
+        guard let measurement else { return "bestWeight.note" }
+        return "bestWeight.note \(Text(model.settings.standard.category(for: measurement).name))"
     }
 }
 

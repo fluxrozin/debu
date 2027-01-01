@@ -33,10 +33,29 @@ final class DashboardModel {
     }
 
     var measurement: BodyMeasurement? {
-        guard case .valid(let height) = heightState, case .valid(let weight) = weightState else {
-            return nil
+        guard case .valid(let weight) = weightState else { return nil }
+        return measurement(weightKg: weight)
+    }
+
+    var heightCm: Decimal? {
+        if case .valid(let height) = heightState { height } else { nil }
+    }
+
+    /// Any weight at the entered height.
+    func measurement(weightKg: Decimal) -> BodyMeasurement? {
+        heightCm.flatMap { BodyMeasurement(heightCm: $0, weightKg: weightKg) }
+    }
+
+    /// Interprets text in the selected weight unit.
+    func parseWeight(_ text: String) -> InputState {
+        switch settings.weightUnit {
+        case .kilograms: validator.weightKilograms(text)
+        case .pounds: validator.weightPounds(text)
         }
-        return BodyMeasurement(heightCm: height, weightKg: weight)
+    }
+
+    var bestWeightText: String {
+        settings.bestWeightKg.map { formatter.weight($0, in: settings.weightUnit) } ?? ""
     }
 
     // Text fields can write back an unchanged value when focus moves; that is not an edit.
@@ -62,10 +81,7 @@ final class DashboardModel {
     func editWeight(_ text: String) {
         guard text != weightText else { return }
         weightText = text
-        switch settings.weightUnit {
-        case .kilograms: weightState = validator.weightKilograms(text)
-        case .pounds: weightState = validator.weightPounds(text)
-        }
+        weightState = parseWeight(text)
         if case .valid(let weight) = weightState { settings.savedWeightKg = weight }
     }
 

@@ -11,7 +11,7 @@ struct GaugeReading: Equatable {
     init(measurement: BodyMeasurement, standard: ClassificationStandard, locale: Locale) {
         let bmi = BMIEngine.bmi(for: measurement)
         bmiText = DisplayFormatter(locale: locale).bmi(for: measurement)
-        category = standard.category(for: BMIEngine.band(for: measurement))
+        category = standard.category(for: measurement)
         degrees = GaugeScale.degrees(for: bmi)
         isOutsideGauge = GaugeScale.position(of: bmi) != .inside
     }

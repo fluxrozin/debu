@@ -23,6 +23,10 @@ public enum ClassificationStandard: String, CaseIterable, Sendable {
         code == "ja" ? .jasso : .who
     }
 
+    public func category(for measurement: BodyMeasurement) -> BMICategory {
+        category(for: BMIEngine.band(for: measurement))
+    }
+
     public func category(for band: BMIBand) -> BMICategory {
         switch self {
         case .jasso:

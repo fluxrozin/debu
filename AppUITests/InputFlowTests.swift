@@ -70,6 +70,35 @@ final class InputFlowTests: XCTestCase {
         reset()
     }
 
+    func testBestWeight() {
+        launchWithSample(["--erase-saved-data"])
+        let row = app.buttons["reference.best"]
+        for _ in 1...3 where !row.isHittable { app.swipeUp(velocity: .slow) }
+        XCTAssertEqual(row.label, "自分のベスト体重を設定")
+        row.tap()
+        let save = app.buttons["保存"]
+        XCTAssertTrue(save.waitForExistence(timeout: 10))
+        XCTAssertFalse(save.isEnabled)
+        type("60", into: "bestWeight.field")
+        capture("11-best-weight")
+        save.tap()
+        XCTAssertTrue(save.waitForNonExistence(timeout: 10))
+        XCTAssertNotNil(
+            row.label.range(of: "自分のベスト体重.*自分で決めた値・普通体重.*60\\.0 kg.*BMI 20\\.8", options: .regularExpression),
+            row.label
+        )
+        capture("12-best-weight-row")
+        let rows = ["normalUpperBoundary", "current", "standard", "best", "beauty"].map { element("reference.\($0)").frame.minY }
+        XCTAssertEqual(rows, rows.sorted())
+
+        row.tap()
+        let delete = app.buttons["自分のベスト体重を削除"]
+        XCTAssertTrue(delete.waitForExistence(timeout: 10))
+        delete.tap()
+        XCTAssertTrue(delete.waitForNonExistence(timeout: 10))
+        XCTAssertEqual(row.label, "自分のベスト体重を設定")
+    }
+
     private func visitSettingsAndGuide() {
         app.buttons["設定"].tap()
         XCTAssertTrue(app.navigationBars["設定"].waitForExistence(timeout: 10))

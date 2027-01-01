@@ -121,6 +121,66 @@ import Testing
         #expect(relaunched.settings.standard == .who)
     }
 
+    @Test func bestWeightSurvivesRelaunchAndReset() throws {
+        let model = makeModel(japan)
+        model.editCentimeters("170")
+        model.editWeight("65")
+        #expect(model.settings.bestWeightKg == nil && model.bestWeightText.isEmpty)
+        model.settings.bestWeightKg = 60
+        model.reset()
+
+        let relaunched = makeModel(japan)
+        #expect(relaunched.settings.bestWeightKg == 60)
+        #expect(relaunched.bestWeightText == "60.0")
+        #expect(relaunched.measurement(weightKg: 60) == nil)
+        relaunched.editCentimeters("170")
+        let best = try #require(relaunched.measurement(weightKg: 60))
+        #expect(relaunched.settings.standard.category(for: best) == .jassoNormal)
+
+        relaunched.settings.bestWeightKg = nil
+        #expect(makeModel(japan).settings.bestWeightKg == nil)
+    }
+
+    @Test func comparisonIsOrderedByWeight() {
+        let model = makeModel(japan)
+        let catalog = ["normalUpperBoundary", "standard", "beauty", "normalLowerBoundary", "cinderella", "model"]
+        var order: [String] { model.comparisonItems.map(\.id) }
+        #expect(order == ["current"] + catalog)
+
+        // At 170 cm: 72.25, 63.58, 57.8, 53.465, 52.02 and 49.13 kg.
+        model.editCentimeters("170")
+        #expect(order == ["current"] + catalog)
+        model.settings.bestWeightKg = 60
+        model.editWeight("65")
+        #expect(order == [
+            "normalUpperBoundary", "current", "standard", "best", "beauty", "normalLowerBoundary", "cinderella", "model",
+        ])
+        model.editWeight("80")
+        #expect(order.first == "current")
+        model.editWeight("45")
+        #expect(order.last == "current")
+        // Equal weights: the user's own values come first.
+        model.editWeight("57.8")
+        model.settings.bestWeightKg = Decimal(578) / 10
+        #expect(order[2...4] == ["current", "best", "beauty"])
+        model.settings.showsNonMedicalReferences = false
+        #expect(order == ["normalUpperBoundary", "standard", "current", "best", "normalLowerBoundary"])
+    }
+
+    @Test func bestWeightFollowsTheUnit() {
+        let model = makeModel(us)
+        #expect(model.parseWeight("150") == .valid(Decimal(680_388_555) / 10_000_000))
+        model.settings.bestWeightKg = Decimal(680_388_555) / 10_000_000
+        #expect(model.bestWeightText == "150.0")
+        model.setWeightUnit(.kilograms)
+        #expect(model.bestWeightText == "68.0")
+    }
+
+    @Test func storedBestWeightOutOfRangeIsIgnored() {
+        defaults.set("5", forKey: SettingsStore.Key.bestWeightKg)
+        #expect(makeModel(japan).settings.bestWeightKg == nil)
+    }
+
     @Test(arguments: ["en", "ja"])
     func namesAreLocalized(language: String) throws {
         let path = try #require(Bundle.main.path(forResource: language, ofType: "lproj"))

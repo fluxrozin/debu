@@ -18,6 +18,7 @@ final class SettingsStore {
         static let hasSeenNotice = "hasSeenNotice"
         static let heightCm = "heightCm"
         static let weightKg = "weightKg"
+        static let bestWeightKg = "bestWeightKg"
     }
 
     var standard: ClassificationStandard {
@@ -39,6 +40,11 @@ final class SettingsStore {
         didSet { defaults.set(hasSeenNotice, forKey: Key.hasSeenNotice) }
     }
 
+    /// The user's own reference weight, in kilograms. Resetting the input keeps it.
+    var bestWeightKg: Decimal? {
+        didSet { setDecimal(bestWeightKg, Key.bestWeightKg) }
+    }
+
     @ObservationIgnored private let defaults: UserDefaults
 
     init(defaults: UserDefaults = .standard, locale: Locale = .current) {
@@ -58,6 +64,8 @@ final class SettingsStore {
         showsNonMedicalReferences = defaults.object(forKey: Key.showsNonMedicalReferences) == nil
             || defaults.bool(forKey: Key.showsNonMedicalReferences)
         hasSeenNotice = defaults.bool(forKey: Key.hasSeenNotice)
+        bestWeightKg = Self.decimal(defaults.string(forKey: Key.bestWeightKg))
+            .flatMap { BodyMeasurement.weightRangeKg.contains($0) ? $0 : nil }
 
         if storedStandard == nil {
             // Fix the first-launch choice, so a later language change does not alter it.
@@ -66,19 +74,19 @@ final class SettingsStore {
     }
 
     var savedHeightCm: Decimal? {
-        get { decimal(Key.heightCm) }
+        get { Self.decimal(defaults.string(forKey: Key.heightCm)) }
         set { setDecimal(newValue, Key.heightCm) }
     }
 
     var savedWeightKg: Decimal? {
-        get { decimal(Key.weightKg) }
+        get { Self.decimal(defaults.string(forKey: Key.weightKg)) }
         set { setDecimal(newValue, Key.weightKg) }
     }
 
     private static let posix = Locale(identifier: "en_US_POSIX")
 
-    private func decimal(_ key: String) -> Decimal? {
-        defaults.string(forKey: key).flatMap { Decimal(string: $0, locale: Self.posix) }
+    private static func decimal(_ text: String?) -> Decimal? {
+        text.flatMap { Decimal(string: $0, locale: posix) }
     }
 
     private func setDecimal(_ value: Decimal?, _ key: String) {

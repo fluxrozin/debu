@@ -7,6 +7,7 @@ struct DashboardView: View {
     @Environment(\.locale) private var locale
     @FocusState private var focus: InputCards.Field?
     @State private var showsSettings = false
+    @State private var showsBestWeight = false
     @State private var confirmsReset = false
     @State private var showsNotice = false
 
@@ -22,10 +23,7 @@ struct DashboardView: View {
                     InputCards(model: model, focus: $focus)
                     GaugeView(reading: reading, standard: settings.standard)
                     SummaryCards(measurement: measurement, settings: settings)
-                    ComparisonCard(
-                        measurement: measurement, unit: settings.weightUnit,
-                        showsNonMedical: settings.showsNonMedicalReferences
-                    )
+                    ComparisonCard(model: model, editBestWeight: { showsBestWeight = true })
                     ClassificationCard(standard: settings.standard, current: reading?.category)
                     NavigationLink {
                         GuideView()
@@ -74,6 +72,10 @@ struct DashboardView: View {
         }
         .sheet(isPresented: $showsSettings) {
             SettingsView(model: model)
+                .preferredColorScheme(settings.appearance.colorScheme)
+        }
+        .sheet(isPresented: $showsBestWeight) {
+            BestWeightEditor(model: model)
                 .preferredColorScheme(settings.appearance.colorScheme)
         }
         .preferredColorScheme(settings.appearance.colorScheme)

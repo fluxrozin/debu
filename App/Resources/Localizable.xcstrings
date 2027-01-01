@@ -120,6 +120,108 @@
         }
       }
     },
+    "bestWeight.delete" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete my best weight"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自分のベスト体重を削除"
+          }
+        }
+      }
+    },
+    "bestWeight.footnote" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A weight you choose, shown next to the other references. It is not a recommended weight."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "あなたが決めた値を、ほかの指標と並べて表示します。推奨体重ではありません。"
+          }
+        }
+      }
+    },
+    "bestWeight.note" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your own value"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自分で決めた値"
+          }
+        }
+      }
+    },
+    "bestWeight.note %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your own value. %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自分で決めた値・%@"
+          }
+        }
+      }
+    },
+    "bestWeight.set" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set my best weight"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自分のベスト体重を設定"
+          }
+        }
+      }
+    },
+    "bestWeight.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My Best Weight"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自分のベスト体重"
+          }
+        }
+      }
+    },
     "cancel" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -613,6 +715,23 @@
         }
       }
     },
+    "guide.references.best" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My Best Weight is a value you set yourself. The app only shows its BMI and category, and does not treat it as a target."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「自分のベスト体重」は、あなた自身が決めた値です。BMIと分類を表示するだけで、目標としては扱いません。"
+          }
+        }
+      }
+    },
     "guide.references.body" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1044,13 +1163,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The last values you entered and your settings are stored on this device. Reset input clears your height and weight."
+            "value" : "The last values you entered and your settings are stored on this device. Reset input clears your height and weight. You can delete your best weight on its edit screen."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "最後に入力した値と設定を端末に保存します。身長と体重は「入力値をリセット」で消去できます。"
+            "value" : "最後に入力した値と設定を端末に保存します。身長と体重は「入力値をリセット」で、自分のベスト体重は編集画面で消去できます。"
           }
         }
       }
@@ -1391,6 +1510,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "入力値をリセット"
+          }
+        }
+      }
+    },
+    "save" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存"
           }
         }
       }

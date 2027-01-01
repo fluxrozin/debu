@@ -17,6 +17,7 @@ struct GuideView: View {
             Section {
                 Text("guide.references.body")
                 Text("guide.references.nonMedical")
+                Text("guide.references.best")
             } header: {
                 SectionHeader("guide.references.title")
             }
