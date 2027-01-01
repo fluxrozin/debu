@@ -55,23 +55,38 @@ struct HistoryChart: View {
         }
         // The whole period, so a few records close together do not fill it.
         // Dates are written to the right of their grid line, so the last one needs room to not be cut off.
-        .chartXScale(domain: start...Date.now, range: .plotDimension(endPadding: dynamicTypeSize > .large ? 64 : 48))
+        .chartXScale(domain: start...Date.now, range: .plotDimension(endPadding: dynamicTypeSize > .large ? 50 : 40))
         .chartYScale(domain: .automatic(includesZero: false))
         // The default label color is too faint for text.
-        .chartXAxis { axis }
-        .chartYAxis { axis }
+        .chartXAxis {
+            AxisMarks {
+                AxisGridLine()
+                // "12月27日" is wider than the space between two weeks at larger sizes, "12/27" is not.
+                if showsDays {
+                    AxisValueLabel(format: .dateTime.month(.defaultDigits).day())
+                        .foregroundStyle(Theme.secondary)
+                } else {
+                    AxisValueLabel()
+                        .foregroundStyle(Theme.secondary)
+                }
+            }
+        }
+        .chartYAxis {
+            AxisMarks {
+                AxisGridLine()
+                AxisValueLabel()
+                    .foregroundStyle(Theme.secondary)
+            }
+        }
         .chartYAxisLabel {
             Text(verbatim: metric == .weight ? settings.weightUnit.symbol : "BMI")
                 .foregroundStyle(Theme.secondary)
         }
     }
 
-    private var axis: some AxisContent {
-        AxisMarks {
-            AxisGridLine()
-            AxisValueLabel()
-                .foregroundStyle(Theme.secondary)
-        }
+    /// Over longer periods the chart marks months or years, and names them by itself.
+    private var showsDays: Bool {
+        Date.now.timeIntervalSince(start) < 100 * 24 * 60 * 60
     }
 
     private var metricName: LocalizedStringKey {
