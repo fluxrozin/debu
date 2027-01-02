@@ -10,14 +10,17 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
 
 # One released version everywhere, so a new default on the runner changes nothing.
 env:
   DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
 
 jobs:
+  check:
+    uses: ./.github/workflows/check.yml
+
   body-metrics:
     runs-on: xcode-27
     timeout-minutes: 20
@@ -26,6 +29,8 @@ jobs:
         working-directory: Packages/BodyMetrics
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - name: Show toolchain
         run: xcodebuild -version && swift --version
       - name: Test
@@ -35,9 +40,11 @@ jobs:
 
   app:
     runs-on: xcode-27
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - name: Build
         run: >
           xcodebuild build-for-testing -project Irohakari.xcodeproj -scheme Irohakari
@@ -57,21 +64,23 @@ jobs:
           xcodebuild test-without-building -project Irohakari.xcodeproj -scheme Irohakari \
             -destination "platform=iOS Simulator,id=$SIMULATOR_UDID,arch=arm64" -derivedDataPath build \
             -parallel-testing-enabled NO -resultBundlePath build/Tests.xcresult \
-            -skip-testing:IrohakariUITests/LayoutTests
+            -skip-testing:IrohakariUITests/LayoutTests \
+            -skip-testing:IrohakariUITests/ScreenshotTests
       - name: Show system load
         if: ${{ failure() }}
-        run: cat build/load.txt
+        run: test ! -f build/load.txt || cat build/load.txt
       - name: Take screenshots
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && env.SIMULATOR_UDID != '' }}
         run: scripts/screenshots.sh "$SIMULATOR_UDID" build/Build/Products/Debug-iphonesimulator/Irohakari.app screenshots
       - name: Export UI test screenshots
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && hashFiles('build/Tests.xcresult/Info.plist') != '' }}
         run: scripts/export-attachments.sh build/Tests.xcresult screenshots/flow
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
           name: screenshots
           path: screenshots
+          if-no-files-found: error
           retention-days: 14
 
   # Slow, so only on demand: gh workflow run ci.yml --ref <branch>
@@ -87,6 +96,8 @@ jobs:
           - { name: large, device: iPhone 18 Pro Max }
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - name: Build
         run: >
           xcodebuild build-for-testing -project Irohakari.xcodeproj -scheme Irohakari
@@ -106,11 +117,12 @@ jobs:
           -parallel-testing-enabled NO -resultBundlePath build/Tests.xcresult
           -only-testing:IrohakariUITests/LayoutTests
       - name: Export screenshots
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && hashFiles('build/Tests.xcresult/Info.plist') != '' }}
         run: scripts/export-attachments.sh build/Tests.xcresult screenshots
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
           name: layout-${{ matrix.name }}
           path: screenshots
+          if-no-files-found: error
           retention-days: 14

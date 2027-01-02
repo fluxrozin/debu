@@ -1,0 +1,32 @@
+name: TestFlight status
+
+on:
+  workflow_dispatch:
+    inputs:
+      build:
+        description: 現在のバージョンで照会するビルド番号
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  status:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Read build status
+        env:
+          BUILD: ${{ inputs.build }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: node scripts/testflight-status.mjs

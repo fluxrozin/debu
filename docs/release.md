@@ -47,9 +47,11 @@ TestFlightで実機に配り、App Storeに申請するまでの手順。要件�
    | `DIST_P12_BASE64`、`DIST_P12_PASSWORD` | 配布用証明書（`.p12`）のBase64と、そのパスワード |
    | `ASC_KEY_P8`、`ASC_KEY_ID`、`ASC_ISSUER_ID` | App Store ConnectのAPIキー（`.p8`）の中身、Key ID、Issuer ID |
 
-4. GitHubのActionsで[TestFlight](../.github/workflows/testflight.yml)を実行する。`upload`をオフにすると、署名と検査だけを行う。オンにすると、CIが成功した`main`のコミットだけを送信する。ビルド番号は実行番号（`5`など）で、署名だけの実行でも1つ進む。再実行では番号が変わらないので、一度送信した後は再実行せず、新しく実行する。
+4. GitHubのActionsで[TestFlight](../.github/workflows/testflight.yml)を新規に実行する。Checkに合格後、`upload`をオフにすると署名と検査まで行う。オンの場合は、`main`で同じコミットの「CI」が成功していることを署名前に確認する。「Check」だけの成功では送信できない。ビルド番号は実行番号（`5`など）で、署名だけでも1つ進む。「Re-run jobs」では番号が変わらないため、送信がオンの再実行は署名前に止まる。
 5. App Store ConnectのTestFlightで処理が終わるのを待ち、「内部テスト」のグループに自分とビルドを加える。
 6. iPhoneのTestFlightアプリから入れ、次節を確認する。
+
+送信後はActionsの[TestFlight status](../.github/workflows/testflight-status.yml)を`main`で手動実行し、ビルド番号（旧形式の`2.1`も可）を指定できる。プロジェクトの現在の版に絞り、Apple側の処理状況、内部テストの状態、内部グループへの割り当てを照会する。送信用のAPIキーを使って読み取りだけを行い、テスター情報は扱わない。
 
 最初のビルド0.1.0（2.1）を送信し、実機で起動できることを確かめた（2027-01-02）。iOS 27 SDKでビルドした0.1.0（4.2）も、同日に実機で問題なく動いた。次節の各項目は未記録。
 

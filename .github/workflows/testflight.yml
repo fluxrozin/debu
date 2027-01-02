@@ -23,18 +23,25 @@ env:
   DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
 
 jobs:
+  check:
+    uses: ./.github/workflows/check.yml
+
   sign:
+    needs: check
     runs-on: xcode-27
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - name: Require tested code from main
         if: inputs.upload
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           [ "$GITHUB_REF" = refs/heads/main ] || { echo "::error::Only main can be uploaded"; exit 1; }
-          passed=$(gh run list --workflow ci.yml --commit "$GITHUB_SHA" --status success --json databaseId --jq length)
+          [ "$GITHUB_RUN_ATTEMPT" = 1 ] || { echo "::error::Start a new run to get a new build number"; exit 1; }
+          passed=$(gh run list --workflow ci.yml --branch main --commit "$GITHUB_SHA" --status success --json databaseId --jq length)
           [ "$passed" -gt 0 ] || { echo "::error::CI has not passed for this commit"; exit 1; }
       - name: Prepare signing
         env:
@@ -75,7 +82,7 @@ jobs:
           # Not used yet, but better noticed now than when Health and the widget are built.
           read_profile Entitlements:com.apple.developer.healthkit > /dev/null 2>&1 ||
             echo "::warning::The profile does not allow HealthKit"
-          read_profile Entitlements:com.apple.security.application-groups 2> /dev/null | grep -qwF group.com.irohakari.app ||
+          grep -qwF group.com.irohakari.app <<< "$(read_profile Entitlements:com.apple.security.application-groups 2>/dev/null)" ||
             echo "::warning::The profile does not allow the App Group"
           profile=$(read_profile UUID)
           profiles="$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"

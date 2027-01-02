@@ -1,0 +1,26 @@
+name: Check
+
+on:
+  push:
+    branches-ignore: [main]
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    container: swift:6.4
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check Swift and shell syntax
+        shell: bash
+        run: |
+          swiftc -frontend -parse -swift-version 6 -warnings-as-errors App/*.swift App/*/*.swift AppTests/*.swift AppUITests/*.swift
+          for script in scripts/*.sh; do bash -n "$script"; done
+      - name: Test BodyMetrics
+        run: swift test --package-path Packages/BodyMetrics -Xswiftc -warnings-as-errors

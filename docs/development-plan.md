@@ -58,7 +58,12 @@ HealthKitは、無料のApple IDでは権限が付かなかったため、TestFl
 - 工程5: アイコン、WHOの原典確認、審査要件の確認、プライバシーポリシーを用意した。ユーザーが実機（無料のApple IDで署名した旧名の版）で確認済み。2027-01-01にTestFlightでの配布へ移行すると決め、アプリ名を「いろはかり」に改めた（[配布手順](release.md)）。TestFlightで配ったビルド0.1.0（2.1）が実機で起動することを確認済み（2027-01-02）。VoiceOverなど個別項目の結果は未記録。
 - M1後の追加: 自分のベスト体重と、履歴（記録、グラフ、CSV書き出し）、基礎代謝、総エネルギー消費量を実装した。以後の順序は[D-11](requirements-review.md)に従う。
 
-作業ブランチのCIは`gh workflow run ci.yml --ref <ブランチ名>`で実行し、画面は実行結果の`screenshots`と`layout-small`、`layout-large`から取得する。機種別の撮影は、この手動実行のときだけ行う。
+## GitHub Actionsでの確認
+
+- 作業ブランチへのプッシュでは[Check](../.github/workflows/check.yml)がLinuxでSwiftとシェルの構文を確認し、計算パッケージをテストする。
+- `main`へのプッシュとプルリクエストでは[CI](../.github/workflows/ci.yml)がCheckに加え、macOSでの計算テスト、iOSビルド、シミュレーターでの単体・UIテスト、アクセシビリティ監査と撮影を行う。
+- Actionsの「CI」を手動で実行すると、さらに小画面と大画面のレイアウトを確認できる。作業ブランチからは`gh workflow run ci.yml --ref <ブランチ名>`でも実行できる。
+- 撮影だけなら[撮影手順](test-plan.md#1-方法)に従う。配布と送信後の照会は[配布手順](release.md)に沿って手動で行う。
 
 手元で計算パッケージをテストするコマンド（リポジトリのルートで実行）:
 
