@@ -291,6 +291,7 @@ final class InputFlowTests: XCTestCase {
         let preview = app.images["share.preview"]
         XCTAssertTrue(preview.waitForExistence(timeout: 10))
         // The picture comes first, and the switches are reachable without scrolling.
+        XCTAssertGreaterThan(preview.frame.height, app.frame.height * 0.25)
         XCTAssertLessThan(preview.frame.maxY, toggle.frame.minY)
         XCTAssertTrue(toggle.isHittable)
         let ratio = preview.frame.height / preview.frame.width
@@ -299,6 +300,7 @@ final class InputFlowTests: XCTestCase {
         toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.5)).tap()
         XCTAssertEqual(toggle.value as? String, "1")
         XCTAssertGreaterThan(preview.frame.height / preview.frame.width, ratio)
+        XCTAssertTrue(toggle.isHittable)
         capture("34-share-on")
         let spec = app.switches["スペを入れる"].firstMatch
         XCTAssertEqual(spec.value as? String, "0")
@@ -306,6 +308,7 @@ final class InputFlowTests: XCTestCase {
         spec.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.5)).tap()
         XCTAssertEqual(spec.value as? String, "1")
         XCTAssertGreaterThan(preview.frame.height / preview.frame.width, withoutSpec)
+        XCTAssertTrue(spec.isHittable)
         capture("34-share-spec")
         bar.buttons["閉じる"].tap()
         XCTAssertTrue(bar.waitForNonExistence(timeout: 10))

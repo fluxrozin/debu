@@ -6,6 +6,16 @@ import Testing
 @testable import Irohakari
 
 @MainActor @Suite struct ResultImageTests {
+    @Test func previewFitsTheSheetAndKeepsTheImageProportions() {
+        // A short sheet limits the height, while a tall one limits the width.
+        let image = CGSize(width: 360, height: 450)
+        let compact = SharePreviewLayout.size(for: image, in: CGSize(width: 375, height: 500))
+        #expect(compact == CGSize(width: 200, height: 250))
+        let tall = SharePreviewLayout.size(for: image, in: CGSize(width: 368, height: 850))
+        #expect(tall == CGSize(width: 320, height: 400))
+        #expect(SharePreviewLayout.size(for: image, in: .zero) == .zero)
+    }
+
     /// The pictures are attached so that CI exports them for review.
     @Test(arguments: [
         ("ja", Decimal(65), ClassificationStandard.jasso, ColorScheme.light),

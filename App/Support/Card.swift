@@ -33,6 +33,10 @@ struct SectionHeader: View {
 
     var body: some View {
         Text(title)
+            .font(.subheadline.weight(.semibold))
+            .lineLimit(nil)
+            .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(Theme.secondary)
+            .accessibilityAddTraits(.isHeader)
     }
 }

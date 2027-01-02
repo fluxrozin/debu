@@ -25,29 +25,35 @@ struct ShareResultView: View {
             beauty: WeightReferenceCatalog.nonMedical(matching: measurement),
             locale: locale, colorScheme: colorScheme)
         NavigationStack {
-            ThemedForm {
-                Section {
+            GeometryReader { viewport in
+                ThemedForm {
                     if let picture = image.rendered() {
-                        Image(uiImage: picture)
-                            .resizable()
-                            .scaledToFit()
-                            .accessibilityLabel("share.preview")
-                            .accessibilityIdentifier("share.preview")
-                            // Leaves room for the switches, so their effect on the picture is visible.
-                            .containerRelativeFrame(.vertical) { height, _ in height * 0.5 }
-                            .frame(maxWidth: .infinity)
+                        Section {
+                            let size = SharePreviewLayout.size(for: picture.size, in: viewport.size)
+                            HStack(spacing: 0) {
+                                Spacer(minLength: 0)
+                                Image(uiImage: picture)
+                                    .resizable()
+                                    .scaledToFit()
+                                    .frame(width: size.width, height: size.height)
+                                    .accessibilityLabel("share.preview")
+                                    .accessibilityIdentifier("share.preview")
+                                Spacer(minLength: 0)
+                            }
+                            .accessibilityElement(children: .contain)
                             .padding(.vertical, 16)
                             .listRowInsets(EdgeInsets())
+                        }
                     }
-                }
-                Section {
-                    Toggle("share.measurements", isOn: $settings.sharesMeasurements)
-                        .tint(Color.accentColor)
-                    Toggle("share.spec", isOn: $settings.sharesSpec)
-                        .tint(Color.accentColor)
-                } footer: {
-                    Text("share.spec.footnote")
-                        .foregroundStyle(Theme.secondary)
+                    Section {
+                        Toggle("share.measurements", isOn: $settings.sharesMeasurements)
+                            .tint(Color.accentColor)
+                        Toggle("share.spec", isOn: $settings.sharesSpec)
+                            .tint(Color.accentColor)
+                    } footer: {
+                        Text("share.spec.footnote")
+                            .foregroundStyle(Theme.secondary)
+                    }
                 }
             }
             .navigationTitle("share.title")

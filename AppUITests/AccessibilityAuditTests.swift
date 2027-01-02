@@ -38,13 +38,47 @@ final class AccessibilityAuditTests: XCTestCase {
     }
 
     func testSettingsAndGuide() throws {
+        continueAfterFailure = false
         app.launch(language: "ja", locale: "ja_JP")
         app.buttons["設定"].tap()
         XCTAssertTrue(app.navigationBars["設定"].waitForExistence(timeout: 10))
         try audit("settings")
         app.collectionViews.buttons["指標の説明"].tap()
         XCTAssertTrue(app.navigationBars["指標の説明"].waitForExistence(timeout: 10))
+        let heading = guideHeading()
+        let regularHeight = heading.frame.height
+        XCTAssertGreaterThan(regularHeight, 0)
         try audit("guide")
+
+        // At large sizes earlier paragraphs push the heading out of the visible list.
+        // Scroll it back into view and check the actual height at the largest size.
+        app.terminate()
+        app.launch(language: "ja", locale: "ja_JP", extra: [
+            "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL",
+        ])
+        app.buttons["設定"].tap()
+        let link = app.collectionViews.buttons["指標の説明"]
+        reveal(link)
+        link.tap()
+        XCTAssertTrue(app.navigationBars["指標の説明"].waitForExistence(timeout: 15))
+        let enlarged = guideHeading()
+        capture("39-guide-largest", app)
+        XCTAssertGreaterThan(enlarged.frame.height, regularHeight)
+    }
+
+    private func guideHeading() -> XCUIElement {
+        let heading = app.collectionViews.descendants(matching: .any)
+            .matching(NSPredicate(format: "label == %@", "体重指標の見方")).firstMatch
+        reveal(heading)
+        return heading
+    }
+
+    private func reveal(_ element: XCUIElement) {
+        for _ in 0..<16 {
+            if element.exists && element.isHittable { return }
+            app.swipeUp(velocity: .slow)
+        }
+        XCTAssertTrue(element.isHittable)
     }
 
     func testHistory() throws {
@@ -74,6 +108,11 @@ final class AccessibilityAuditTests: XCTestCase {
             let label = element?.label ?? "-"
             let message = "[\(screen)] \(issue.compactDescription) | \(element?.identifier ?? "-") | "
                 + "\(label) | \(element.map { "\($0.frame)" } ?? "-")"
+            if screen == "guide", issue.auditType == .dynamicType, label == "体重指標の見方" {
+                // testSettingsAndGuide checks this exact heading at both sizes after scrolling.
+                print("AUDIT CHECK WITH SCROLLING \(message)")
+                return true
+            }
             let isUnreliable = switch issue.auditType {
             // Counts text blurred behind the navigation bar. ThemeTests checks the palette.
             case .contrast: true
