@@ -24,12 +24,10 @@ public struct BirthDate: Equatable, Sendable, RawRepresentable {
         self.init(year: year, month: month, day: day)
     }
 
-    /// "1990-05-20". The first version stored "1990-05", which counts as the first of the month.
+    /// "1990-05-20".
     public init?(rawValue: String) {
         let parts = rawValue.split(separator: "-", omittingEmptySubsequences: false).map { Int($0) }
-        guard (2...3).contains(parts.count), let year = parts[0], let month = parts[1],
-            let day = parts.count == 3 ? parts[2] : 1
-        else { return nil }
+        guard parts.count == 3, let year = parts[0], let month = parts[1], let day = parts[2] else { return nil }
         self.init(year: year, month: month, day: day)
     }
 

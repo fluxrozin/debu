@@ -17,10 +17,6 @@ public enum UnitConverter {
     public static let cmPerInch = Decimal(254) / 100
     public static let kgPerPound = Decimal(45_359_237) / 100_000_000
 
-    public static func centimeters(from height: FeetInches) -> Decimal {
-        (Decimal(height.feet) * 12 + height.inches) * cmPerInch
-    }
-
     public static func kilograms(fromPounds pounds: Decimal) -> Decimal {
         pounds * kgPerPound
     }

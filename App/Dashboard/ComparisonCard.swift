@@ -97,8 +97,7 @@ struct ComparisonCard: View {
     }
 
     private func weightText(_ weightKg: Decimal, _ formatter: DisplayFormatter) -> String {
-        let unit = model.settings.weightUnit
-        return "\(formatter.weight(weightKg, in: unit)) \(unit.symbol)"
+        formatter.weightWithUnit(weightKg, in: model.settings.weightUnit)
     }
 
     private func bestWeightNote(_ measurement: BodyMeasurement?) -> LocalizedStringKey {

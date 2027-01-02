@@ -51,7 +51,8 @@ Packages/BodyMetrics/   計算パッケージ（Foundationのみ）
 | `HistoryRecord`、`HistoryFile` | 1件の記録と、JSONファイルの読み書き |
 | `HistoryCSV`、`HistoryPeriod` | 書き出しの形式と、グラフの期間 |
 | `HistoryStore` | 履歴の一覧。保存に成功した変更だけを画面に反映 |
-| `RecordDraft` | 記録の編集中の値。触れていない欄は元の精度を保つ |
+| `MeasurementInput` | 身長・体重の入力欄の文字列と状態。触れていない欄は元の精度を保つ。メイン画面と記録の編集で共用 |
+| `RecordDraft` | 記録の編集中の値 |
 | `DashboardModel` | 入力を受け取り、画面全体の結果を1つの値として公開 |
 
 `DashboardModel`は入力や設定が変わるたびに全結果をまとめて作り直す。ゲージや各カードは同じ結果を参照するため、表示がずれない。

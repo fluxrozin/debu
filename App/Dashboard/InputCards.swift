@@ -35,16 +35,16 @@ struct InputCards: View {
             }
             switch model.settings.heightUnit {
             case .centimeters:
-                field(.centimeters, "input.height", spokenUnit: "cm", text: model.centimetersText, edit: model.editCentimeters)
+                field(.centimeters, "input.height", spokenUnit: "cm", text: model.input.centimetersText, edit: model.editCentimeters)
             case .feetInches:
                 HStack(spacing: 8) {
-                    field(.feet, "input.height.feet", unit: "ft", spokenUnit: "ft", text: model.feetText, edit: model.editFeet)
+                    field(.feet, "input.height.feet", unit: "ft", spokenUnit: "ft", text: model.input.feetText, edit: model.editFeet)
                         .frame(width: feetWidth)
-                    field(.inches, "input.height.inches", unit: "in", spokenUnit: "in", text: model.inchesText, edit: model.editInches)
+                    field(.inches, "input.height.inches", unit: "in", spokenUnit: "in", text: model.input.inchesText, edit: model.editInches)
                 }
             }
             error(
-                for: model.heightState, isEditing: focus?.isHeight == true,
+                for: model.input.heightState, isEditing: focus?.isHeight == true,
                 range: LocalizedStringKey("error.range.\(model.settings.heightUnit.rawValue)" as String)
             )
         }
@@ -61,10 +61,10 @@ struct InputCards: View {
             }
             field(
                 .weight, "input.weight", spokenUnit: model.settings.weightUnit.symbol,
-                text: model.weightText, edit: model.editWeight
+                text: model.input.weightText, edit: model.editWeight
             )
             error(
-                for: model.weightState, isEditing: focus == .weight,
+                for: model.input.weightState, isEditing: focus == .weight,
                 range: LocalizedStringKey("error.range.\(model.settings.weightUnit.rawValue)" as String)
             )
         }

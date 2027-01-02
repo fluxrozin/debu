@@ -25,8 +25,6 @@ final class SettingsStore {
         static let weightKg = "weightKg"
         static let bestWeightKg = "bestWeightKg"
         static let birthDate = "birthDate"
-        /// Used before the day was asked for.
-        static let birthMonth = "birthMonth"
         static let sex = "sex"
         static let bmrEquation = "bmrEquation"
         static let activityLevel = "activityLevel"
@@ -62,7 +60,6 @@ final class SettingsStore {
     var bmrProfile: BMRProfile? {
         didSet {
             defaults.set(bmrProfile?.birth.rawValue, forKey: Key.birthDate)
-            defaults.removeObject(forKey: Key.birthMonth)
             defaults.set(bmrProfile?.sex.rawValue, forKey: Key.sex)
         }
     }
@@ -94,7 +91,7 @@ final class SettingsStore {
         let storedEquation: BMREquation? = stored(Key.bmrEquation)
         let equation = storedEquation
             ?? .initial(forLanguageCode: locale.language.languageCode?.identifier)
-        let birth: BirthDate? = stored(Key.birthDate) ?? stored(Key.birthMonth)
+        let birth: BirthDate? = stored(Key.birthDate)
         let sex: Sex? = stored(Key.sex)
 
         self.defaults = defaults

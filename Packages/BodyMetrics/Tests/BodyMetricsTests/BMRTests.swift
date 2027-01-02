@@ -89,8 +89,7 @@ import Testing
         let birth = BirthDate(year: 1990, month: 5, day: 7)
         #expect(birth?.rawValue == "1990-05-07")
         #expect(BirthDate(rawValue: "1990-05-07") == birth)
-        #expect(BirthDate(rawValue: "1990-05") == BirthDate(year: 1990, month: 5, day: 1))
-        for text in ["", "1990", "1990-13-01", "1990-02-30", "1990-05-", "1990-05-01-1", "x-05-01"] {
+        for text in ["", "1990", "1990-05", "1990-13-01", "1990-02-30", "1990-05-", "1990-05-01-1", "x-05-01"] {
             #expect(BirthDate(rawValue: text) == nil, "\(text)")
         }
     }

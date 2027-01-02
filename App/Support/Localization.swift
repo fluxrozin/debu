@@ -81,4 +81,8 @@ extension DisplayFormatter {
         case .pounds: oneDecimal(UnitConverter.pounds(fromKilograms: kilograms))
         }
     }
+
+    func weightWithUnit(_ kilograms: Decimal, in unit: WeightUnit) -> String {
+        "\(weight(kilograms, in: unit)) \(unit.symbol)"
+    }
 }

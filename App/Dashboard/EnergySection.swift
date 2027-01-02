@@ -3,7 +3,7 @@ import SwiftUI
 
 /// Total energy expenditure for the chosen activity level, with the other levels below it.
 struct EnergySection: View {
-    let energy: DashboardModel.Energy
+    let energy: EnergyUse
     let edit: () -> Void
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -47,7 +47,7 @@ struct EnergySection: View {
         .fixedSize(horizontal: false, vertical: true)
     }
 
-    private func row(_ row: DashboardModel.Energy.Row) -> some View {
+    private func row(_ row: EnergyUse.Row) -> some View {
         let isLarge = dynamicTypeSize.isAccessibilitySize
         let layout = isLarge
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0))

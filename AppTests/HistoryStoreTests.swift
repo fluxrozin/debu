@@ -61,12 +61,12 @@ import Testing
         let original = HistoryRecord(date: Date(timeIntervalSince1970: 0), measurement: measurement)
         var draft = RecordDraft(
             record: original, lastHeightCm: nil, heightUnit: .feetInches, weightUnit: .pounds, locale: us)
-        #expect(draft.feetText == "5" && draft.inchesText == "7.0" && draft.weightText == "150.0")
-        draft.editWeight("150.0")
-        draft.editInches("7.0")
+        #expect(draft.input.feetText == "5" && draft.input.inchesText == "7.0" && draft.input.weightText == "150.0")
+        draft.input.editWeight("150.0")
+        draft.input.editInches("7.0")
         #expect(draft.record == original)
 
-        draft.editWeight("151")
+        draft.input.editWeight("151")
         #expect(draft.record?.id == original.id)
         #expect(draft.record?.measurement.heightCm == measurement.heightCm)
         #expect(draft.record?.measurement.weightKg != measurement.weightKg)
@@ -75,12 +75,12 @@ import Testing
     @Test func newRecordNeedsAWeight() {
         var draft = RecordDraft(
             record: nil, lastHeightCm: 170, heightUnit: .centimeters, weightUnit: .kilograms, locale: japan)
-        #expect(draft.centimetersText == "170.0" && draft.record == nil)
-        draft.editWeight("6")
+        #expect(draft.input.centimetersText == "170.0" && draft.record == nil)
+        draft.input.editWeight("6")
         #expect(draft.record == nil)
-        draft.editWeight("65")
+        draft.input.editWeight("65")
         #expect(draft.record?.measurement == BodyMeasurement(heightCm: 170, weightKg: 65))
-        draft.editCentimeters("")
+        draft.input.editCentimeters("")
         #expect(draft.record == nil)
     }
 }

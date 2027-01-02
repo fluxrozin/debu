@@ -34,35 +34,35 @@ struct RecordEditor: View {
                 }
                 Section {
                     NumberRow(
-                        identifier: "record.weight", label: "input.weight", unit: draft.weightUnit.symbol,
-                        text: Binding(get: { draft.weightText }, set: { draft.editWeight($0) }),
+                        identifier: "record.weight", label: "input.weight", unit: draft.input.weightUnit.symbol,
+                        text: Binding(get: { draft.input.weightText }, set: { draft.input.editWeight($0) }),
                         field: .weight, focus: $focus
                     )
                 } footer: {
-                    RangeHint(state: draft.weightState, range: draft.weightUnit.rawValue)
+                    RangeHint(state: draft.input.weightState, range: draft.input.weightUnit.rawValue)
                 }
                 Section {
-                    switch draft.heightUnit {
+                    switch draft.input.heightUnit {
                     case .centimeters:
                         NumberRow(
                             identifier: "record.centimeters", label: "input.height", unit: "cm",
-                            text: Binding(get: { draft.centimetersText }, set: { draft.editCentimeters($0) }),
+                            text: Binding(get: { draft.input.centimetersText }, set: { draft.input.editCentimeters($0) }),
                             field: .centimeters, focus: $focus
                         )
                     case .feetInches:
                         NumberRow(
                             identifier: "record.feet", label: "input.height.feet", unit: "ft",
-                            text: Binding(get: { draft.feetText }, set: { draft.editFeet($0) }),
+                            text: Binding(get: { draft.input.feetText }, set: { draft.input.editFeet($0) }),
                             field: .feet, focus: $focus, keyboard: .numberPad
                         )
                         NumberRow(
                             identifier: "record.inches", label: "input.height.inches", unit: "in",
-                            text: Binding(get: { draft.inchesText }, set: { draft.editInches($0) }),
+                            text: Binding(get: { draft.input.inchesText }, set: { draft.input.editInches($0) }),
                             field: .inches, focus: $focus
                         )
                     }
                 } footer: {
-                    RangeHint(state: draft.heightState, range: draft.heightUnit.rawValue)
+                    RangeHint(state: draft.input.heightState, range: draft.input.heightUnit.rawValue)
                 }
                 if original != nil {
                     Section {

@@ -137,7 +137,7 @@ private struct HistoryRow: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             VStack(alignment: isLarge ? .leading : .trailing, spacing: 2) {
-                Text(verbatim: "\(formatter.weight(record.measurement.weightKg, in: settings.weightUnit)) \(settings.weightUnit.symbol)")
+                Text(verbatim: formatter.weightWithUnit(record.measurement.weightKg, in: settings.weightUnit))
                     .font(.system(.body, design: .rounded, weight: .bold))
                 Text(verbatim: "BMI \(formatter.bmi(for: record.measurement))")
                     .font(.caption)

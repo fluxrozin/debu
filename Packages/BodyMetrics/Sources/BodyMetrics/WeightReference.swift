@@ -14,8 +14,6 @@ public struct WeightReference: Equatable, Sendable, Identifiable {
     public let bmi: Decimal
     public let kind: Kind
 
-    public var isUnderweight: Bool { bmi < Decimal(185) / 10 }
-
     public func weightKg(heightCm: Decimal) -> Decimal {
         bmi * heightCm * heightCm / 10_000
     }

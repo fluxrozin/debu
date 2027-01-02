@@ -106,20 +106,18 @@ private func body(_ height: String, _ weight: String) throws -> BodyMeasurement 
     @Test func catalog() {
         let all = WeightReferenceCatalog.all
         #expect(all.map(\.id) == WeightReference.ID.allCases)
-        #expect(all.filter(\.isUnderweight).map(\.id) == [.cinderella, .model])
         #expect(all.filter { $0.kind == .nonMedical }.map(\.id) == [.beauty, .cinderella, .model])
     }
 }
 
 @Suite struct UnitTests {
     @Test func exactConversions() {
-        #expect(UnitConverter.centimeters(from: FeetInches(feet: 6, inches: 0)) == dec("182.88"))
         #expect(UnitConverter.kilograms(fromPounds: 150) == dec("68.0388555"))
     }
 
     @Test func inchesCarryIntoFeet() {
-        let height = UnitConverter.centimeters(from: FeetInches(feet: 5, inches: dec("11.96")))
-        #expect(UnitConverter.displayFeetInches(fromCentimeters: height) == FeetInches(feet: 6, inches: 0))
+        // 5 ft 11.96 in
+        #expect(UnitConverter.displayFeetInches(fromCentimeters: dec("182.7784")) == FeetInches(feet: 6, inches: 0))
     }
 
     @Test func displayedImperialValues() {

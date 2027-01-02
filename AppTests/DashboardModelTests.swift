@@ -52,7 +52,7 @@ import Testing
         let relaunched = makeModel(japan)
         #expect(relaunched.measurement == model.measurement)
         #expect(relaunched.measurement?.heightCm == Decimal(17_025) / 100)
-        #expect(relaunched.weightText == "65.2")
+        #expect(relaunched.input.weightText == "65.2")
         #expect(relaunched.settings.standard == .who)
         #expect(relaunched.settings.appearance == .dark)
         #expect(!relaunched.settings.showsNonMedicalReferences)
@@ -68,12 +68,12 @@ import Testing
             model.setHeightUnit(.feetInches)
             model.setWeightUnit(.pounds)
             // Focus changes write the displayed text back.
-            model.editFeet(model.feetText)
-            model.editInches(model.inchesText)
-            model.editWeight(model.weightText)
+            model.editFeet(model.input.feetText)
+            model.editInches(model.input.inchesText)
+            model.editWeight(model.input.weightText)
             model.setHeightUnit(.centimeters)
             model.setWeightUnit(.kilograms)
-            model.editCentimeters(model.centimetersText)
+            model.editCentimeters(model.input.centimetersText)
         }
         #expect(model.measurement == original)
     }
@@ -115,7 +115,7 @@ import Testing
         model.settings.standard = .who
         model.reset()
         #expect(model.measurement == nil)
-        #expect(model.centimetersText.isEmpty && model.weightText.isEmpty)
+        #expect(model.input.centimetersText.isEmpty && model.input.weightText.isEmpty)
         let relaunched = makeModel(japan)
         #expect(relaunched.measurement == nil)
         #expect(relaunched.settings.standard == .who)
@@ -288,15 +288,6 @@ import Testing
         #expect(draft.levels(at: now) == ActivityLevel.allCases && draft.activity(at: now) == .high)
         draft.date = try #require(BirthDate(year: 1950, month: 5, day: 20)?.date())
         #expect(draft.levels(at: now) == [.low, .moderate] && draft.activity(at: now) == .moderate)
-    }
-
-    @Test func birthMonthFromTheFirstVersionIsKept() {
-        defaults.set("1990-05", forKey: SettingsStore.Key.birthMonth)
-        defaults.set("male", forKey: SettingsStore.Key.sex)
-        let settings = SettingsStore(defaults: defaults, locale: japan)
-        #expect(settings.bmrProfile?.birth == BirthDate(year: 1990, month: 5, day: 1))
-        settings.bmrProfile = nil
-        #expect(SettingsStore(defaults: defaults, locale: japan).bmrProfile == nil)
     }
 
     @Test func bestWeightByBMINeedsHeight() {
