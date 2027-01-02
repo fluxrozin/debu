@@ -1,3 +1,4 @@
+import UIKit
 import XCTest
 
 @MainActor
@@ -281,7 +282,7 @@ final class InputFlowTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["記録はまだありません"].waitForExistence(timeout: 10))
     }
 
-    func testShareResult() {
+    func testShareResult() throws {
         launchWithSample(["--erase-saved-data"])
         app.buttons["計算結果を共有"].tap()
         let bar = app.navigationBars["計算結果を共有"]
@@ -290,26 +291,34 @@ final class InputFlowTests: XCTestCase {
         XCTAssertEqual(toggle.value as? String, "0")
         let preview = app.images["share.preview"]
         XCTAssertTrue(preview.waitForExistence(timeout: 10))
-        // The picture comes first, and the switches are reachable without scrolling.
-        XCTAssertGreaterThan(preview.frame.height, app.frame.height * 0.25)
-        XCTAssertLessThan(preview.frame.maxY, toggle.frame.minY)
-        XCTAssertTrue(toggle.isHittable)
-        let ratio = preview.frame.height / preview.frame.width
+        // The accessibility frame includes the form row. It can stay the same
+        // when the image gets narrower to fit the sheet's height limit.
+        func previewPixels() throws -> Data {
+            let frame = preview.frame
+            XCTAssertGreaterThan(frame.height, app.frame.height * 0.25)
+            XCTAssertLessThan(frame.maxY, toggle.frame.minY)
+            XCTAssertTrue(toggle.isHittable)
+            let image = try XCTUnwrap(preview.screenshot().image.cgImage)
+            return try XCTUnwrap(image.dataProvider?.data) as Data
+        }
+        let withoutMeasurements = try previewPixels()
         capture("34-share-off")
         // The label also belongs to the switch, so tap the control itself.
         toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.5)).tap()
         XCTAssertEqual(toggle.value as? String, "1")
-        XCTAssertGreaterThan(preview.frame.height / preview.frame.width, ratio)
-        XCTAssertTrue(toggle.isHittable)
         capture("34-share-on")
+        let withMeasurements = try previewPixels()
+        XCTAssertNotEqual(withMeasurements, withoutMeasurements)
         let spec = app.switches["スペを入れる"].firstMatch
         XCTAssertEqual(spec.value as? String, "0")
-        let withoutSpec = preview.frame.height / preview.frame.width
+        XCTAssertTrue(spec.isHittable)
         spec.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.5)).tap()
         XCTAssertEqual(spec.value as? String, "1")
-        XCTAssertGreaterThan(preview.frame.height / preview.frame.width, withoutSpec)
-        XCTAssertTrue(spec.isHittable)
         capture("34-share-spec")
+        let withSpec = try previewPixels()
+        XCTAssertNotEqual(withSpec, withMeasurements)
+        XCTAssertNotEqual(withSpec, withoutMeasurements)
+        XCTAssertTrue(spec.isHittable)
         bar.buttons["閉じる"].tap()
         XCTAssertTrue(bar.waitForNonExistence(timeout: 10))
         app.buttons["計算結果を共有"].tap()

@@ -53,18 +53,27 @@ import Testing
         let short = ResultImage(
             reading: image.reading, standard: standard, height: nil, weight: nil, spec: nil, beauty: beauty,
             locale: locale, colorScheme: scheme)
+        let measured = ResultImage(
+            reading: image.reading, standard: standard, height: image.height, weight: image.weight,
+            spec: nil, beauty: beauty, locale: locale, colorScheme: scheme)
         let plain = ResultImage(
             reading: image.reading, standard: standard, height: nil, weight: nil, spec: nil, beauty: nil,
             locale: locale, colorScheme: scheme)
         let shortData = try short.png()
         let plainHeight = try #require(UIImage(data: try plain.png())).size.height
-        let shortHeight = try #require(UIImage(data: shortData)).size.height
-        #expect(beauty == nil ? shortHeight == plainHeight : shortHeight > plainHeight + 90)
+        let shortSize = try #require(UIImage(data: shortData)).size
+        let measuredSize = try #require(UIImage(data: try measured.png())).size
+        #expect(beauty == nil ? shortSize.height == plainHeight : shortSize.height > plainHeight + 90)
+        // At a fixed PNG width, enabling measurements adds a row. The spec adds
+        // another row unless it can share one with an existing badge.
+        #expect(shortSize.width == 1080)
+        #expect(measuredSize.width == shortSize.width)
+        #expect(measuredSize.height > shortSize.height + 200)
         Attachment.record(shortData, named: "36-result-short-\(language)-\(weight)_0.png")
         let data = try image.png()
         let picture = try #require(UIImage(data: data))
         #expect(picture.size.width == 1080)
-        #expect(shortHeight + 200 < picture.size.height)
+        #expect(beauty == nil ? picture.size.height > measuredSize.height : picture.size.height >= measuredSize.height)
         Attachment.record(data, named: "35-result-\(language)-\(weight)_0.png")
     }
 }

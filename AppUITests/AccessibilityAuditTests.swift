@@ -21,8 +21,8 @@ final class AccessibilityAuditTests: XCTestCase {
             "-standard", "who", "-measurementUnits", "imperial",
         ])
         try audit("english top")
-        app.swipeUp()
-        try audit("english comparison")
+        reveal(app.buttons["reference.best"])
+        try auditInParts("english comparison")
     }
 
     func testMetabolism() throws {
@@ -93,17 +93,32 @@ final class AccessibilityAuditTests: XCTestCase {
 
     private func audit(_ screen: String) throws {
         do {
-            try runAudit(screen)
-        } catch {
-            // Thrown only when the audit itself breaks off, usually by timing out on a slow CI machine.
-            // Findings are reported through XCTFail, so a retry never hides them.
-            print("AUDIT RETRY [\(screen)] \(error)")
-            try runAudit(screen)
+            try runAudit(screen, types: .all)
+        } catch let error as NSError where error.domain == "com.apple.xcode.xctest.accessibilityAudit" && error.code == -56 {
+            // Repeating the same full audit can hit the same per-call timeout.
+            print("AUDIT TIMEOUT [\(screen)] retrying in parts")
+            try auditInParts(screen)
         }
     }
 
-    private func runAudit(_ screen: String) throws {
-        try app.performAccessibilityAudit { [app] issue in
+    private func auditInParts(_ screen: String) throws {
+        // Keep the entire audit, including checks added by newer versions of XCTest.
+        let separate: XCUIAccessibilityAuditType = [.contrast, .textClipped, .dynamicType]
+        let parts: [(String, XCUIAccessibilityAuditType)] = [
+            ("elements", .all.subtracting(separate)),
+            ("contrast", .contrast),
+            ("text clipping", .textClipped),
+            ("dynamic type", .dynamicType),
+        ]
+        for (name, types) in parts {
+            try XCTContext.runActivity(named: "\(screen) - \(name)") { _ in
+                try runAudit(screen, types: types)
+            }
+        }
+    }
+
+    private func runAudit(_ screen: String, types: XCUIAccessibilityAuditType) throws {
+        try app.performAccessibilityAudit(for: types) { [app] issue in
             let element = issue.element
             let label = element?.label ?? "-"
             let message = "[\(screen)] \(issue.compactDescription) | \(element?.identifier ?? "-") | "
