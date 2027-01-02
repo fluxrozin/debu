@@ -20,7 +20,7 @@
 
 画像や履歴を自動で送信することはありません。共有する相手や保存先は、その都度ご自身で選べます。
 
-**計算結果の画像**には、日付、BMI、分類、判定基準が入ります。「身長と体重を入れる」をオンにすると、身長と体重も加わります。初期設定はオフです。この設定は次回も引き継がれます。共有する前にプレビューで内容をご確認ください。
+**計算結果の画像**には、日付、BMI、分類、判定基準が入ります。「身長と体重を入れる」をオンにすると、身長と体重も加わります。「スペを入れる」をオンにすると、スペも加わります。BMIとスペの両方がわかると、身長と体重を推定できます。どちらも初期設定はオフで、選んだ設定は次回も引き継がれます。BMIが美容体重、シンデレラ体重、モデル体重の基準に近いときは、その名称も入ります。共有する前にプレビューで内容をご確認ください。
 
 「画像を保存」を選ぶと、「写真」に計算結果の画像を追加します。ほかの写真を読み取ることはありません。
 
@@ -47,14 +47,14 @@
 
 # Irohakari Privacy Policy
 
-Last updated: January 1, 2027
+Last updated: January 2, 2027
 
 The iPhone app Irohakari does not collect personal information or send it anywhere.
 
 - **Data used:** The height and weight you enter, your best weight, your date of birth and sex if you choose to set them, the history you record (date, height and weight), and settings such as units, the classification standard and your activity level.
 - **Purpose:** To calculate and show BMI, basal metabolic rate, total energy expenditure and related figures, and to restore them the next time you open the app, and to show your history and its chart. All calculations happen on your device.
 - **Storage:** On your device. iOS backups may include this data.
-- **Sharing:** None. A picture of your result (date, BMI and category, plus height and weight only if you choose to include them) and your history leave the app only when you share or export them, and go only where you choose. If you save the picture to Photos, the app only adds it and does not read your other photos. The app contains no advertising, analytics or tracking.
+- **Sharing:** None. A picture of your result (date, BMI, category and, when your BMI is close to one, the name of a Beauty, Cinderella or Model weight, plus height and weight or the Height–Weight Difference (Spec) only if you choose to include them; BMI and the Spec together can reveal your height and weight) and your history leave the app only when you share or export them, and go only where you choose. If you save the picture to Photos, the app only adds it and does not read your other photos. The app contains no advertising, analytics or tracking.
 - **Deletion:** Use “Reset input” in the app to clear your height and weight, and the edit screens to delete your best weight and your date of birth and sex, and the History tab or Settings to delete your history. Deleting the app also removes its history and settings from the device.
 - **External sites:** Links in the app open websites that have their own policies.
 

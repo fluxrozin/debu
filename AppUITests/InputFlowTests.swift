@@ -252,6 +252,13 @@ final class InputFlowTests: XCTestCase {
         XCTAssertEqual(toggle.value as? String, "1")
         XCTAssertGreaterThan(preview.frame.height / preview.frame.width, ratio)
         capture("34-share-on")
+        let spec = app.switches["スペを入れる"].firstMatch
+        XCTAssertEqual(spec.value as? String, "0")
+        let withoutSpec = preview.frame.height / preview.frame.width
+        spec.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.5)).tap()
+        XCTAssertEqual(spec.value as? String, "1")
+        XCTAssertGreaterThan(preview.frame.height / preview.frame.width, withoutSpec)
+        capture("34-share-spec")
         app.buttons["画像を共有"].tap()
         let sheet = app.descendants(matching: .any).matching(identifier: "ActivityListView").firstMatch
         XCTAssertTrue(sheet.waitForExistence(timeout: 30))

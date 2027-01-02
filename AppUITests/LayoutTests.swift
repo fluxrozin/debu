@@ -74,7 +74,7 @@ final class LayoutTests: XCTestCase {
     }
 
     func testEnglishShareLargestText() {
-        app.launch(language: "en", locale: "en_US", extra: largestText + ["-sharesMeasurements", "YES"])
+        app.launch(language: "en", locale: "en_US", extra: largestText + ["-sharesMeasurements", "YES", "-sharesSpec", "YES"])
         app.buttons["Share result"].tap()
         XCTAssertTrue(app.navigationBars["Share result"].waitForExistence(timeout: 10))
         captureEditor("37-en-xxxl-share")

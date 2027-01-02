@@ -304,6 +304,15 @@ import Testing
         #expect(makeModel(japan).settings.sharesMeasurements)
     }
 
+    /// The spec and the BMI give away height and weight, so the other switch must not turn it on.
+    @Test func specIsSharedOnlyWhenChosen() {
+        let model = makeModel(japan)
+        model.settings.sharesMeasurements = true
+        #expect(!model.settings.sharesSpec && !makeModel(japan).settings.sharesSpec)
+        model.settings.sharesSpec = true
+        #expect(makeModel(japan).settings.sharesSpec)
+    }
+
     @Test func profileDraft() throws {
         let now = Date(timeIntervalSince1970: 1_798_761_600)
         var draft = ProfileDraft(profile: nil, activity: .high)

@@ -11,6 +11,9 @@ import Testing
         ("ja", Decimal(65), ClassificationStandard.jasso, ColorScheme.light),
         ("en", Decimal(65), ClassificationStandard.who, ColorScheme.dark),
         ("en", Decimal(200), ClassificationStandard.who, ColorScheme.light),
+        ("ja", Decimal(58), ClassificationStandard.jasso, ColorScheme.dark),
+        ("ja", Decimal(52), ClassificationStandard.jasso, ColorScheme.light),
+        ("en", Decimal(49), ClassificationStandard.who, ColorScheme.dark),
     ])
     func rendersPNG(language: String, weight: Decimal, standard: ClassificationStandard, scheme: ColorScheme) throws {
         let locale = Locale(identifier: language == "ja" ? "ja_JP" : "en_US")
@@ -27,21 +30,31 @@ import Testing
             model.setUnits(.imperial)
             #expect(model.heightDescription == "5 ft 6.9 in")
         } else {
-            #expect(model.heightDescription == "170.0 cm" && model.weightDescription == "65.0 kg")
+            #expect(model.heightDescription == "170.0 cm" && model.weightDescription == "\(weight).0 kg")
         }
+        let measurement = try #require(model.measurement)
+        let beauty = WeightReferenceCatalog.nonMedical(matching: measurement)
         let image = ResultImage(
-            reading: GaugeReading(measurement: try #require(model.measurement), standard: standard, locale: locale),
+            reading: GaugeReading(measurement: measurement, standard: standard, locale: locale),
             standard: standard, height: try #require(model.heightDescription),
-            weight: try #require(model.weightDescription), locale: locale, colorScheme: scheme)
-        // Without height and weight the picture is shorter.
+            weight: try #require(model.weightDescription), spec: SpecCalculator.spec(for: measurement),
+            beauty: beauty, locale: locale, colorScheme: scheme)
+        // Without height, weight and the spec the picture is shorter.
         let short = ResultImage(
-            reading: image.reading, standard: standard, height: nil, weight: nil, locale: locale, colorScheme: scheme)
+            reading: image.reading, standard: standard, height: nil, weight: nil, spec: nil, beauty: beauty,
+            locale: locale, colorScheme: scheme)
+        let plain = ResultImage(
+            reading: image.reading, standard: standard, height: nil, weight: nil, spec: nil, beauty: nil,
+            locale: locale, colorScheme: scheme)
         let shortData = try short.png()
+        let plainHeight = try #require(UIImage(data: try plain.png())).size.height
+        let shortHeight = try #require(UIImage(data: shortData)).size.height
+        #expect(beauty == nil ? shortHeight == plainHeight : shortHeight > plainHeight + 90)
         Attachment.record(shortData, named: "36-result-short-\(language)-\(weight)_0.png")
         let data = try image.png()
         let picture = try #require(UIImage(data: data))
         #expect(picture.size.width == 1080)
-        #expect(try #require(UIImage(data: shortData)).size.height + 150 < picture.size.height)
+        #expect(shortHeight + 200 < picture.size.height)
         Attachment.record(data, named: "35-result-\(language)-\(weight)_0.png")
     }
 }

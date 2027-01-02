@@ -18,7 +18,7 @@ import Testing
     func stringsAreLocalized(language: String) throws {
         let path = try #require(Bundle.main.path(forResource: language, ofType: "lproj"))
         let bundle = try #require(Bundle(path: path))
-        let key = "disclaimer.bmiOnly"
+        let key = "guide.bmi.limits"
         #expect(bundle.localizedString(forKey: key, value: nil, table: nil) != key)
     }
 

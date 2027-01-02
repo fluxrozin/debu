@@ -29,4 +29,17 @@ public enum WeightReferenceCatalog {
         WeightReference(id: .cinderella, bmi: 18, kind: .nonMedical),
         WeightReference(id: .model, bmi: 17, kind: .nonMedical),
     ]
+
+    /// The non-medical reference whose BMI is within 0.5 of the measurement: from 0.5 below up to, but not
+    /// including, 0.5 above. The ranges never overlap. The medical side is the category, which every BMI has.
+    public static func nonMedical(matching measurement: BodyMeasurement) -> WeightReference? {
+        let margin = Decimal(5) / 10
+        let scaledWeight = measurement.weightKg * 10_000
+        let heightSquared = measurement.heightCm * measurement.heightCm
+        return all.first {
+            $0.kind == .nonMedical
+                && scaledWeight >= ($0.bmi - margin) * heightSquared
+                && scaledWeight < ($0.bmi + margin) * heightSquared
+        }
+    }
 }

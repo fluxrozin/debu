@@ -851,23 +851,6 @@
         }
       }
     },
-    "disclaimer.bmiOnly" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "BMI alone cannot assess your health or diagnose disease."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "BMIだけで健康状態や疾患を判断することはできません。"
-          }
-        }
-      }
-    },
     "energy.factor %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2013,13 +1996,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shared images show the date, BMI, category and classification standard. “Include height and weight” starts off. The app remembers your choice for next time."
+            "value" : "Shared images show the date, BMI, category and classification standard, and the name of the Beauty, Cinderella or Model weight when your BMI is close to it. “Include height and weight” and “Include Height–Weight Difference (Spec)” start off. The app remembers your choices for next time. BMI and the Spec together can reveal your height and weight."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "計算結果の画像には、日付、BMI、分類、判定基準が入ります。「身長と体重を入れる」の初期設定はオフです。オンにすると次回も身長と体重が入るので、共有前にプレビューをご確認ください。"
+            "value" : "計算結果の画像には、日付、BMI、分類、判定基準が入ります。BMIが美容体重、シンデレラ体重、モデル体重の基準に近いときは、その名称も入ります。\n\n「身長と体重を入れる」と「スペを入れる」の初期設定はオフです。オンにすると次回も入るので、共有前にプレビューをご確認ください。BMIとスペの両方がわかると、身長と体重を推定できます。"
           }
         }
       }
@@ -3023,6 +3006,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "共有する画像"
+          }
+        }
+      }
+    },
+    "share.spec" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Include Height–Weight Difference (Spec)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スペを入れる"
+          }
+        }
+      }
+    },
+    "share.spec.footnote" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The image always shows your BMI. With the Spec as well, your height and weight can be worked out."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "画像にはBMIも入るため、スペを入れると身長と体重を推定できます。"
           }
         }
       }

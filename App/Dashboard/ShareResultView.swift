@@ -3,7 +3,7 @@ import CoreTransferable
 import SwiftUI
 import UIKit
 
-/// Shows the picture before it is shared, and lets the user keep height and weight out of it.
+/// Shows the picture before it is shared, and lets the user keep height, weight and the spec out of it.
 struct ShareResultView: View {
     let model: DashboardModel
     let measurement: BodyMeasurement
@@ -21,16 +21,22 @@ struct ShareResultView: View {
             standard: settings.standard,
             height: includes ? model.heightDescription : nil,
             weight: includes ? model.weightDescription : nil,
+            spec: settings.sharesSpec ? SpecCalculator.spec(for: measurement) : nil,
+            beauty: WeightReferenceCatalog.nonMedical(matching: measurement),
             locale: locale, colorScheme: colorScheme)
         NavigationStack {
             Form {
                 Section {
                     Toggle("share.measurements", isOn: $settings.sharesMeasurements)
+                    Toggle("share.spec", isOn: $settings.sharesSpec)
                     Button {
                         share = ImageShareState(isPresented: true)
                     } label: {
                         Label("share.action", systemImage: "square.and.arrow.up")
                     }
+                } footer: {
+                    Text("share.spec.footnote")
+                        .foregroundStyle(Theme.secondary)
                 }
                 Section {
                     if let picture = image.rendered() {

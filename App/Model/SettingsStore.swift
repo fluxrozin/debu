@@ -35,6 +35,7 @@ final class SettingsStore {
         static let activityLevel = "activityLevel"
         static let dashboardSection = "dashboardSection"
         static let sharesMeasurements = "sharesMeasurements"
+        static let sharesSpec = "sharesSpec"
     }
 
     var standard: ClassificationStandard {
@@ -78,6 +79,11 @@ final class SettingsStore {
     var sharesMeasurements: Bool {
         didSet { defaults.set(sharesMeasurements, forKey: Key.sharesMeasurements) }
     }
+    /// Whether a shared picture shows the spec. Separate and off at first, because the spec and the BMI
+    /// together give away height and weight.
+    var sharesSpec: Bool {
+        didSet { defaults.set(sharesSpec, forKey: Key.sharesSpec) }
+    }
 
     @ObservationIgnored private let defaults: UserDefaults
 
@@ -116,6 +122,7 @@ final class SettingsStore {
         activityLevel = stored(Key.activityLevel) ?? .moderate
         dashboardSection = stored(Key.dashboardSection) ?? .weight
         sharesMeasurements = defaults.bool(forKey: Key.sharesMeasurements)
+        sharesSpec = defaults.bool(forKey: Key.sharesSpec)
         bmrProfile = birth.flatMap { birth in sex.map { BMRProfile(birth: birth, sex: $0) } }
 
         // Fix the first-launch choices, so a later language change does not alter them.

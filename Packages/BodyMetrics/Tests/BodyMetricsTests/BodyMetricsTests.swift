@@ -108,6 +108,29 @@ private func body(_ height: String, _ weight: String) throws -> BodyMeasurement 
         #expect(all.map(\.id) == WeightReference.ID.allCases)
         #expect(all.filter { $0.kind == .nonMedical }.map(\.id) == [.beauty, .cinderella, .model])
     }
+
+    /// At 170 cm, a BMI of 1 is 2.89 kg. Each pair is the lowest matching weight and the one just below it.
+    @Test(arguments: [
+        ("63.58", nil),
+        ("59.245", nil), ("59.24", .beauty), ("56.355", .beauty), ("56.35", nil),
+        ("53.465", nil), ("53.46", .cinderella), ("50.575", .cinderella),
+        ("50.57", .model), ("47.685", .model), ("47.68", nil), ("72.25", nil),
+    ] as [(String, WeightReference.ID?)])
+    func matchingNonMedicalReference(weight: String, expected: WeightReference.ID?) throws {
+        #expect(WeightReferenceCatalog.nonMedical(matching: try body("170", weight))?.id == expected)
+    }
+
+    /// The badge never contradicts the category shown above it.
+    @Test(arguments: ClassificationStandard.allCases)
+    func matchingReferenceAgreesWithTheCategory(standard: ClassificationStandard) throws {
+        for tenths in 400...800 {
+            let measurement = try #require(BodyMeasurement(heightCm: 170, weightKg: Decimal(tenths) / 10))
+            guard let id = WeightReferenceCatalog.nonMedical(matching: measurement)?.id else { continue }
+            let isNormal = BMIEngine.band(for: measurement) == .from18_5
+            #expect(isNormal == (id == .beauty))
+            #expect([.jassoNormal, .whoNormal].contains(standard.category(for: measurement)) == isNormal)
+        }
+    }
 }
 
 @Suite struct UnitTests {
