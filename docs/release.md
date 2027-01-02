@@ -47,11 +47,11 @@ TestFlightで実機に配り、App Storeに申請するまでの手順。要件�
    | `DIST_P12_BASE64`、`DIST_P12_PASSWORD` | 配布用証明書（`.p12`）のBase64と、そのパスワード |
    | `ASC_KEY_P8`、`ASC_KEY_ID`、`ASC_ISSUER_ID` | App Store ConnectのAPIキー（`.p8`）の中身、Key ID、Issuer ID |
 
-4. GitHubのActionsで[TestFlight](../.github/workflows/testflight.yml)を実行する。`upload`をオフにすると、署名と検査だけを行う。オンにすると、CIが成功した`main`のコミットだけを送信する。ビルド番号は実行番号と試行回数（`3.1`など）になる。
+4. GitHubのActionsで[TestFlight](../.github/workflows/testflight.yml)を実行する。`upload`をオフにすると、署名と検査だけを行う。オンにすると、CIが成功した`main`のコミットだけを送信する。ビルド番号は実行番号（`5`など）で、署名だけの実行でも1つ進む。再実行では番号が変わらないので、一度送信した後は再実行せず、新しく実行する。
 5. App Store ConnectのTestFlightで処理が終わるのを待ち、「内部テスト」のグループに自分とビルドを加える。
 6. iPhoneのTestFlightアプリから入れ、次節を確認する。
 
-最初のビルド0.1.0（2.1）を送信し、実機で起動できることを確かめた（2027-01-02）。次節の各項目は未記録。
+最初のビルド0.1.0（2.1）を送信し、実機で起動できることを確かめた（2027-01-02）。iOS 27 SDKでビルドした0.1.0（4.2）も、同日に実機で問題なく動いた。次節の各項目は未記録。
 
 TestFlightのビルドは[90日間](https://developer.apple.com/help/app-store-connect/test-a-beta-version/testflight-overview/)使える。証明書とプロファイルには期限があり、App IDの機能を変えたときもプロファイルの作り直しと再登録が要る。
 

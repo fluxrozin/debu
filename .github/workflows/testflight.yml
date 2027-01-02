@@ -83,14 +83,14 @@ jobs:
           mv "$RUNNER_TEMP/app.mobileprovision" "$profiles/$profile.mobileprovision"
 
           # These settings reach every target, and a package must not get a profile, so look it up by target name.
-          # The same build number cannot be sent twice, so a rerun gets a new one too.
+          # A rerun keeps the build number, and the same one cannot be sent twice: after an upload, start a new run.
           cat > "$RUNNER_TEMP/signing.xcconfig" <<XCCONFIG
           CODE_SIGN_STYLE = Manual
           DEVELOPMENT_TEAM = $team
           CODE_SIGN_IDENTITY = Apple Distribution
           PROFILE_FOR_Irohakari = $profile
           PROVISIONING_PROFILE_SPECIFIER = \$(PROFILE_FOR_\$(TARGET_NAME))
-          CURRENT_PROJECT_VERSION = $GITHUB_RUN_NUMBER.$GITHUB_RUN_ATTEMPT
+          CURRENT_PROJECT_VERSION = $GITHUB_RUN_NUMBER
           XCCONFIG
 
           cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
@@ -140,7 +140,7 @@ jobs:
           info() { plutil -extract "$1" raw "$app/$2"; }
           codesign --verify --deep --strict "$app"
           expect "bundle ID" "$(info CFBundleIdentifier Info.plist)" com.irohakari.app
-          expect "build number" "$(info CFBundleVersion Info.plist)" "$GITHUB_RUN_NUMBER.$GITHUB_RUN_ATTEMPT"
+          expect "build number" "$(info CFBundleVersion Info.plist)" "$GITHUB_RUN_NUMBER"
           expect "SDK" "$(info DTSDKName Info.plist)" iphoneos27.2
           expect "minimum iOS" "$(info MinimumOSVersion Info.plist)" 18.0
           expect "encryption answer" "$(info ITSAppUsesNonExemptEncryption Info.plist)" false
