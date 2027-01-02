@@ -29,11 +29,13 @@ struct HistoryView: View {
 
     @Environment(\.calendar) private var calendar
     @State private var editing: Editing?
+    @State private var pendingDeletion: HistoryRecord?
     @State private var showsFailure = false
 
     var body: some View {
         NavigationStack {
             content
+                .background(Theme.background)
                 .navigationTitle("tab.history")
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
@@ -55,6 +57,19 @@ struct HistoryView: View {
             RecordEditor(original: editing.record, history: history, model: model)
                 .preferredColorScheme(model.settings.appearance.colorScheme)
         }
+        .alert(
+            "record.delete.confirm",
+            isPresented: Binding(
+                get: { pendingDeletion != nil },
+                set: { if !$0 { pendingDeletion = nil } }
+            ),
+            presenting: pendingDeletion
+        ) { record in
+            Button("delete", role: .destructive) {
+                showsFailure = !history.delete(record)
+            }
+            Button("cancel", role: .cancel) {}
+        }
         .alert("history.saveFailed", isPresented: $showsFailure) {}
     }
 
@@ -69,7 +84,7 @@ struct HistoryView: View {
                 "history.empty", systemImage: "calendar",
                 description: Text("history.empty.detail").foregroundStyle(Theme.secondary))
         } else {
-            List {
+            ThemedList {
                 Section {
                     HistoryChart(records: history.records, settings: model.settings)
                 }
@@ -84,9 +99,9 @@ struct HistoryView: View {
                             .buttonStyle(.plain)
                             .accessibilityIdentifier("history.row")
                             .swipeActions {
-                                Button("delete", role: .destructive) {
-                                    showsFailure = !history.delete(record)
-                                }
+                                // Only the confirmation button performs the destructive action.
+                                Button("delete") { pendingDeletion = record }
+                                    .tint(.red)
                             }
                         }
                     } header: {

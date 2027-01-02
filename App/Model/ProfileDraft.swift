@@ -10,6 +10,7 @@ struct ProfileDraft {
     }
     var sex: Sex?
     private var chosenActivity: ActivityLevel
+    private let original: (hasDate: Bool, date: Date, sex: Sex?, activity: ActivityLevel)
 
     init(profile: BMRProfile?, activity: ActivityLevel) {
         let start = BirthDate(year: 1990, month: 1, day: 1)
@@ -17,6 +18,11 @@ struct ProfileDraft {
         date = (profile?.birth ?? start)?.date() ?? .now
         sex = profile?.sex
         chosenActivity = activity
+        original = (hasDate, date, sex, activity)
+    }
+
+    var isEdited: Bool {
+        (hasDate, date, sex, chosenActivity) != original
     }
 
     /// From age 75 there is no "high" level, so the one below it is selected.

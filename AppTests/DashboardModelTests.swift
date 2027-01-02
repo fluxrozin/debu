@@ -216,9 +216,9 @@ import Testing
         let model = makeModel(japan)
         model.editCentimeters("170")
         var draft = BestWeightDraft(model: model)
-        #expect(!draft.canSave)
+        #expect(!draft.canSave && !draft.isEdited)
         draft.editBMI("21")
-        #expect(draft.weightText == "60.7")
+        #expect(draft.weightText == "60.7" && draft.isEdited)
         draft.save()
         // Stored without rounding, so the BMI stays exactly as typed.
         #expect(model.settings.bestWeightKg == Decimal(6069) / 100)
@@ -239,6 +239,7 @@ import Testing
         var draft = BestWeightDraft(model: model)
         draft.editWeight(draft.weightText)
         draft.editBMI(draft.bmiText)
+        #expect(!draft.isEdited)
         draft.save()
         #expect(model.settings.bestWeightKg == Decimal(6069) / 100)
     }
@@ -316,7 +317,9 @@ import Testing
     @Test func profileDraft() throws {
         let now = Date(timeIntervalSince1970: 1_798_761_600)
         var draft = ProfileDraft(profile: nil, activity: .high)
+        #expect(!draft.isEdited)
         draft.sex = .female
+        #expect(draft.isEdited)
         // The starting date is not an answer.
         #expect(draft.age(at: now) == nil && draft.profile(at: now) == nil)
         let shown = draft.date
@@ -327,7 +330,10 @@ import Testing
         #expect(draft.age(at: now) == 41)
         let profile = BMRProfile(birth: birth, sex: .female)
         #expect(draft.profile(at: now) == profile)
-        #expect(ProfileDraft(profile: profile, activity: .low).profile(at: now) == profile)
+        var saved = ProfileDraft(profile: profile, activity: .low)
+        #expect(saved.profile(at: now) == profile && !saved.isEdited)
+        saved.choose(.high)
+        #expect(saved.isEdited)
         #expect(ProfileDraft.range(at: now).contains(draft.date))
 
         #expect(draft.levels(at: now) == ActivityLevel.allCases && draft.activity(at: now) == .high)

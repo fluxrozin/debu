@@ -5,7 +5,7 @@ import Foundation
 @MainActor
 struct BestWeightDraft {
     private let model: DashboardModel
-    private var isEdited = false
+    private(set) var isEdited = false
     private(set) var weightText = ""
     private(set) var bmiText = ""
     /// In kilograms, whichever field was typed in.

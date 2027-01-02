@@ -6,7 +6,7 @@ struct EquationPicker: View {
     @Bindable var settings: SettingsStore
 
     var body: some View {
-        List {
+        ThemedList {
             Section {
                 Picker("bmr.equation.title", selection: $settings.bmrEquation) {
                     ForEach(BMREquation.allCases, id: \.self) { Text($0.name) }

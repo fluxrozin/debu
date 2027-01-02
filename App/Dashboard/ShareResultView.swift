@@ -25,39 +25,39 @@ struct ShareResultView: View {
             beauty: WeightReferenceCatalog.nonMedical(matching: measurement),
             locale: locale, colorScheme: colorScheme)
         NavigationStack {
-            Form {
-                Section {
-                    Toggle("share.measurements", isOn: $settings.sharesMeasurements)
-                    Toggle("share.spec", isOn: $settings.sharesSpec)
-                    Button {
-                        share = ImageShareState(isPresented: true)
-                    } label: {
-                        Label("share.action", systemImage: "square.and.arrow.up")
-                    }
-                } footer: {
-                    Text("share.spec.footnote")
-                        .foregroundStyle(Theme.secondary)
-                }
+            ThemedForm {
                 Section {
                     if let picture = image.rendered() {
                         Image(uiImage: picture)
                             .resizable()
                             .scaledToFit()
-                            .frame(maxWidth: 360)
-                            .frame(maxWidth: .infinity)
-                            .listRowInsets(EdgeInsets())
                             .accessibilityLabel("share.preview")
                             .accessibilityIdentifier("share.preview")
+                            // Leaves room for the switches, so their effect on the picture is visible.
+                            .containerRelativeFrame(.vertical) { height, _ in height * 0.5 }
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 16)
+                            .listRowInsets(EdgeInsets())
                     }
-                } header: {
-                    SectionHeader("share.preview")
+                }
+                Section {
+                    Toggle("share.measurements", isOn: $settings.sharesMeasurements)
+                        .tint(Color.accentColor)
+                    Toggle("share.spec", isOn: $settings.sharesSpec)
+                        .tint(Color.accentColor)
+                } footer: {
+                    Text("share.spec.footnote")
+                        .foregroundStyle(Theme.secondary)
                 }
             }
             .navigationTitle("share.title")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("close") { dismiss() }
+                }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("keyboard.done") { dismiss() }
+                    Button("share.action") { share = ImageShareState(isPresented: true) }
                 }
             }
         }

@@ -2,7 +2,7 @@ import SwiftUI
 
 struct GuideView: View {
     var body: some View {
-        List {
+        ThemedList {
             Section {
                 Text("guide.bmi.body")
                 Text("guide.bmi.limits")
@@ -69,7 +69,7 @@ struct GuideView: View {
 
 struct PrivacyView: View {
     var body: some View {
-        List {
+        ThemedList {
             Section {
                 Text("privacy.processing")
                 Text("privacy.storage")

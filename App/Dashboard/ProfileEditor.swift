@@ -15,7 +15,7 @@ struct ProfileEditor: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            ThemedForm {
                 Section {
                     DatePicker(
                         "profile.birthDate", selection: $draft.date, in: ProfileDraft.range(), displayedComponents: .date
@@ -71,10 +71,8 @@ struct ProfileEditor: View {
             }
             .navigationTitle("profile.title")
             .navigationBarTitleDisplayMode(.inline)
+            .editorCancelButton(isEdited: draft.isEdited)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("cancel") { dismiss() }
-                }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("save") {
                         settings.bmrProfile = draft.profile()

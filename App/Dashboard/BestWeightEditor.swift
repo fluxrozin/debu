@@ -20,7 +20,7 @@ struct BestWeightEditor: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            ThemedForm {
                 Section {
                     NumberRow(
                         identifier: "bestWeight.weight", label: "input.weight", unit: model.settings.weightUnit.symbol,
@@ -61,10 +61,8 @@ struct BestWeightEditor: View {
             }
             .navigationTitle("bestWeight.title")
             .navigationBarTitleDisplayMode(.inline)
+            .editorCancelButton(isEdited: draft.isEdited)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("cancel") { dismiss() }
-                }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("save") {
                         draft.save()

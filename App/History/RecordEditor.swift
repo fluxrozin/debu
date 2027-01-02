@@ -27,7 +27,7 @@ struct RecordEditor: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            ThemedForm {
                 Section {
                     DatePicker("record.date", selection: $draft.date, in: ...Date.now)
                 }
@@ -72,10 +72,8 @@ struct RecordEditor: View {
             }
             .navigationTitle(original == nil ? "record.add" : "record.edit")
             .navigationBarTitleDisplayMode(.inline)
+            .editorCancelButton(isEdited: draft.isEdited)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("cancel") { dismiss() }
-                }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("save") {
                         if let record = draft.record { finish(history.save(record)) }

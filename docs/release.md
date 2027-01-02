@@ -65,8 +65,10 @@ TestFlightのビルドは[90日間](https://developer.apple.com/help/app-store-c
 
 ## 5. アイコン
 
-`scripts/icon.py`で3種類の画像を作る。色や形を変えるときはスクリプトを直して再実行する。
+「彩りの弧」は、6色の半円に針と金色のひし形を重ねた切り絵のアイコン。`App/Resources/Assets.xcassets/AppIcon.appiconset` の3枚のPNGを正本とする。ビルド前の生成作業は不要。
 
-```bash
-python3 scripts/icon.py App/Resources/Assets.xcassets/AppIcon.appiconset
-```
+差し替えるときは、[Appleのアセットカタログの手引き](https://developer.apple.com/documentation/xcode/configuring-your-app-icon)に沿って、角を丸めず、すべて1024×1024ピクセルで書き出す。
+
+- `light.png`（標準）は生成りの背景に藍色の針。透過なし。
+- `dark.png`（ダーク）は背景を透過し、針を生成りにする。
+- `tinted.png`（色合い調整用）はダーク版を黒い背景に重ねてグレースケールに変換する。

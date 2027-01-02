@@ -219,6 +219,29 @@ final class InputFlowTests: XCTestCase {
         XCTAssertTrue(rows.firstMatch.waitForExistence(timeout: 10))
         XCTAssertTrue(rows.firstMatch.label.contains("64.0 kg"), rows.firstMatch.label)
 
+        // Cancel asks first once something is typed, and both answers work.
+        app.buttons["記録を追加"].tap()
+        type("70", into: "record.weight")
+        let cancel = app.navigationBars["記録を追加"].buttons["キャンセル"]
+        let discard = app.alerts["変更を破棄しますか？"]
+        cancel.tap()
+        XCTAssertTrue(discard.waitForExistence(timeout: 10))
+        capture("15-discard")
+        discard.buttons["編集を続ける"].tap()
+        XCTAssertTrue(discard.waitForNonExistence(timeout: 10))
+        XCTAssertEqual(field.value as? String, "70")
+        cancel.tap()
+        XCTAssertTrue(discard.waitForExistence(timeout: 10))
+        discard.buttons["破棄"].tap()
+        XCTAssertTrue(field.waitForNonExistence(timeout: 10))
+        XCTAssertEqual(rows.count, 1)
+
+        // Without edits it closes at once.
+        app.buttons["記録を追加"].tap()
+        XCTAssertTrue(field.waitForExistence(timeout: 10))
+        cancel.tap()
+        XCTAssertTrue(field.waitForNonExistence(timeout: 10))
+
         app.buttons["記録を追加"].tap()
         type("63.5", into: "record.weight")
         app.buttons["保存"].tap()
@@ -235,16 +258,41 @@ final class InputFlowTests: XCTestCase {
         delete.tap()
         XCTAssertTrue(field.waitForNonExistence(timeout: 10))
         XCTAssertEqual(rows.count, 1)
+
+        // Reveal the swipe action and cancel without losing the record.
+        let remaining = rows.firstMatch
+        let label = remaining.label
+        remaining.coordinate(withNormalizedOffset: CGVector(dx: 0.8, dy: 0.5))
+            .press(forDuration: 0.1, thenDragTo: remaining.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)))
+        let swipeDelete = app.buttons["削除"]
+        XCTAssertTrue(swipeDelete.waitForExistence(timeout: 10))
+        swipeDelete.tap()
+        let confirmation = app.alerts["この記録を削除しますか？"]
+        XCTAssertTrue(confirmation.waitForExistence(timeout: 10))
+        confirmation.buttons["キャンセル"].tap()
+        XCTAssertTrue(confirmation.waitForNonExistence(timeout: 10))
+        XCTAssertEqual(remaining.label, label)
+
+        // A full swipe must ask again before removing the last record.
+        remaining.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5))
+            .press(forDuration: 0.1, thenDragTo: remaining.coordinate(withNormalizedOffset: CGVector(dx: 0.05, dy: 0.5)))
+        XCTAssertTrue(confirmation.waitForExistence(timeout: 10))
+        confirmation.buttons["削除"].tap()
+        XCTAssertTrue(app.staticTexts["記録はまだありません"].waitForExistence(timeout: 10))
     }
 
     func testShareResult() {
         launchWithSample(["--erase-saved-data"])
         app.buttons["計算結果を共有"].tap()
-        XCTAssertTrue(app.navigationBars["計算結果を共有"].waitForExistence(timeout: 10))
+        let bar = app.navigationBars["計算結果を共有"]
+        XCTAssertTrue(bar.waitForExistence(timeout: 10))
         let toggle = app.switches["身長と体重を入れる"].firstMatch
         XCTAssertEqual(toggle.value as? String, "0")
         let preview = app.images["share.preview"]
         XCTAssertTrue(preview.waitForExistence(timeout: 10))
+        // The picture comes first, and the switches are reachable without scrolling.
+        XCTAssertLessThan(preview.frame.maxY, toggle.frame.minY)
+        XCTAssertTrue(toggle.isHittable)
         let ratio = preview.frame.height / preview.frame.width
         capture("34-share-off")
         // The label also belongs to the switch, so tap the control itself.
@@ -259,7 +307,11 @@ final class InputFlowTests: XCTestCase {
         XCTAssertEqual(spec.value as? String, "1")
         XCTAssertGreaterThan(preview.frame.height / preview.frame.width, withoutSpec)
         capture("34-share-spec")
-        app.buttons["画像を共有"].tap()
+        bar.buttons["閉じる"].tap()
+        XCTAssertTrue(bar.waitForNonExistence(timeout: 10))
+        app.buttons["計算結果を共有"].tap()
+        XCTAssertTrue(bar.waitForExistence(timeout: 10))
+        bar.buttons["共有"].tap()
         let sheet = app.descendants(matching: .any).matching(identifier: "ActivityListView").firstMatch
         XCTAssertTrue(sheet.waitForExistence(timeout: 30))
         sleep(2)

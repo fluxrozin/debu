@@ -14,7 +14,7 @@ struct SettingsView: View {
     var body: some View {
         @Bindable var settings = model.settings
         NavigationStack {
-            Form {
+            ThemedForm {
                 Section {
                     Picker("standard.title", selection: $settings.standard) {
                         ForEach(ClassificationStandard.allCases, id: \.self) { Text($0.shortName) }

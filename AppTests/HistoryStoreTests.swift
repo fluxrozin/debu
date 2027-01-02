@@ -64,9 +64,10 @@ import Testing
         #expect(draft.input.feetText == "5" && draft.input.inchesText == "7.0" && draft.input.weightText == "150.0")
         draft.input.editWeight("150.0")
         draft.input.editInches("7.0")
-        #expect(draft.record == original)
+        #expect(draft.record == original && !draft.isEdited)
 
         draft.input.editWeight("151")
+        #expect(draft.isEdited)
         #expect(draft.record?.id == original.id)
         #expect(draft.record?.measurement.heightCm == measurement.heightCm)
         #expect(draft.record?.measurement.weightKg != measurement.weightKg)
@@ -75,12 +76,22 @@ import Testing
     @Test func newRecordNeedsAWeight() {
         var draft = RecordDraft(
             record: nil, lastHeightCm: 170, units: .metric, locale: japan)
-        #expect(draft.input.centimetersText == "170.0" && draft.record == nil)
+        // The height is filled in, not typed, so closing loses nothing.
+        #expect(draft.input.centimetersText == "170.0" && draft.record == nil && !draft.isEdited)
         draft.input.editWeight("6")
-        #expect(draft.record == nil)
+        #expect(draft.record == nil && draft.isEdited)
         draft.input.editWeight("65")
         #expect(draft.record?.measurement == BodyMeasurement(heightCm: 170, weightKg: 65))
         draft.input.editCentimeters("")
         #expect(draft.record == nil)
+    }
+
+    @Test func changingOnlyTheDateIsAnEdit() {
+        let now = Date(timeIntervalSince1970: 1_798_761_600)
+        var draft = RecordDraft(record: nil, lastHeightCm: nil, units: .metric, now: now, locale: japan)
+        draft.date = now.addingTimeInterval(-60)
+        #expect(draft.isEdited)
+        draft.date = now
+        #expect(!draft.isEdited)
     }
 }

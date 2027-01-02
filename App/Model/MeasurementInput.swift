@@ -42,6 +42,9 @@ struct MeasurementInput {
         return BodyMeasurement(heightCm: heightCm, weightKg: weightKg)
     }
 
+    /// Everything typed, to tell whether anything has changed.
+    var texts: [String] { [centimetersText, feetText, inchesText, weightText] }
+
     // Text fields can write back an unchanged value when focus moves; that is not an edit.
 
     mutating func editCentimeters(_ text: String) {

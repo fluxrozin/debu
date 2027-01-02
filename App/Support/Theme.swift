@@ -2,8 +2,8 @@ import BodyMetrics
 import SwiftUI
 
 enum Theme {
-    static let background = dynamic(light: 0xFFFFFF, dark: 0x0A1128)
-    static let card = dynamic(light: 0xF3F6FC, dark: 0x152042)
+    static let background = dynamic(light: 0xF3F6FC, dark: 0x0A1128)
+    static let card = dynamic(light: 0xFFFFFF, dark: 0x152042)
     static let primary = dynamic(light: 0x0B1533, dark: 0xF5F7FF)
     static let secondary = dynamic(
         light: 0x55607D, dark: 0xA9B4D0, highContrastLight: 0x343E5A, highContrastDark: 0xD5DCF0
