@@ -10,14 +10,14 @@ struct RecordDraft {
 
     /// `record` is `nil` for a new record, which starts from the last height.
     init(
-        record: HistoryRecord?, lastHeightCm: Decimal?, heightUnit: HeightUnit, weightUnit: WeightUnit,
+        record: HistoryRecord?, lastHeightCm: Decimal?, units: MeasurementUnits,
         now: Date = .now, locale: Locale = .current
     ) {
         id = record?.id ?? UUID()
         date = record?.date ?? now
         input = MeasurementInput(
             heightCm: record?.measurement.heightCm ?? lastHeightCm, weightKg: record?.measurement.weightKg,
-            heightUnit: heightUnit, weightUnit: weightUnit, locale: locale)
+            units: units, locale: locale)
     }
 
     /// `nil` until both values are valid.

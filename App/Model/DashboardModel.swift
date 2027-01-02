@@ -18,7 +18,7 @@ final class DashboardModel {
         input = MeasurementInput(
             heightCm: settings.savedHeightCm.flatMap { BodyMeasurement.heightRangeCm.contains($0) ? $0 : nil },
             weightKg: settings.savedWeightKg.flatMap { BodyMeasurement.weightRangeKg.contains($0) ? $0 : nil },
-            heightUnit: settings.heightUnit, weightUnit: settings.weightUnit, locale: locale)
+            units: settings.units, locale: locale)
     }
 
     var measurement: BodyMeasurement? { input.measurement }
@@ -72,16 +72,10 @@ final class DashboardModel {
     func editInches(_ text: String) { edit { $0.editInches(text) } }
     func editWeight(_ text: String) { edit { $0.editWeight(text) } }
 
-    func setHeightUnit(_ unit: HeightUnit) {
-        guard unit != settings.heightUnit else { return }
-        settings.heightUnit = unit
-        input.setHeightUnit(unit)
-    }
-
-    func setWeightUnit(_ unit: WeightUnit) {
-        guard unit != settings.weightUnit else { return }
-        settings.weightUnit = unit
-        input.setWeightUnit(unit)
+    func setUnits(_ units: MeasurementUnits) {
+        guard units != settings.units else { return }
+        settings.units = units
+        input.setUnits(units)
     }
 
     func reset() {

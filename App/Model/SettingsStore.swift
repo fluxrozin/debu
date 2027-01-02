@@ -11,15 +11,20 @@ enum DashboardSection: String, CaseIterable {
     case weight, metabolism
 }
 
+enum MeasurementUnits: String, CaseIterable {
+    case metric, imperial
+
+    var height: HeightUnit { self == .metric ? .centimeters : .feetInches }
+    var weight: WeightUnit { self == .metric ? .kilograms : .pounds }
+}
+
 /// User preferences and the last valid input, kept in UserDefaults.
 @MainActor @Observable
 final class SettingsStore {
     enum Key {
         static let standard = "standard"
-        static let heightUnit = "heightUnit"
-        static let weightUnit = "weightUnit"
+        static let measurementUnits = "measurementUnits"
         static let appearance = "appearance"
-        static let showsNonMedicalReferences = "showsNonMedicalReferences"
         static let hasSeenNotice = "hasSeenNotice"
         static let heightCm = "heightCm"
         static let weightKg = "weightKg"
@@ -35,17 +40,14 @@ final class SettingsStore {
     var standard: ClassificationStandard {
         didSet { defaults.set(standard.rawValue, forKey: Key.standard) }
     }
-    var heightUnit: HeightUnit {
-        didSet { defaults.set(heightUnit.rawValue, forKey: Key.heightUnit) }
+    var units: MeasurementUnits {
+        didSet { defaults.set(units.rawValue, forKey: Key.measurementUnits) }
     }
-    var weightUnit: WeightUnit {
-        didSet { defaults.set(weightUnit.rawValue, forKey: Key.weightUnit) }
-    }
+    var heightUnit: HeightUnit { units.height }
+    var weightUnit: WeightUnit { units.weight }
+
     var appearance: Appearance {
         didSet { defaults.set(appearance.rawValue, forKey: Key.appearance) }
-    }
-    var showsNonMedicalReferences: Bool {
-        didSet { defaults.set(showsNonMedicalReferences, forKey: Key.showsNonMedicalReferences) }
     }
     var hasSeenNotice: Bool {
         didSet { defaults.set(hasSeenNotice, forKey: Key.hasSeenNotice) }
@@ -83,7 +85,6 @@ final class SettingsStore {
         func stored<Value: RawRepresentable<String>>(_ key: String) -> Value? {
             defaults.string(forKey: key).flatMap { Value(rawValue: $0) }
         }
-        let isUS = locale.measurementSystem == .us
         let storedStandard: ClassificationStandard? = stored(Key.standard)
         let standard = storedStandard
             ?? .initial(forLanguageCode: locale.language.languageCode?.identifier)
@@ -96,11 +97,17 @@ final class SettingsStore {
 
         self.defaults = defaults
         self.standard = standard
-        heightUnit = stored(Key.heightUnit) ?? (isUS ? .feetInches : .centimeters)
-        weightUnit = stored(Key.weightUnit) ?? (isUS ? .pounds : .kilograms)
+        // Older versions saved only the units the user changed. Height wins if both disagree.
+        if let saved: MeasurementUnits = stored(Key.measurementUnits) {
+            units = saved
+        } else if let height: HeightUnit = stored("heightUnit") {
+            units = height == .centimeters ? .metric : .imperial
+        } else if let weight: WeightUnit = stored("weightUnit") {
+            units = weight == .kilograms ? .metric : .imperial
+        } else {
+            units = locale.measurementSystem == .us ? .imperial : .metric
+        }
         appearance = stored(Key.appearance) ?? .system
-        showsNonMedicalReferences = defaults.object(forKey: Key.showsNonMedicalReferences) == nil
-            || defaults.bool(forKey: Key.showsNonMedicalReferences)
         hasSeenNotice = defaults.bool(forKey: Key.hasSeenNotice)
         bestWeightKg = Self.decimal(defaults.string(forKey: Key.bestWeightKg))
             .flatMap { BodyMeasurement.weightRangeKg.contains($0) ? $0 : nil }

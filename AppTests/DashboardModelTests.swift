@@ -23,7 +23,6 @@ import Testing
         #expect(settings.standard == .jasso)
         #expect(settings.heightUnit == .centimeters)
         #expect(settings.weightUnit == .kilograms)
-        #expect(settings.showsNonMedicalReferences)
         #expect(!settings.hasSeenNotice)
         #expect(makeModel(japan).measurement == nil)
     }
@@ -33,6 +32,23 @@ import Testing
         #expect(settings.standard == .who)
         #expect(settings.heightUnit == .feetInches)
         #expect(settings.weightUnit == .pounds)
+    }
+
+    @Test func legacyMixedUnitsFollowHeight() {
+        defaults.set("feetInches", forKey: "heightUnit")
+        defaults.set("kilograms", forKey: "weightUnit")
+        defaults.set("170", forKey: "heightCm")
+        defaults.set("65", forKey: "weightKg")
+        let model = makeModel(japan)
+        #expect(model.input.feetText == "5" && model.input.inchesText == "6.9")
+        #expect(model.input.weightText == "143.3")
+    }
+
+    @Test func legacyWeightAloneSelectsBothUnits() {
+        defaults.set("kilograms", forKey: "weightUnit")
+        let settings = makeModel(us).settings
+        #expect(settings.heightUnit == .centimeters)
+        #expect(settings.weightUnit == .kilograms)
     }
 
     @Test func languageChangeKeepsStandard() {
@@ -46,7 +62,6 @@ import Testing
         model.editWeight("65.2")
         model.settings.standard = .who
         model.settings.appearance = .dark
-        model.settings.showsNonMedicalReferences = false
         model.settings.hasSeenNotice = true
 
         let relaunched = makeModel(japan)
@@ -55,8 +70,23 @@ import Testing
         #expect(relaunched.input.weightText == "65.2")
         #expect(relaunched.settings.standard == .who)
         #expect(relaunched.settings.appearance == .dark)
-        #expect(!relaunched.settings.showsNonMedicalReferences)
         #expect(relaunched.settings.hasSeenNotice)
+    }
+
+    @Test func switchingUnitsConvertsBothFieldsAndSurvivesRelaunch() {
+        let model = makeModel(japan)
+        model.editCentimeters("170")
+        model.editWeight("65")
+        model.setUnits(.imperial)
+        #expect(model.input.feetText == "5" && model.input.inchesText == "6.9")
+        #expect(model.input.weightText == "143.3")
+
+        let relaunched = makeModel(japan)
+        #expect(relaunched.heightDescription == "5 ft 6.9 in")
+        #expect(relaunched.weightDescription == "143.3 lb")
+        relaunched.setUnits(.metric)
+        #expect(relaunched.input.centimetersText == "170.0")
+        #expect(relaunched.input.weightText == "65.0")
     }
 
     @Test func unitRoundTripsDoNotDrift() throws {
@@ -65,14 +95,12 @@ import Testing
         model.editWeight("65.27")
         let original = try #require(model.measurement)
         for _ in 1...100 {
-            model.setHeightUnit(.feetInches)
-            model.setWeightUnit(.pounds)
+            model.setUnits(.imperial)
             // Focus changes write the displayed text back.
             model.editFeet(model.input.feetText)
             model.editInches(model.input.inchesText)
             model.editWeight(model.input.weightText)
-            model.setHeightUnit(.centimeters)
-            model.setWeightUnit(.kilograms)
+            model.setUnits(.metric)
             model.editCentimeters(model.input.centimetersText)
         }
         #expect(model.measurement == original)
@@ -163,8 +191,16 @@ import Testing
         model.editWeight("57.8")
         model.settings.bestWeightKg = Decimal(578) / 10
         #expect(order[2...4] == ["current", "best", "beauty"])
-        model.settings.showsNonMedicalReferences = false
-        #expect(order == ["normalUpperBoundary", "standard", "current", "best", "normalLowerBoundary"])
+    }
+
+    @Test func legacyPreferenceCannotHideBeautyReferences() {
+        defaults.set(false, forKey: "showsNonMedicalReferences")
+        let model = makeModel(japan)
+        model.editCentimeters("170")
+        let ids = model.comparisonItems.map(\.id)
+        #expect(ids.contains("beauty"))
+        #expect(ids.contains("cinderella"))
+        #expect(ids.contains("model"))
     }
 
     @Test func bestWeightFollowsTheUnit() {
@@ -172,7 +208,7 @@ import Testing
         #expect(model.parseWeight("150") == .valid(Decimal(680_388_555) / 10_000_000))
         model.settings.bestWeightKg = Decimal(680_388_555) / 10_000_000
         #expect(BestWeightDraft(model: model).weightText == "150.0")
-        model.setWeightUnit(.kilograms)
+        model.setUnits(.metric)
         #expect(BestWeightDraft(model: model).weightText == "68.0")
     }
 

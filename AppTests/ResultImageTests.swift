@@ -20,13 +20,11 @@ import Testing
         defer { defaults.removePersistentDomain(forName: suite) }
         let model = DashboardModel(settings: SettingsStore(defaults: defaults, locale: locale), locale: locale)
         #expect(model.heightDescription == nil && model.weightDescription == nil)
-        model.setHeightUnit(.centimeters)
-        model.setWeightUnit(.kilograms)
+        model.setUnits(.metric)
         model.editCentimeters("170")
         model.editWeight("\(weight)")
         if language == "en" {
-            model.setHeightUnit(.feetInches)
-            model.setWeightUnit(.pounds)
+            model.setUnits(.imperial)
             #expect(model.heightDescription == "5 ft 6.9 in")
         } else {
             #expect(model.heightDescription == "170.0 cm" && model.weightDescription == "65.0 kg")

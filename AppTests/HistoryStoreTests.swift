@@ -60,7 +60,7 @@ import Testing
             BodyMeasurement(heightCm: Decimal(17018) / 100, weightKg: Decimal(680_388_555) / 10_000_000))
         let original = HistoryRecord(date: Date(timeIntervalSince1970: 0), measurement: measurement)
         var draft = RecordDraft(
-            record: original, lastHeightCm: nil, heightUnit: .feetInches, weightUnit: .pounds, locale: us)
+            record: original, lastHeightCm: nil, units: .imperial, locale: us)
         #expect(draft.input.feetText == "5" && draft.input.inchesText == "7.0" && draft.input.weightText == "150.0")
         draft.input.editWeight("150.0")
         draft.input.editInches("7.0")
@@ -74,7 +74,7 @@ import Testing
 
     @Test func newRecordNeedsAWeight() {
         var draft = RecordDraft(
-            record: nil, lastHeightCm: 170, heightUnit: .centimeters, weightUnit: .kilograms, locale: japan)
+            record: nil, lastHeightCm: 170, units: .metric, locale: japan)
         #expect(draft.input.centimetersText == "170.0" && draft.record == nil)
         draft.input.editWeight("6")
         #expect(draft.record == nil)
