@@ -25,7 +25,9 @@ final class InputFlowTests: XCTestCase {
         capture("02-typing")
         app.toolbars.buttons["完了"].firstMatch.tap()
         waitForGauge(containing: ["22.5", "普通体重", "日本肥満学会基準"])
-        XCTAssertTrue(element("spec").label.contains("105"))
+        let spec = element("spec").label
+        XCTAssertTrue(spec.contains("105") && spec.contains("非医学的指標"), spec)
+        XCTAssertFalse(spec.contains("身長"), spec)
 
         app.segmentedControls.buttons["WHO"].tap()
         waitForGauge(containing: ["22.5", "普通体重", "WHO国際基準"])
@@ -36,6 +38,10 @@ final class InputFlowTests: XCTestCase {
         // VoiceOver reads the row in this order.
         let row = element("reference.normalUpperBoundary").label
         XCTAssertNotNil(row.range(of: "普通体重の上限境界.*医学的境界.*72\\.3 kg.*BMI 25\\.0", options: .regularExpression), row)
+        XCTAssertFalse(row.contains("含まない"), row)
+        let lower = element("reference.normalLowerBoundary").label
+        XCTAssertTrue(lower.contains("医学的境界") && lower.contains("BMI 18.5"), lower)
+        XCTAssertFalse(lower.contains("含む"), lower)
         app.swipeUp()
         capture("05-classification")
 
@@ -46,14 +52,29 @@ final class InputFlowTests: XCTestCase {
         XCTAssertFalse(app.alerts.firstMatch.exists)
     }
 
-    func testImperialFieldsAreVisible() {
-        launchWithSample(["-heightUnit", "feetInches", "-weightUnit", "pounds"])
+    func testSwitchingUnitsUpdatesBothFields() {
+        launchWithSample(["--erase-saved-data"])
+        changeUnits(to: "ft/in · lb")
         for (identifier, value) in [("input.feet", "5"), ("input.inches", "6.9"), ("input.weight", "143.3")] {
             let field = app.textFields[identifier]
             XCTAssertEqual(field.value as? String, value)
             XCTAssertGreaterThan(field.frame.width, CGFloat(value.count) * 10, identifier)
         }
         capture("10-imperial")
+
+        changeUnits(to: "cm · kg")
+        XCTAssertEqual(app.textFields["input.centimeters"].value as? String, "170.0")
+        XCTAssertEqual(app.textFields["input.weight"].value as? String, "65.0")
+    }
+
+    private func changeUnits(to units: String) {
+        app.buttons["設定"].tap()
+        let settings = app.navigationBars["設定"]
+        XCTAssertTrue(settings.waitForExistence(timeout: 10))
+        choose(units, from: "身長と体重の単位")
+        settings.buttons["完了"].tap()
+        XCTAssertTrue(settings.waitForNonExistence(timeout: 10))
+        waitForGauge(containing: ["22.5"])
     }
 
     func testSettingsAndGuideThenReset() {
@@ -85,9 +106,10 @@ final class InputFlowTests: XCTestCase {
         save.tap()
         XCTAssertTrue(save.waitForNonExistence(timeout: 10))
         XCTAssertNotNil(
-            row.label.range(of: "自分のベスト体重.*自分で決めた値・普通体重.*60\\.7 kg.*BMI 21\\.0", options: .regularExpression),
+            row.label.range(of: "自分のベスト体重.*自分で決めた値.*60\\.7 kg.*BMI 21\\.0", options: .regularExpression),
             row.label
         )
+        XCTAssertFalse(row.label.contains("普通体重"), row.label)
         capture("12-best-weight-row")
         let rows = ["normalUpperBoundary", "current", "standard", "best", "beauty"].map { element("reference.\($0)").frame.minY }
         XCTAssertEqual(rows, rows.sorted())
@@ -112,6 +134,7 @@ final class InputFlowTests: XCTestCase {
         card.tap()
         let save = app.buttons["保存"]
         XCTAssertTrue(save.waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["代謝の計算だけに使い、この端末の中だけに保存します。"].exists)
         choose("男性", from: "性別")
         XCTAssertFalse(save.isEnabled, "The starting date must not be saved by accident")
         let wheels = app.datePickers.pickerWheels
@@ -121,6 +144,7 @@ final class InputFlowTests: XCTestCase {
         capture("19-profile")
         // From below the date wheels, which would turn instead of scrolling the form.
         drag(from: 0.9, to: 0.5)
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "普通")).firstMatch.exists)
         app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "高い")).firstMatch.tap()
         capture("19-activity")
         save.tap()
@@ -129,7 +153,7 @@ final class InputFlowTests: XCTestCase {
             card.label.range(of: "1,4[0-9]{2}.*kcal/日.*歳・男性.*国立健康・栄養研究所の式", options: .regularExpression), card.label)
         let energy = element("energy")
         XCTAssertNotNil(energy.label.range(of: "2,[0-9]{2}0.*基礎代謝 × 2\\.00", options: .regularExpression), energy.label)
-        XCTAssertEqual(app.buttons["activity"].label, "活動レベル：高い")
+        XCTAssertEqual(app.buttons["activity"].label, "日常の活動レベル：高い")
         capture("19-metabolism")
         app.swipeDown()
 
@@ -228,6 +252,13 @@ final class InputFlowTests: XCTestCase {
         XCTAssertEqual(toggle.value as? String, "1")
         XCTAssertGreaterThan(preview.frame.height / preview.frame.width, ratio)
         capture("34-share-on")
+        let spec = app.switches["スペを入れる"].firstMatch
+        XCTAssertEqual(spec.value as? String, "0")
+        let withoutSpec = preview.frame.height / preview.frame.width
+        spec.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.5)).tap()
+        XCTAssertEqual(spec.value as? String, "1")
+        XCTAssertGreaterThan(preview.frame.height / preview.frame.width, withoutSpec)
+        capture("34-share-spec")
         app.buttons["画像を共有"].tap()
         let sheet = app.descendants(matching: .any).matching(identifier: "ActivityListView").firstMatch
         XCTAssertTrue(sheet.waitForExistence(timeout: 30))

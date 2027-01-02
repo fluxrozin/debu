@@ -16,6 +16,7 @@ struct GuideView: View {
             }
             Section {
                 Text("guide.references.body")
+                Text("guide.references.boundary")
                 Text("guide.references.nonMedical")
                 Text("guide.references.best")
             } header: {
@@ -69,9 +70,28 @@ struct GuideView: View {
 struct PrivacyView: View {
     var body: some View {
         List {
-            Text("privacy.processing")
-            Text("privacy.storage")
-            Text("privacy.backup")
+            Section {
+                Text("privacy.processing")
+                Text("privacy.storage")
+                Text("privacy.preferences")
+                Text("privacy.backup")
+            } header: {
+                SectionHeader("privacy.storage.title")
+            }
+            Section {
+                Text("privacy.sharing")
+                Text("privacy.image")
+                Text("privacy.csv")
+            } header: {
+                SectionHeader("privacy.sharing.title")
+            }
+            Section {
+                Text("privacy.reset")
+                Text("privacy.history")
+                Text("privacy.profile")
+            } header: {
+                SectionHeader("privacy.deletion.title")
+            }
             if let url = URL(string: "https://github.com/fluxrozin/irohakari/blob/main/docs/privacy-policy.md") {
                 Link("privacy.policy", destination: url)
             }

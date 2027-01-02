@@ -47,7 +47,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "活動レベル：%@"
+            "value" : "日常の活動レベル：%@"
           }
         }
       }
@@ -132,7 +132,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ふつう"
+            "value" : "普通"
           }
         }
       }
@@ -166,7 +166,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "活動レベル"
+            "value" : "日常の活動レベル"
           }
         }
       }
@@ -354,23 +354,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "自分で決めた値"
-          }
-        }
-      }
-    },
-    "bestWeight.note %@" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your own value. %@"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "自分で決めた値・%@"
           }
         }
       }
@@ -823,13 +806,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reference values calculated from height, not recommended weights. Boundary weights are rounded; your category uses unrounded values."
+            "value" : "These values are for reference only. They are not recommended weights."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "身長から算出した参考値で、推奨体重ではありません。境界の体重は概算で、判定には丸める前の値を使います。"
+            "value" : "これらは参考値で推奨体重ではありません。"
           }
         }
       }
@@ -864,23 +847,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "削除"
-          }
-        }
-      }
-    },
-    "disclaimer.bmiOnly" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "BMI alone cannot assess your health or diagnose disease."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "BMIだけで健康状態や疾患を判断することはできません。"
           }
         }
       }
@@ -1067,7 +1033,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "BMI（体格指数）＝体重kg ÷（身長m × 身長m）。年齢や性別は使いません。"
+            "value" : "BMI（体格指数）は、身長と体重から体格を表す指標です。体重（kg）を身長（m）で2回割って求めます。年齢や性別は計算に使いません。\n\n身長170cm、体重65kgなら、65 ÷ 1.70 ÷ 1.70 で約22.5です。"
           }
         }
       }
@@ -1084,7 +1050,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "BMIだけで健康状態や疾患を判断することはできません。体組成、年齢、妊娠、筋肉量などによって意味が変わります。健康に関する判断は、医師に相談してください。"
+            "value" : "同じBMIでも、筋肉や体脂肪の量は人によって違います。年齢や妊娠の有無によっても、数値の見方は変わります。BMIだけでは健康状態や病気の有無はわかりません。体調や体重について気になることがあれば、医師にご相談ください。"
           }
         }
       }
@@ -1112,13 +1078,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Basal metabolic rate is the energy your body uses at complete rest. The app estimates it from your height, weight, age and sex."
+            "value" : "Basal metabolic rate is the energy your body uses at complete rest. The app estimates it from your height, weight, age and sex. The equations use separate data for men and women."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "基礎代謝は、安静にしているときに体が使うエネルギーです。身長、体重、年齢、性別から推定します。"
+            "value" : "じっとしているときも、呼吸をしたり体温を保ったりするためにエネルギーを使います。これが基礎代謝です。\n\n1日あたりの基礎代謝量を推定するには、身長、体重、年齢に加えて性別も必要です。計算式が男女別のデータをもとに作られているためです。計算式は「設定」の「基礎代謝の式」で変更できます。"
           }
         }
       }
@@ -1135,7 +1101,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "国立健康・栄養研究所の式（Ganpuleらの式）は日本人の成人のデータから作られ、20〜79歳で表示します。Mifflin–St Jeor式は米国の成人のデータから作られた安静時のエネルギー消費量の式で、20〜78歳で表示します。設定で切り替えられます。"
+            "value" : "国立健康・栄養研究所の式（20〜79歳）\n日本人の成人のデータをもとに、Ganpuleらが作成した式です。\n\nMifflin–St Jeor式（20〜78歳）\n米国の成人のデータをもとに、安静時のエネルギー消費量を推定する式です。\n\nかっこ内は、いろはかりで計算できる年齢です。"
           }
         }
       }
@@ -1152,7 +1118,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "推定値は、実測値と1日100kcal以上ずれることがあります。妊娠中や病気のときには当てはまりません。食事量の目標でもありません。"
+            "value" : "実際に測った値と、1日あたり100kcal以上の差が出ることがあります。妊娠中や病気のときには、この推定値は当てはまりません。食事でとるカロリーの目標には使わないでください。"
           }
         }
       }
@@ -1169,7 +1135,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "総エネルギー消費量は、1日に使うエネルギーの合計です。基礎代謝に、活動レベルごとの係数を掛けて推定し、10kcal単位で表示します。"
+            "value" : "総エネルギー消費量は、1日に使うエネルギーの合計です。基礎代謝のほか、体を動かしたり、食べ物を消化したりするときに使うエネルギーも含みます。\n\n基礎代謝量に年齢と日常の活動レベルに応じた係数を掛け、10kcal単位で表示します。"
           }
         }
       }
@@ -1186,7 +1152,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "係数は「日本人の食事摂取基準（2025年版）」によります。64歳までは1.50・1.75・2.00、65〜74歳は1.50・1.70・1.90です。75歳以上は1.40・1.70で、「高い」はありません。Mifflin–St Jeor式と組み合わせた使い方は、この報告書にはありません。"
+            "value" : "「日本人の食事摂取基準（2025年版）」の係数を使います。日常の活動レベル別に「低い」「普通」「高い」の順で示します。\n\n20〜64歳　1.50／1.75／2.00\n65〜74歳　1.50／1.70／1.90\n75歳以上　1.40／1.70\n\n75歳以上は「高い」の係数がないため、選べるのは「低い」と「普通」です。\n\nMifflin–St Jeor式を選んだ場合も同じ係数を使います。この組み合わせは、同資料には記載されていません。"
           }
         }
       }
@@ -1203,7 +1169,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "年齢、身長、体重、活動レベルが同じでも、1日200kcal以上の個人差があることは珍しくありません。この量を食べても、体重が維持できるとは限りません。食べる量の過不足は、体重の変化で確かめてください。"
+            "value" : "年齢や体格、日常の活動レベルが同じでも、1日の消費量に200kcal以上の差が出ることがあります。表示されたカロリーをとれば体重を維持できるとは限りません。食事の量が合っているかを判断するときは、体重の変化も参考にしてください。"
           }
         }
       }
@@ -1214,13 +1180,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "My Best Weight is a value you set yourself. The app only shows its BMI and category, and does not treat it as a target."
+            "value" : "My Best Weight is a value you set yourself. The comparison shows your chosen weight and its BMI. You can check the category when editing the weight. The app does not treat it as a target."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "「自分のベスト体重」は、あなた自身が決めた値です。BMIと分類を表示するだけで、目標としては扱いません。"
+            "value" : "「自分のベスト体重」は、今の体重と比べるために自分で決める値です。身長を入力しておくと、体重とBMIのどちらでも設定できます。BMIの分類は編集画面で確認できます。"
           }
         }
       }
@@ -1231,13 +1197,30 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Each weight is a fixed BMI applied to your height: 25.0 and 18.5 are medical boundaries, and 22.0 is the JASSO basis for standard weight. These are not weights recommended for you."
+            "value" : "Each weight is a fixed BMI applied to your height: 25.0 and 18.5 are medical boundaries, and 22.0 is the JASSO basis for standard weight. The app displays rounded boundary weights and uses unrounded values to determine your category. These are not weights recommended for you."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "決まったBMIをあなたの身長に当てはめた体重です。25.0と18.5は医学的な境界、22.0は日本肥満学会の標準体重の算出基準です。あなたに推奨する体重ではありません。"
+            "value" : "「標準体重」は、日本肥満学会が基準とするBMI 22.0に相当する体重です。身長170cmなら約63.6kgです。表に並ぶ体重は比較のための参考値で、推奨体重ではありません。"
+          }
+        }
+      }
+    },
+    "guide.references.boundary" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The table rounds boundary weights to one decimal place. At 170 cm, a BMI of 25.0 corresponds to 72.25 kg, shown as 72.3 kg. Your category uses the unrounded BMI."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "普通体重の下限と上限を示す体重は、小数第1位に丸めて表示します。身長170cmなら、BMIが25.0になるのは72.25kgですが、表には72.3kgと表示されます。判定には丸める前のBMIを使います。"
           }
         }
       }
@@ -1254,7 +1237,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "美容体重（20.0）、シンデレラ体重（18.0）、モデル体重（17.0）には、統一された医学的定義がありません。BMIの値は本アプリが採用したものです。シンデレラ体重とモデル体重は、医学的には低体重に該当します。"
+            "value" : "美容体重、シンデレラ体重、モデル体重には、医学的に決まった基準がありません。いろはかりでは、次のBMIを使って計算します。\n\n美容体重　20.0\nシンデレラ体重　18.0\nモデル体重　17.0\n\nシンデレラ体重とモデル体重は、どちらも低体重の範囲に入ります。"
           }
         }
       }
@@ -1271,7 +1254,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "体重指標"
+            "value" : "体重指標の見方"
           }
         }
       }
@@ -1288,7 +1271,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "日本人の食事摂取基準（2025年版）エネルギー（PDF）"
+            "value" : "厚生労働省「日本人の食事摂取基準（2025年版）」エネルギー（PDF）"
           }
         }
       }
@@ -1305,7 +1288,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "日本人での推定式の検証（Miyakeら 2011、英語）"
+            "value" : "日本人の基礎代謝量を推定する式の精度（Miyakeら、2011年、英語）"
           }
         }
       }
@@ -1322,7 +1305,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "日本肥満学会 肥満度分類"
+            "value" : "日本肥満学会「肥満度分類」（PDF）"
           }
         }
       }
@@ -1339,7 +1322,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mifflin–St Jeor式の論文要旨（1990、英語）"
+            "value" : "Mifflin–St Jeor式の原著論文（1990年、英語抄録）"
           }
         }
       }
@@ -1373,7 +1356,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "WHO BMIの指標（英語）"
+            "value" : "WHOによるBMIの解説（英語）"
           }
         }
       }
@@ -1390,7 +1373,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "WHO BMI分類表（英語PDF、表3.1）"
+            "value" : "WHOのBMI分類表（表3.1、英語・PDF）"
           }
         }
       }
@@ -1407,7 +1390,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "身長cmから体重kgを引き、小数点以下を切り捨てた数値です。医学的な指標ではなく、数値の高低に優劣はありません。"
+            "value" : "身長（cm）から体重（kg）を引き、小数点以下を切り捨てた値が「スペ」です。身長170cm、体重65kgなら、170 − 65 で105です。\n\nスペは医学的な指標ではありません。数値の大小に良し悪しはありません。"
           }
         }
       }
@@ -1441,7 +1424,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "日本肥満学会（JASSO）とWHOの分類を切り替えられます。どちらも18.5以上25.0未満が普通体重です。25.0以上30.0未満は、日本基準では「肥満1度」、WHOでは「過体重」と呼びます。"
+            "value" : "日本肥満学会（JASSO）と世界保健機関（WHO）のどちらの基準でも、BMIが18.5以上25.0未満なら「普通体重」です。\n\n違いの一つは、25.0以上30.0未満のときの呼び方です。計算画面の「判定基準」で「日本」を選ぶと「肥満1度」、「WHO」を選ぶと「過体重」と表示されます。"
           }
         }
       }
@@ -1458,7 +1441,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "分類基準"
+            "value" : "BMIの判定基準"
           }
         }
       }
@@ -1837,19 +1820,19 @@
         }
       }
     },
-    "input.height.unit" : {
+    "input.units" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Height unit"
+            "value" : "Height and weight units"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "身長の単位"
+            "value" : "身長と体重の単位"
           }
         }
       }
@@ -1867,23 +1850,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "体重"
-          }
-        }
-      }
-    },
-    "input.weight.unit" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Weight unit"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "体重の単位"
           }
         }
       }
@@ -1962,13 +1928,81 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Device backups may include this data."
+            "value" : "Your entries, history and app settings may be included in iPhone backups."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "端末のバックアップに、これらのデータが含まれる場合があります。"
+            "value" : "入力した値や履歴、アプリの設定は、iPhoneのバックアップに含まれることがあります。"
+          }
+        }
+      }
+    },
+    "privacy.csv" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An exported CSV includes every record, with its date and time, height in cm, weight in kg, BMI and Spec."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "グラフの表示期間にかかわらず、履歴は全件まとめて書き出します。CSVファイルには、記録ごとの日時、身長（cm）、体重（kg）、BMI、スペが入ります。"
+          }
+        }
+      }
+    },
+    "privacy.deletion.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deleting data"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "データを削除するには"
+          }
+        }
+      }
+    },
+    "privacy.history" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open a record in History to delete it. To remove all records, choose Delete all history in Settings."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「履歴」で記録を開くと、1件ずつ削除できます。まとめて消すには、「設定」で「履歴をすべて削除」を選びます。"
+          }
+        }
+      }
+    },
+    "privacy.image" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shared images show the date, BMI, category and classification standard, and the name of the Beauty, Cinderella or Model weight when your BMI is close to it. “Include height and weight” and “Include Height–Weight Difference (Spec)” start off. The app remembers your choices for next time. BMI and the Spec together can reveal your height and weight."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "計算結果の画像には、日付、BMI、分類、判定基準が入ります。BMIが美容体重、シンデレラ体重、モデル体重の基準に近いときは、その名称も入ります。\n\n「身長と体重を入れる」と「スペを入れる」の初期設定はオフです。オンにすると次回も入るので、共有前にプレビューをご確認ください。BMIとスペの両方がわかると、身長と体重を推定できます。"
           }
         }
       }
@@ -1985,7 +2019,24 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "プライバシーポリシー（Web）"
+            "value" : "プライバシーポリシーを読む（Web）"
+          }
+        }
+      }
+    },
+    "privacy.preferences" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app also saves your best weight, date of birth and sex if you set them. It uses your date of birth and sex only to estimate energy use."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「自分のベスト体重」や「代謝の設定」で入力した内容も保存します。生年月日と性別は、代謝の計算にだけ使います。"
           }
         }
       }
@@ -1996,13 +2047,81 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Everything you enter is processed only on this device. It leaves the app only when you share a result or export your history."
+            "value" : "All calculations run on this iPhone. The app never sends your entries or history to the developer."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "入力した内容はこの端末の中だけで処理します。計算結果の共有か履歴の書き出しをしたときだけ、選んだ相手や保存先に渡ります。"
+            "value" : "いろはかりは、すべての計算をこのiPhoneで行います。入力した情報や履歴を開発者に送信することはありません。"
+          }
+        }
+      }
+    },
+    "privacy.profile" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To delete your best weight, tap My Best Weight. To delete your date of birth and sex, tap Basal metabolic rate under Metabolism."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ベスト体重は、比較表の「自分のベスト体重」をタップすると、編集画面で削除できます。\n\n「代謝」で「基礎代謝（推定）」をタップすると、「生年月日と性別を削除」を選べます。"
+          }
+        }
+      }
+    },
+    "privacy.reset" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reset input clears the height and weight on the Calculator tab. Your history and settings stay in place."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「入力値をリセット」で消えるのは、計算画面の身長と体重だけです。履歴や設定は残ります。"
+          }
+        }
+      }
+    },
+    "privacy.sharing" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Images and history are shared only with the people or apps you choose."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "画像や履歴を自動で送信することはありません。共有するときに、相手や保存先を選べます。"
+          }
+        }
+      }
+    },
+    "privacy.sharing.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sharing images and history"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "画像や履歴を共有するとき"
           }
         }
       }
@@ -2013,13 +2132,30 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The last values you entered, your date of birth and sex if you set them, your recorded history and your settings are stored on this device. Reset input clears your height and weight. You can delete your best weight, and your date of birth and sex, on their edit screens, and your history on the History tab or in Settings."
+            "value" : "The app remembers your last height and weight. Only entries you choose to record appear in History."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "最後に入力した値、設定した生年月日と性別、記録した履歴、設定を端末に保存します。身長と体重は「入力値をリセット」で、自分のベスト体重と、生年月日・性別は、それぞれの編集画面で、履歴は「履歴」タブか設定で消去できます。"
+            "value" : "次にアプリを開いたときのために、身長と体重を保存します。履歴に残るのは、自分で記録した分だけです。"
+          }
+        }
+      }
+    },
+    "privacy.storage.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What stays on your iPhone"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhoneに保存する情報"
           }
         }
       }
@@ -2121,7 +2257,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "代謝の計算だけに使い、この端末の中にだけ保存します。"
+            "value" : "代謝の計算だけに使い、この端末の中だけに保存します。"
           }
         }
       }
@@ -2139,23 +2275,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "性別"
-          }
-        }
-      }
-    },
-    "profile.sex.hint" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The equations were made with data for two groups, men and women. Choose the one to calculate with."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "計算式は、男女別のデータから作られています。計算に使うほうを選んでください。"
           }
         }
       }
@@ -2421,13 +2540,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Non-medical reference. Falls in the underweight range"
+            "value" : "Non-medical reference"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "非医学的指標・低体重に該当"
+            "value" : "非医学的指標"
           }
         }
       }
@@ -2472,13 +2591,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Non-medical reference. Falls in the underweight range"
+            "value" : "Non-medical reference"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "非医学的指標・低体重に該当"
+            "value" : "非医学的指標"
           }
         }
       }
@@ -2506,13 +2625,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Medical boundary, included in normal weight"
+            "value" : "Medical boundary"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "医学的境界・この値を含む"
+            "value" : "医学的境界"
           }
         }
       }
@@ -2540,13 +2659,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Medical boundary, not included in normal weight"
+            "value" : "Medical boundary"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "医学的境界・この値は普通体重に含まない"
+            "value" : "医学的境界"
           }
         }
       }
@@ -2789,23 +2908,6 @@
         }
       }
     },
-    "settings.nonMedical" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Show beauty-related references"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "美容関連の指標を表示"
-          }
-        }
-      }
-    },
     "settings.title" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2908,6 +3010,40 @@
         }
       }
     },
+    "share.spec" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Include Height–Weight Difference (Spec)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スペを入れる"
+          }
+        }
+      }
+    },
+    "share.spec.footnote" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The image always shows your BMI. With the Spec as well, your height and weight can be worked out."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "画像にはBMIも入るため、スペを入れると身長と体重を推定できます。"
+          }
+        }
+      }
+    },
     "share.title" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2931,13 +3067,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Height − weight (cm, kg). Non-medical"
+            "value" : "Non-medical reference"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "身長 − 体重・非医学的指標"
+            "value" : "非医学的指標"
           }
         }
       }

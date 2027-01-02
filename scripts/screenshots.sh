@@ -31,7 +31,7 @@ sleep 15
 capture empty ja ja_JP light -standard jasso
 capture jasso-normal ja ja_JP light -standard jasso -heightCm 170 -weightKg 65
 capture jasso-near-boundary ja ja_JP dark -standard jasso -heightCm 200 -weightKg 99.84
-capture who-imperial en en_US dark -standard who -heightCm 170 -weightKg 65 -heightUnit feetInches -weightUnit pounds
+capture who-imperial en en_US dark -standard who -heightCm 170 -weightKg 65 -measurementUnits imperial
 capture who-moderate ja ja_JP light -standard who -heightCm 200 -weightKg 66
 capture who-outside en en_US light -standard who -heightCm 200 -weightKg 200
 xcrun simctl ui "$udid" increase_contrast enabled

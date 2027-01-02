@@ -18,9 +18,7 @@ enum ComparisonItem: Equatable, Identifiable {
 extension DashboardModel {
     /// Heaviest first. Without a height the references have no weight, so the catalog order is used.
     var comparisonItems: [ComparisonItem] {
-        let references = WeightReferenceCatalog.all
-            .filter { settings.showsNonMedicalReferences || $0.kind != .nonMedical }
-            .map(ComparisonItem.reference)
+        let references = WeightReferenceCatalog.all.map(ComparisonItem.reference)
         // On equal weights the user's own values come first.
         let items = [.current] + (settings.bestWeightKg.map { [.best(weightKg: $0)] } ?? []) + references
         guard let heightCm else { return items }

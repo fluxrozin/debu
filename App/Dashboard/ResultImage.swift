@@ -10,6 +10,9 @@ struct ResultImage: Transferable {
     /// `nil` keeps the value out of the picture.
     let height: String?
     let weight: String?
+    let spec: Int?
+    /// The Beauty, Cinderella or Model weight the current weight corresponds to, if any.
+    let beauty: WeightReference?
     let locale: Locale
     let colorScheme: ColorScheme
 
@@ -57,6 +60,9 @@ private struct ResultPicture: View {
                     .foregroundStyle(Theme.secondary)
             }
             GaugeView(reading: result.reading, standard: result.standard)
+            if result.beauty != nil || result.spec != nil {
+                badges
+            }
             if let height = result.height, let weight = result.weight {
                 HStack(spacing: 12) {
                     value("input.height", height)
@@ -64,15 +70,44 @@ private struct ResultPicture: View {
                 }
                 .fixedSize(horizontal: false, vertical: true)
             }
-            Text("disclaimer.bmiOnly")
-                .font(.caption)
-                .foregroundStyle(Theme.secondary)
-                .multilineTextAlignment(.center)
         }
         .foregroundStyle(Theme.primary)
         .padding(20)
         .frame(width: 360)
         .background(Theme.background)
+    }
+
+    /// Small badges under the medical category. Neutral colors, the same for every badge: none may look like an
+    /// award, because some of the weights are underweight.
+    private var badges: some View {
+        // The English names are too long for one line.
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 8) { badgeItems }
+            VStack(spacing: 8) { badgeItems }
+        }
+    }
+
+    @ViewBuilder private var badgeItems: some View {
+        if let beauty = result.beauty {
+            badge { Text(beauty.name) }
+        }
+        if let spec = result.spec {
+            badge {
+                HStack(spacing: 6) {
+                    Text("spec.title")
+                    Text(spec, format: .number.locale(result.locale))
+                        .monospacedDigit()
+                }
+            }
+        }
+    }
+
+    private func badge(@ViewBuilder _ content: () -> some View) -> some View {
+        content()
+            .font(.footnote.weight(.semibold))
+            .padding(.horizontal, 10)
+            .padding(.vertical, 4)
+            .overlay { Capsule().strokeBorder(Theme.secondary, lineWidth: 1) }
     }
 
     private func value(_ title: LocalizedStringKey, _ text: String) -> some View {

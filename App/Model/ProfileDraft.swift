@@ -4,7 +4,7 @@ import Foundation
 /// Unsaved date of birth, sex and activity level. The first two must be chosen before they can be saved.
 struct ProfileDraft {
     /// The wheels always show a date, so a new profile also needs them to be moved.
-    private(set) var hasDate: Bool
+    private var hasDate: Bool
     var date: Date {
         didSet { if date != oldValue { hasDate = true } }
     }

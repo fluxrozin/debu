@@ -21,8 +21,7 @@ struct RecordEditor: View {
         self.history = history
         _draft = State(
             initialValue: RecordDraft(
-                record: original, lastHeightCm: model.heightCm,
-                heightUnit: model.settings.heightUnit, weightUnit: model.settings.weightUnit
+                record: original, lastHeightCm: model.heightCm, units: model.settings.units
             ))
     }
 

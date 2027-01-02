@@ -5,7 +5,7 @@ import XCTest
 final class LayoutTests: XCTestCase {
     private let app = XCUIApplication()
     private let largestText = ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
-    private let imperial = ["-standard", "who", "-heightUnit", "feetInches", "-weightUnit", "pounds"]
+    private let imperial = ["-standard", "who", "-measurementUnits", "imperial"]
 
     func testJapanese() { captureDashboard("20-ja", "ja", "ja_JP", ["-standard", "jasso"]) }
     func testEnglish() { captureDashboard("21-en", "en", "en_US", imperial) }
@@ -74,7 +74,7 @@ final class LayoutTests: XCTestCase {
     }
 
     func testEnglishShareLargestText() {
-        app.launch(language: "en", locale: "en_US", extra: largestText + ["-sharesMeasurements", "YES"])
+        app.launch(language: "en", locale: "en_US", extra: largestText + ["-sharesMeasurements", "YES", "-sharesSpec", "YES"])
         app.buttons["Share result"].tap()
         XCTAssertTrue(app.navigationBars["Share result"].waitForExistence(timeout: 10))
         captureEditor("37-en-xxxl-share")
@@ -129,7 +129,7 @@ final class LayoutTests: XCTestCase {
         _ name: String, _ language: String, _ locale: String, _ extra: [String], section: String = "weight"
     ) {
         app.launch(language: language, locale: locale, section: section, extra: extra)
-        let end = app.staticTexts["dashboard.end"]
+        let end = app.buttons["dashboard.end"]
         for page in 1...35 {
             capture("\(name)-\(String(format: "%02d", page))", app)
             if end.exists && end.isHittable { return }

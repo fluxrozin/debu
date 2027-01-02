@@ -4,8 +4,9 @@ import Foundation
 /// Height and weight as typed. Canonical values change only when a field is edited, so a field
 /// that is not touched keeps its exact value, and switching units never accumulates rounding errors.
 struct MeasurementInput {
-    private(set) var heightUnit: HeightUnit
-    private(set) var weightUnit: WeightUnit
+    private var units: MeasurementUnits
+    var heightUnit: HeightUnit { units.height }
+    var weightUnit: WeightUnit { units.weight }
 
     private(set) var heightState = InputState.empty
     private(set) var weightState = InputState.empty
@@ -17,9 +18,8 @@ struct MeasurementInput {
     private let validator: InputValidator
     private let formatter: DisplayFormatter
 
-    init(heightCm: Decimal?, weightKg: Decimal?, heightUnit: HeightUnit, weightUnit: WeightUnit, locale: Locale) {
-        self.heightUnit = heightUnit
-        self.weightUnit = weightUnit
+    init(heightCm: Decimal?, weightKg: Decimal?, units: MeasurementUnits, locale: Locale) {
+        self.units = units
         validator = InputValidator(locale: locale)
         formatter = DisplayFormatter(locale: locale)
         if let heightCm { heightState = .valid(heightCm) }
@@ -68,15 +68,10 @@ struct MeasurementInput {
         weightState = validator.weight(text, in: weightUnit)
     }
 
-    mutating func setHeightUnit(_ unit: HeightUnit) {
-        guard unit != heightUnit else { return }
-        heightUnit = unit
+    mutating func setUnits(_ units: MeasurementUnits) {
+        guard units != self.units else { return }
+        self.units = units
         refreshHeightText()
-    }
-
-    mutating func setWeightUnit(_ unit: WeightUnit) {
-        guard unit != weightUnit else { return }
-        weightUnit = unit
         refreshWeightText()
     }
 

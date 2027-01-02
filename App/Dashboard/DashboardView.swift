@@ -42,11 +42,7 @@ struct DashboardView: View {
                             .font(.subheadline.weight(.semibold))
                             .frame(maxWidth: .infinity, minHeight: 44)
                     }
-                    Text("disclaimer.bmiOnly")
-                        .font(.footnote)
-                        .foregroundStyle(Theme.secondary)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .accessibilityIdentifier("dashboard.end")
+                    .accessibilityIdentifier("dashboard.end")
                 }
                 .padding(.horizontal)
                 .padding(.bottom)
@@ -65,7 +61,10 @@ struct DashboardView: View {
                         showsShare = true
                     }
                     .disabled(measurement == nil)
-                    Button("settings.title", systemImage: "gearshape") { showsSettings = true }
+                    Button("settings.title", systemImage: "gearshape") {
+                        focus = nil
+                        showsSettings = true
+                    }
                 }
                 ToolbarItemGroup(placement: .keyboard) {
                     Spacer()

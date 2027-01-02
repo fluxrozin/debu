@@ -23,6 +23,7 @@ struct ProfileEditor: View {
                     .datePickerStyle(.wheel)
                     .labelsHidden()
                     .frame(maxWidth: .infinity)
+                    .accessibilityHint("profile.birthDate.hint")
                     Picker("profile.sex", selection: $draft.sex) {
                         Text("profile.unselected").tag(Sex?.none)
                         ForEach(Sex.allCases, id: \.self) { Text($0.name).tag(Optional($0)) }
@@ -37,14 +38,8 @@ struct ProfileEditor: View {
                 } header: {
                     SectionHeader("profile.birthDate")
                 } footer: {
-                    VStack(alignment: .leading, spacing: 6) {
-                        if !draft.hasDate {
-                            Text("profile.birthDate.hint")
-                        }
-                        Text("profile.sex.hint")
-                        Text("profile.footnote")
-                    }
-                    .foregroundStyle(Theme.secondary)
+                    Text("profile.footnote")
+                        .foregroundStyle(Theme.secondary)
                 }
                 Section {
                     Picker("activity.title", selection: Binding(

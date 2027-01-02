@@ -70,7 +70,7 @@ struct ComparisonCard: View {
         let measurement = model.measurement(weightKg: weightKg)
         return Button(action: editBestWeight) {
             ComparisonRow(
-                name: "bestWeight.title", note: bestWeightNote(measurement),
+                name: "bestWeight.title", note: "bestWeight.note",
                 bmi: measurement.map { formatter.bmi(for: $0) },
                 weight: Text(verbatim: weightText(weightKg, formatter)),
                 isBoundary: false, isEditable: true
@@ -98,11 +98,6 @@ struct ComparisonCard: View {
 
     private func weightText(_ weightKg: Decimal, _ formatter: DisplayFormatter) -> String {
         formatter.weightWithUnit(weightKg, in: model.settings.weightUnit)
-    }
-
-    private func bestWeightNote(_ measurement: BodyMeasurement?) -> LocalizedStringKey {
-        guard let measurement else { return "bestWeight.note" }
-        return "bestWeight.note \(Text(model.settings.standard.category(for: measurement).name))"
     }
 }
 

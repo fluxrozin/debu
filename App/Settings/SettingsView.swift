@@ -20,16 +20,12 @@ struct SettingsView: View {
                         ForEach(ClassificationStandard.allCases, id: \.self) { Text($0.shortName) }
                     }
                     .tint(Theme.secondary)
-                    Picker("input.height.unit", selection: Binding(
-                        get: { settings.heightUnit }, set: { model.setHeightUnit($0) }
+                    Picker("input.units", selection: Binding(
+                        get: { settings.units }, set: { model.setUnits($0) }
                     )) {
-                        ForEach(HeightUnit.allCases, id: \.self) { Text(verbatim: $0.symbol) }
-                    }
-                    .tint(Theme.secondary)
-                    Picker("input.weight.unit", selection: Binding(
-                        get: { settings.weightUnit }, set: { model.setWeightUnit($0) }
-                    )) {
-                        ForEach(WeightUnit.allCases, id: \.self) { Text(verbatim: $0.symbol) }
+                        ForEach(MeasurementUnits.allCases, id: \.self) { units in
+                            Text(verbatim: "\(units.height.symbol) · \(units.weight.symbol)")
+                        }
                     }
                     .tint(Theme.secondary)
                     NavigationLink {
@@ -48,7 +44,6 @@ struct SettingsView: View {
                         ForEach(Appearance.allCases, id: \.self) { Text($0.name) }
                     }
                     .tint(Theme.secondary)
-                    Toggle("settings.nonMedical", isOn: $settings.showsNonMedicalReferences)
                     Button("settings.language") {
                         if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
                     }

@@ -18,7 +18,7 @@ final class AccessibilityAuditTests: XCTestCase {
 
     func testDashboardInEnglish() throws {
         app.launch(language: "en", locale: "en_US", extra: [
-            "-standard", "who", "-heightUnit", "feetInches", "-weightUnit", "pounds",
+            "-standard", "who", "-measurementUnits", "imperial",
         ])
         try audit("english top")
         app.swipeUp()

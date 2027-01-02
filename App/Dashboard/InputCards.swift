@@ -27,20 +27,15 @@ struct InputCards: View {
 
     private var heightCard: some View {
         VStack(alignment: .leading, spacing: 6) {
-            header("input.height") {
-                unitMenu(
-                    "input.height.unit", selection: model.settings.heightUnit,
-                    symbol: \.symbol, select: model.setHeightUnit
-                )
-            }
+            header("input.height")
             switch model.settings.heightUnit {
             case .centimeters:
-                field(.centimeters, "input.height", spokenUnit: "cm", text: model.input.centimetersText, edit: model.editCentimeters)
+                field(.centimeters, "input.height", unit: "cm", text: model.input.centimetersText, edit: model.editCentimeters)
             case .feetInches:
                 HStack(spacing: 8) {
-                    field(.feet, "input.height.feet", unit: "ft", spokenUnit: "ft", text: model.input.feetText, edit: model.editFeet)
+                    field(.feet, "input.height.feet", unit: "ft", text: model.input.feetText, edit: model.editFeet)
                         .frame(width: feetWidth)
-                    field(.inches, "input.height.inches", unit: "in", spokenUnit: "in", text: model.input.inchesText, edit: model.editInches)
+                    field(.inches, "input.height.inches", unit: "in", text: model.input.inchesText, edit: model.editInches)
                 }
             }
             error(
@@ -53,14 +48,9 @@ struct InputCards: View {
 
     private var weightCard: some View {
         VStack(alignment: .leading, spacing: 6) {
-            header("input.weight") {
-                unitMenu(
-                    "input.weight.unit", selection: model.settings.weightUnit,
-                    symbol: \.symbol, select: model.setWeightUnit
-                )
-            }
+            header("input.weight")
             field(
-                .weight, "input.weight", spokenUnit: model.settings.weightUnit.symbol,
+                .weight, "input.weight", unit: model.settings.weightUnit.symbol,
                 text: model.input.weightText, edit: model.editWeight
             )
             error(
@@ -71,42 +61,14 @@ struct InputCards: View {
         .card()
     }
 
-    private func header(_ title: LocalizedStringKey, @ViewBuilder menu: () -> some View) -> some View {
-        HStack {
-            Text(title)
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(Theme.secondary)
-            Spacer(minLength: 4)
-            menu()
-        }
-    }
-
-    private func unitMenu<Unit: Hashable & CaseIterable & Sendable>(
-        _ label: LocalizedStringKey, selection: Unit,
-        symbol: KeyPath<Unit, String>, select: @escaping @MainActor (Unit) -> Void
-    ) -> some View where Unit.AllCases: RandomAccessCollection {
-        Menu {
-            Picker(label, selection: Binding(get: { selection }, set: { select($0) })) {
-                ForEach(Unit.allCases, id: \.self) { Text(verbatim: $0[keyPath: symbol]) }
-            }
-        } label: {
-            HStack(spacing: 3) {
-                Text(verbatim: selection[keyPath: symbol])
-                Image(systemName: "chevron.down").imageScale(.small)
-            }
+    private func header(_ title: LocalizedStringKey) -> some View {
+        Text(title)
             .font(.subheadline.weight(.semibold))
-            .foregroundStyle(Theme.primary)
-            .frame(minWidth: 44, minHeight: 44, alignment: .trailing)
-            .contentShape(.rect)
-        }
-        .padding(.vertical, -12)
-        .accessibilityLabel(label)
-        .accessibilityValue(Text(verbatim: selection[keyPath: symbol]))
+            .foregroundStyle(Theme.secondary)
     }
 
-    /// `unit` is needed only where one card has two fields; otherwise the unit menu already shows it.
     private func field(
-        _ field: Field, _ label: LocalizedStringKey, unit: String? = nil, spokenUnit: String,
+        _ field: Field, _ label: LocalizedStringKey, unit: String,
         text: String,
         edit: @escaping @MainActor (String) -> Void
     ) -> some View {
@@ -117,15 +79,13 @@ struct InputCards: View {
                 .minimumScaleFactor(0.6)
                 .keyboardType(field == .feet ? .numberPad : .decimalPad)
                 .focused($focus, equals: field)
-                .accessibilityLabel(Text("\(Text(label)), \(Text(verbatim: spokenUnit))"))
+                .accessibilityLabel(Text("\(Text(label)), \(Text(verbatim: unit))"))
                 .accessibilityIdentifier("input.\(field)")
-            if let unit {
-                Text(verbatim: unit)
-                    .font(.subheadline)
-                    .foregroundStyle(Theme.secondary)
-                    .fixedSize()
-                    .accessibilityHidden(true)
-            }
+            Text(verbatim: unit)
+                .font(.subheadline)
+                .foregroundStyle(Theme.secondary)
+                .fixedSize()
+                .accessibilityHidden(true)
         }
         .frame(minHeight: 44)
         .contentShape(.rect)
