@@ -111,18 +111,12 @@ struct HistoryChart: View {
         }
     }
 
-    /// Segmented controls ignore Dynamic Type.
-    @ViewBuilder
     private func picker<Value: Hashable & CaseIterable>(
         _ title: LocalizedStringKey, selection: Binding<Value>, name: @escaping (Value) -> LocalizedStringKey
     ) -> some View where Value.AllCases: RandomAccessCollection {
-        let picker = Picker(title, selection: selection) {
+        Picker(title, selection: selection) {
             ForEach(Value.allCases, id: \.self) { Text(name($0)) }
         }
-        if dynamicTypeSize.isAccessibilitySize {
-            picker.pickerStyle(.menu).tint(Theme.primary)
-        } else {
-            picker.pickerStyle(.segmented)
-        }
+        .segmentedOrMenu()
     }
 }

@@ -31,24 +31,13 @@ struct SummaryCards: View {
                 Text("standard.title")
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Theme.secondary)
-                // Segmented controls ignore Dynamic Type.
-                if dynamicTypeSize.isAccessibilitySize {
-                    standardPicker
-                        .pickerStyle(.menu)
-                        .tint(Theme.primary)
-                } else {
-                    standardPicker
-                        .pickerStyle(.segmented)
+                Picker("standard.title", selection: $settings.standard) {
+                    ForEach(ClassificationStandard.allCases, id: \.self) { Text($0.shortName) }
                 }
+                .segmentedOrMenu()
             }
             .card()
         }
         .fixedSize(horizontal: false, vertical: true)
-    }
-
-    private var standardPicker: some View {
-        Picker("standard.title", selection: $settings.standard) {
-            ForEach(ClassificationStandard.allCases, id: \.self) { Text($0.shortName) }
-        }
     }
 }

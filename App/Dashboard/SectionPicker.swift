@@ -7,23 +7,12 @@ struct SectionPicker: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
-        // Segmented controls ignore Dynamic Type.
-        if dynamicTypeSize.isAccessibilitySize {
-            picker
-                .pickerStyle(.menu)
-                .tint(Theme.primary)
-                .frame(maxWidth: .infinity, alignment: .leading)
-        } else {
-            picker
-                .pickerStyle(.segmented)
-                .controlSize(.large)
-        }
-    }
-
-    private var picker: some View {
         Picker("section.title", selection: $settings.dashboardSection) {
             ForEach(DashboardSection.allCases, id: \.self) { Text($0.name) }
         }
         .accessibilityIdentifier("section")
+        .segmentedOrMenu()
+        .controlSize(dynamicTypeSize.isAccessibilitySize ? .regular : .large)
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
